@@ -29,6 +29,12 @@ export const equipaOr =
   ({ req: { user } }) =>
     isEquipa(user) || user?.collection === colecao
 
+/** O mesmo que equipaOr, para permissões a nível de campo individual. */
+export const equipaOrField =
+  (colecao: ColecaoUtilizador): FieldAccess =>
+  ({ req: { user } }) =>
+    isEquipa(user) || user?.collection === colecao
+
 /**
  * A equipa vê tudo; um cliente/profissional só vê o próprio registo.
  * Compara também a coleção: os ids são sequenciais em cada uma, por isso o cliente 1
