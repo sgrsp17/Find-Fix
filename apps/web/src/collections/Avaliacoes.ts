@@ -3,13 +3,42 @@ import type {
   CollectionAfterDeleteHook,
   CollectionConfig,
   PayloadRequest,
+  RelationshipFieldSingleValidation,
 } from 'payload'
 
 import { adminOnly, equipaOr } from '../access'
 import { campoDono } from '../fields/dono'
-import type { Avaliacoe as Avaliacao, Profissionai as Profissional } from '../payload-types'
+import type { Avaliacoe as Avaliacao } from '../payload-types'
 
-const idDe = (valor: number | Profissional) => (typeof valor === 'object' ? valor.id : valor)
+// Uma relação pode chegar como id ou como documento já carregado.
+const idDe = (valor: number | { id: number }) => (typeof valor === 'object' ? valor.id : valor)
+
+/**
+ * Só se avalia um serviço feito: a marcação tem de estar concluída e ser deste cliente com
+ * este profissional. Evita avaliações de quem nunca contratou o profissional.
+ */
+const validarMarcacao: RelationshipFieldSingleValidation = async (value, { data, req }) => {
+  if (typeof value !== 'number' && typeof value !== 'string') {
+    return 'Indica a marcação concluída que queres avaliar.'
+  }
+  const marcacao = await req.payload.findByID({
+    collection: 'marcacoes',
+    id: value,
+    depth: 0,
+    disableErrors: true,
+    req,
+  })
+  if (!marcacao || marcacao.estado !== 'concluida') {
+    return 'Só é possível avaliar marcações concluídas.'
+  }
+  const { cliente, profissional } = data as Partial<Avaliacao>
+  const corresponde =
+    cliente != null &&
+    profissional != null &&
+    idDe(marcacao.cliente) === idDe(cliente) &&
+    idDe(marcacao.profissional) === idDe(profissional)
+  return corresponde || 'A marcação não corresponde a este cliente e profissional.'
+}
 
 /** Recalcula a classificação média e o total de avaliações guardados no profissional. */
 async function atualizarClassificacao(profissionalId: number, req: PayloadRequest) {
@@ -82,7 +111,10 @@ export const Avaliacoes: CollectionConfig = {
       name: 'marcacao',
       type: 'relationship',
       relationTo: 'marcacoes',
-      label: 'Marcação associada (opcional)',
+      label: 'Marcação concluída que é avaliada',
+      required: true,
+      unique: true, // uma avaliação por marcação
+      validate: validarMarcacao,
     },
     {
       name: 'classificacao',

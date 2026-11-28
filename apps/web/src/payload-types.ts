@@ -364,7 +364,7 @@ export interface Avaliacoe {
   id: number;
   profissional: number | Profissionai;
   cliente: number | Cliente;
-  marcacao?: (number | null) | Marcacoe;
+  marcacao: number | Marcacoe;
   classificacao: number;
   comentario?: string | null;
   updatedAt: string;
