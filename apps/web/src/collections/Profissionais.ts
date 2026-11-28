@@ -1,6 +1,9 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, adminOnlyField, equipaOrSelf } from '../access'
+import { adminOnly, adminOnlyField, equipaOrSelf, equipaOrSelfField } from '../access'
+
+// Dados pessoais e fiscais: o perfil é público, mas estes campos só os vê o próprio e a equipa (RGPD).
+const dadosPrivados = { read: equipaOrSelfField('profissionais') }
 
 /** Profissionais / Especialistas: entram pela app (JWT) e têm perfil público na plataforma. */
 export const Profissionais: CollectionConfig = {
@@ -16,6 +19,9 @@ export const Profissionais: CollectionConfig = {
     delete: adminOnly,
   },
   fields: [
+    // Junta-se ao campo de email da autenticação; só muda quem o pode ler.
+    { name: 'email', type: 'email', access: dadosPrivados },
+
     // -------------------------------------------------------------------------
     // Informações Pessoais
     // -------------------------------------------------------------------------
@@ -27,11 +33,13 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'telemovel',
+      access: dadosPrivados,
       type: 'text',
       label: 'Telemóvel',
     },
     {
       name: 'dataNascimento',
+      access: dadosPrivados,
       type: 'date',
       label: 'Data de nascimento',
       admin: {
@@ -42,6 +50,7 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'nacionalidade',
+      access: dadosPrivados,
       type: 'text',
       label: 'Nacionalidade',
       defaultValue: 'Portugal',
@@ -63,11 +72,13 @@ export const Profissionais: CollectionConfig = {
     // -------------------------------------------------------------------------
     {
       name: 'titular',
+      access: dadosPrivados,
       type: 'text',
       label: 'Titular do negócio / Nome fiscal',
     },
     {
       name: 'nif',
+      access: dadosPrivados,
       type: 'text',
       label: 'NIF / NIPC',
     },
@@ -117,26 +128,31 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'morada',
+      access: dadosPrivados,
       type: 'text',
       label: 'Morada comercial / Rua',
     },
     {
       name: 'numeroAndar',
+      access: dadosPrivados,
       type: 'text',
       label: 'Número do andar (opcional)',
     },
     {
       name: 'numeroPorta',
+      access: dadosPrivados,
       type: 'text',
       label: 'Número da porta (opcional)',
     },
     {
       name: 'codigoPostal',
+      access: dadosPrivados,
       type: 'text',
       label: 'Código postal',
     },
     {
       name: 'documentos',
+      access: dadosPrivados,
       type: 'upload',
       relationTo: 'media',
       hasMany: true,

@@ -34,6 +34,12 @@ export const equipaOrSelf =
     return { id: { equals: user.id } }
   }
 
+/** Para campos: só a equipa ou o próprio utilizador (dados pessoais fora do perfil público). */
+export const equipaOrSelfField =
+  (colecao: ColecaoUtilizador): FieldAccess =>
+  ({ req: { user }, id }) =>
+    isEquipa(user) || (user?.collection === colecao && user.id === id)
+
 /** Permite acesso ao dono do documento (campo profissional) ou à equipa. */
 export const equipaOrProfissionalOwner: Access = ({ req: { user } }): boolean | Where => {
   if (!user) return false
