@@ -163,8 +163,10 @@ export const Profissionais: CollectionConfig = {
       type: 'checkbox',
       label: 'Profissional verificado pela equipa',
       defaultValue: false,
+      // Só o admin da equipa valida a documentação: nem no registo (aberto) o próprio o pode marcar.
       access: {
-        update: adminOnlyField, // Só admins da equipa podem validar a documentação
+        create: adminOnlyField,
+        update: adminOnlyField,
       },
     },
 
