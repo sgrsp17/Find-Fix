@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -58,5 +59,18 @@ export default buildConfig({
     extensions: ['postgis'],
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    // Na Vercel o disco é só de leitura: os ficheiros da Media vão para o Vercel Blob.
+    // Sem BLOB_READ_WRITE_TOKEN (desenvolvimento local) o plugin fica desligado e usa-se a pasta media/.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      collections: { media: true },
+      // O Blob só tem acesso público: o nome aleatório impede adivinhar o URL direto de um
+      // ficheiro privado. O acesso normal passa pela API, que aplica o read da Media.
+      addRandomSuffix: true,
+      // Mesmas colunas com e sem o plugin, para as migrações geradas em local servirem em produção.
+      alwaysInsertFields: true,
+    }),
+  ],
 })

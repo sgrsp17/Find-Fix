@@ -16,8 +16,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.93.0",
     "@payloadcms/next": "3.93.0",
     "@payloadcms/richtext-lexical": "3.93.0",
+    "@payloadcms/storage-vercel-blob": "3.93.0",
     "@payloadcms/ui": "3.93.0",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -26,8 +28,7 @@
     "payload": "3.93.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sharp": "0.35.4",
-    "@payloadcms/db-postgres": "3.93.0"
+    "sharp": "0.35.4"
   },
   "devDependencies": {
     "@types/node": "22.19.9",
