@@ -18,12 +18,21 @@ export const adminOnlyField: FieldAccess = ({ req: { user } }) =>
 /** Qualquer utilizador com sessão iniciada (equipa, cliente ou profissional). */
 export const authenticatedOnly: Access = ({ req: { user } }) => Boolean(user)
 
-/** A equipa vê tudo; um cliente/profissional só vê o próprio registo. */
-export const equipaOrSelf: Access = ({ req: { user } }) => {
-  if (!user) return false
-  if (isEquipa(user)) return true
-  return { id: { equals: user.id } }
-}
+type ColecaoUtilizador = 'clientes' | 'profissionais'
+
+/**
+ * A equipa vê tudo; um cliente/profissional só vê o próprio registo.
+ * Compara também a coleção: os ids são sequenciais em cada uma, por isso o cliente 1
+ * e o profissional 1 são pessoas diferentes.
+ */
+export const equipaOrSelf =
+  (colecao: ColecaoUtilizador): Access =>
+  ({ req: { user } }) => {
+    if (!user) return false
+    if (isEquipa(user)) return true
+    if (user.collection !== colecao) return false
+    return { id: { equals: user.id } }
+  }
 
 /** Permite acesso ao dono do documento (campo profissional) ou à equipa. */
 export const equipaOrProfissionalOwner: Access = ({ req: { user } }): boolean | Where => {

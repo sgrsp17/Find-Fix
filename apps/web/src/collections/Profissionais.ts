@@ -12,7 +12,7 @@ export const Profissionais: CollectionConfig = {
     admin: () => false,
     create: () => true, // registo aberto
     read: () => true, // clientes podem consultar profissionais e ver o perfil público
-    update: equipaOrSelf,
+    update: equipaOrSelf('profissionais'),
     delete: adminOnly,
   },
   fields: [
