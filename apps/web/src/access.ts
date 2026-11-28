@@ -49,6 +49,16 @@ export const equipaOrSelfField =
   ({ req: { user }, id }) =>
     isEquipa(user) || (user?.collection === colecao && user.id === id)
 
+/** A equipa vê tudo; um cliente/profissional só vê os documentos de que é dono (ver campoDono). */
+export const equipaOrDono =
+  (campo: string, colecao: ColecaoUtilizador): Access =>
+  ({ req: { user } }) => {
+    if (!user) return false
+    if (isEquipa(user)) return true
+    if (user.collection !== colecao) return false
+    return { [campo]: { equals: user.id } }
+  }
+
 /** Permite acesso ao dono do documento (campo profissional) ou à equipa. */
 export const equipaOrProfissionalOwner: Access = ({ req: { user } }): boolean | Where => {
   if (!user) return false

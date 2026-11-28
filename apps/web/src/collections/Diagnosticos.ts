@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, authenticatedOnly } from '../access'
+import { adminOnly, equipaOr, equipaOrDono } from '../access'
+import { campoDono } from '../fields/dono'
 
 /** Diagnósticos e análises geradas pelo assistente de Inteligência Artificial. */
 export const Diagnosticos: CollectionConfig = {
@@ -11,19 +12,14 @@ export const Diagnosticos: CollectionConfig = {
     defaultColumns: ['problemaDescrito', 'area', 'urgencia', 'cliente', 'createdAt'],
   },
   access: {
-    create: authenticatedOnly,
-    read: authenticatedOnly,
+    create: equipaOr('clientes'),
+    // Descrições e fotografias da casa do cliente: só o próprio e a equipa (RGPD).
+    read: equipaOrDono('cliente', 'clientes'),
     update: adminOnly,
     delete: adminOnly,
   },
   fields: [
-    {
-      name: 'cliente',
-      type: 'relationship',
-      relationTo: 'clientes',
-      label: 'Cliente',
-      required: true,
-    },
+    campoDono('cliente', 'clientes', 'Cliente'),
     {
       name: 'area',
       type: 'select',
