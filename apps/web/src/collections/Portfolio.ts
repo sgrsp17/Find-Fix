@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticatedOnly, equipaOrProfissionalOwner } from '../access'
+import { equipaOr, equipaOrDono } from '../access'
+import { campoDono } from '../fields/dono'
 
 /** Portfólio de projetos realizados pelos Profissionais. */
 export const Portfolio: CollectionConfig = {
@@ -18,9 +19,9 @@ export const Portfolio: CollectionConfig = {
   },
   access: {
     read: () => true, // Visível no perfil público do profissional
-    create: authenticatedOnly,
-    update: equipaOrProfissionalOwner,
-    delete: equipaOrProfissionalOwner,
+    create: equipaOr('profissionais'), // cada profissional gere o seu portfólio
+    update: equipaOrDono('profissional', 'profissionais'),
+    delete: equipaOrDono('profissional', 'profissionais'),
   },
   fields: [
     {
@@ -29,13 +30,7 @@ export const Portfolio: CollectionConfig = {
       label: 'Título do trabalho',
       required: true,
     },
-    {
-      name: 'profissional',
-      type: 'relationship',
-      relationTo: 'profissionais',
-      label: 'Profissional',
-      required: true,
-    },
+    campoDono('profissional', 'profissionais', 'Profissional'),
     {
       name: 'servicoEspecialidade',
       type: 'text',

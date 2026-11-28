@@ -65,16 +65,6 @@ export const equipaOrDono =
     return { [campo]: { equals: user.id } }
   }
 
-/** Permite acesso ao dono do documento (campo profissional) ou à equipa. */
-export const equipaOrProfissionalOwner: Access = ({ req: { user } }): boolean | Where => {
-  if (!user) return false
-  if (isEquipa(user)) return true
-  if (user.collection === 'profissionais') {
-    return { profissional: { equals: user.id } }
-  }
-  return false
-}
-
 /** Acesso para marcações: a equipa vê tudo, o cliente e o profissional vêem as suas próprias marcações. */
 export const marcacaoParticipant: Access = ({ req: { user } }): boolean | Where => {
   if (!user) return false
