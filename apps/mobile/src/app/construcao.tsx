@@ -152,21 +152,7 @@ export default function PaginaConstrucao() {
           </View>
         </ScrollView>
 
-        {/* =====================================================================
-            FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            ===================================================================== */}
-        <View className="absolute bottom-[76px] right-5 z-20">
-          <Pressable
-            onPress={() => router.push('/assistente-ia' as any)}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 52, height: 52 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
+
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)

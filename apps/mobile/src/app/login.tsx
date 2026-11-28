@@ -142,8 +142,7 @@ export default function Login() {
       }
 
       // Qualquer outro email → entra como Cliente de demonstração
-      const nomeDemo = trimmedEmail
-        .split('@')[0]
+      const nomeDemo = trimmedEmail.split('@')[0]
         .replace(/[._-]/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -287,7 +286,9 @@ export default function Login() {
                 {loading ? (
                   <ActivityIndicator color="#FFFFFF" size="small" />
                 ) : (
-                  <Text className="text-[16px] font-bold text-white tracking-wide">Entrar</Text>
+                  <Text className="text-[16px] font-bold text-white tracking-wide">
+                    Entrar
+                  </Text>
                 )}
               </Pressable>
             </View>
