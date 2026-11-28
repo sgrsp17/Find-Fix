@@ -5,6 +5,9 @@ import { adminOnly, adminOnlyField, equipaOrSelf, equipaOrSelfField } from '../a
 // Dados pessoais e fiscais: o perfil é público, mas estes campos só os vê o próprio e a equipa (RGPD).
 const dadosPrivados = { read: equipaOrSelfField('profissionais') }
 
+// Escritos só pelos hooks do servidor (Local API, que ignora estas regras).
+const calculadoPeloServidor = { create: () => false, update: () => false }
+
 /** Profissionais / Especialistas: entram pela app (JWT) e têm perfil público na plataforma. */
 export const Profissionais: CollectionConfig = {
   slug: 'profissionais',
@@ -172,15 +175,17 @@ export const Profissionais: CollectionConfig = {
 
     // -------------------------------------------------------------------------
     // Estatísticas e Classificação
+    // Calculadas a partir das avaliações (ver hooks em Avaliacoes.ts); ninguém as edita pela API.
     // -------------------------------------------------------------------------
     {
       name: 'classificacaoMedia',
       type: 'number',
       label: 'Classificação média (1 a 5)',
-      min: 0,
+      min: 1,
       max: 5,
-      defaultValue: 5,
+      access: calculadoPeloServidor,
       admin: {
+        readOnly: true,
         step: 0.1,
       },
     },
@@ -190,6 +195,10 @@ export const Profissionais: CollectionConfig = {
       label: 'Total de avaliações',
       defaultValue: 0,
       min: 0,
+      access: calculadoPeloServidor,
+      admin: {
+        readOnly: true,
+      },
     },
   ],
 }

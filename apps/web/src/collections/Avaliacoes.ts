@@ -1,6 +1,54 @@
-import type { CollectionConfig } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  CollectionConfig,
+  PayloadRequest,
+} from 'payload'
 
 import { adminOnly, authenticatedOnly } from '../access'
+import type { Avaliacoe as Avaliacao, Profissionai as Profissional } from '../payload-types'
+
+const idDe = (valor: number | Profissional) => (typeof valor === 'object' ? valor.id : valor)
+
+/** Recalcula a classificação média e o total de avaliações guardados no profissional. */
+async function atualizarClassificacao(profissionalId: number, req: PayloadRequest) {
+  const { docs } = await req.payload.find({
+    collection: 'avaliacoes',
+    where: { profissional: { equals: profissionalId } },
+    select: { classificacao: true },
+    pagination: false,
+    depth: 0,
+    req,
+  })
+  const soma = docs.reduce((total, a) => total + a.classificacao, 0)
+  await req.payload.update({
+    collection: 'profissionais',
+    id: profissionalId,
+    data: {
+      totalAvaliacoes: docs.length,
+      // Sem avaliações não há média (null), em vez de um 5 que o profissional não ganhou.
+      classificacaoMedia: docs.length ? Math.round((soma / docs.length) * 10) / 10 : null,
+    },
+    req,
+  })
+}
+
+const recalcularAposAlterar: CollectionAfterChangeHook<Avaliacao> = async ({
+  doc,
+  previousDoc,
+  req,
+}) => {
+  await atualizarClassificacao(idDe(doc.profissional), req)
+  // Se a equipa mudou a avaliação de profissional, o anterior também tem de ser recalculado.
+  const anterior = previousDoc?.profissional ? idDe(previousDoc.profissional) : null
+  if (anterior && anterior !== idDe(doc.profissional)) await atualizarClassificacao(anterior, req)
+  return doc
+}
+
+const recalcularAposApagar: CollectionAfterDeleteHook<Avaliacao> = async ({ doc, req }) => {
+  await atualizarClassificacao(idDe(doc.profissional), req)
+  return doc
+}
 
 /** Avaliações e comentários recebidos pelos Profissionais. */
 export const Avaliacoes: CollectionConfig = {
@@ -15,6 +63,10 @@ export const Avaliacoes: CollectionConfig = {
     create: authenticatedOnly,
     update: adminOnly,
     delete: adminOnly,
+  },
+  hooks: {
+    afterChange: [recalcularAposAlterar],
+    afterDelete: [recalcularAposApagar],
   },
   fields: [
     {
