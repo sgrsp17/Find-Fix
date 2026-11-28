@@ -5,7 +5,8 @@ import type {
   PayloadRequest,
 } from 'payload'
 
-import { adminOnly, authenticatedOnly } from '../access'
+import { adminOnly, equipaOr } from '../access'
+import { campoDono } from '../fields/dono'
 import type { Avaliacoe as Avaliacao, Profissionai as Profissional } from '../payload-types'
 
 const idDe = (valor: number | Profissional) => (typeof valor === 'object' ? valor.id : valor)
@@ -60,7 +61,7 @@ export const Avaliacoes: CollectionConfig = {
   },
   access: {
     read: () => true, // Públicas para serem exibidas nos perfis dos especialistas
-    create: authenticatedOnly,
+    create: equipaOr('clientes'), // só clientes avaliam, e sempre em nome próprio (campoDono)
     update: adminOnly,
     delete: adminOnly,
   },
@@ -76,13 +77,7 @@ export const Avaliacoes: CollectionConfig = {
       label: 'Profissional avaliado',
       required: true,
     },
-    {
-      name: 'cliente',
-      type: 'relationship',
-      relationTo: 'clientes',
-      label: 'Cliente que avaliou',
-      required: true,
-    },
+    campoDono('cliente', 'clientes', 'Cliente que avaliou'),
     {
       name: 'marcacao',
       type: 'relationship',

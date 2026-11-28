@@ -7,6 +7,9 @@ const isEquipa = (user: { collection?: string } | null | undefined) => user?.col
 /** Utilizador da equipa (suporte ou admin). */
 export const equipaOnly: Access = ({ req: { user } }) => isEquipa(user)
 
+/** Utilizador da equipa (para permissões a nível de campo individual). */
+export const equipaOnlyField: FieldAccess = ({ req: { user } }) => isEquipa(user)
+
 /** Só o admin técnico da equipa. */
 export const adminOnly: Access = ({ req: { user } }) =>
   isEquipa(user) && (user as { perfil?: Perfil } | null)?.perfil === 'admin'
@@ -18,7 +21,13 @@ export const adminOnlyField: FieldAccess = ({ req: { user } }) =>
 /** Qualquer utilizador com sessão iniciada (equipa, cliente ou profissional). */
 export const authenticatedOnly: Access = ({ req: { user } }) => Boolean(user)
 
-type ColecaoUtilizador = 'clientes' | 'profissionais'
+export type ColecaoUtilizador = 'clientes' | 'profissionais'
+
+/** A equipa ou qualquer utilizador da coleção indicada (por exemplo, só clientes avaliam). */
+export const equipaOr =
+  (colecao: ColecaoUtilizador): Access =>
+  ({ req: { user } }) =>
+    isEquipa(user) || user?.collection === colecao
 
 /**
  * A equipa vê tudo; um cliente/profissional só vê o próprio registo.
