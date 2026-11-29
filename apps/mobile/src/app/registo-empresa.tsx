@@ -35,7 +35,9 @@ export default function RegistoEmpresa() {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 
   // --- Step 1: Área, Serviços e Localização ---
-  const [areaTrabalho, setAreaTrabalho] = useState<'construcao' | 'design_interiores'>('construcao');
+  const [areaTrabalho, setAreaTrabalho] = useState<'construcao' | 'design_interiores'>(
+    'construcao',
+  );
   const [isAreaDropdownOpen, setIsAreaDropdownOpen] = useState(false);
   const [selectedServicos, setSelectedServicos] = useState<string[]>(['Canalizador']);
   const [codigoPostal, setCodigoPostal] = useState('');
@@ -70,7 +72,7 @@ export default function RegistoEmpresa() {
 
   const toggleServico = (servico: string) => {
     setSelectedServicos((prev) =>
-      prev.includes(servico) ? prev.filter((s) => s !== servico) : [...prev, servico]
+      prev.includes(servico) ? prev.filter((s) => s !== servico) : [...prev, servico],
     );
   };
 
@@ -104,7 +106,9 @@ export default function RegistoEmpresa() {
       return;
     }
     if (!codigoPostalRegex.test(codigoPostal.trim())) {
-      setErrorMsg('O código postal tem de ter obrigatoriamente 4 números, hífen e 3 números (ex: 1000-001).');
+      setErrorMsg(
+        'O código postal tem de ter obrigatoriamente 4 números, hífen e 3 números (ex: 1000-001).',
+      );
       return;
     }
     setStep(2);
@@ -280,7 +284,7 @@ export default function RegistoEmpresa() {
     const onBackPress = () => {
       if (step > 1) {
         setErrorMsg('');
-        setStep((prev) => ((prev - 1) as 1 | 2 | 3 | 4));
+        setStep((prev) => (prev - 1) as 1 | 2 | 3 | 4);
         return true;
       }
       return false;
@@ -298,7 +302,7 @@ export default function RegistoEmpresa() {
         router.replace('/escolha-registo');
       }
     } else {
-      setStep((prev) => ((prev - 1) as 1 | 2 | 3 | 4));
+      setStep((prev) => (prev - 1) as 1 | 2 | 3 | 4);
     }
   };
 
@@ -616,9 +620,7 @@ export default function RegistoEmpresa() {
                     onPress={handleNextStep2}
                     className="h-[42px] px-9 items-center justify-center rounded-lg bg-[#193553] active:opacity-85 shadow-sm"
                   >
-                    <Text className="text-[16px] font-bold text-white tracking-wide">
-                      Seguinte
-                    </Text>
+                    <Text className="text-[16px] font-bold text-white tracking-wide">Seguinte</Text>
                   </Pressable>
                 </View>
               </View>
@@ -746,9 +748,7 @@ export default function RegistoEmpresa() {
                     onPress={handleNextStep3}
                     className="h-[42px] px-9 items-center justify-center rounded-lg bg-[#193553] active:opacity-85 shadow-sm"
                   >
-                    <Text className="text-[16px] font-bold text-white tracking-wide">
-                      Seguinte
-                    </Text>
+                    <Text className="text-[16px] font-bold text-white tracking-wide">Seguinte</Text>
                   </Pressable>
                 </View>
               </View>

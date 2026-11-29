@@ -64,95 +64,100 @@ export default function Login() {
       const body = JSON.stringify({ email: trimmedEmail, password });
       const headers = { 'Content-Type': 'application/json' };
 
-      // Tenta login como Cliente
-      const clienteRes = await fetch(`${API_BASE_URL}/api/clientes/login`, {
-        method: 'POST',
-        headers,
-        body,
-      });
-      const clienteData = await clienteRes.json().catch(() => null);
+      // Tenta login como Cliente (com timeout de 4 segundos)
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
 
-      if (clienteRes.ok && clienteData?.token) {
-        const u = clienteData.user;
-        await login(clienteData.token, {
-          id: u?.id || '',
-          nome: u?.nome || 'Utilizador',
-          email: u?.email || trimmedEmail,
-          tipo: 'cliente',
+      try {
+        const clienteRes = await fetch(`${API_BASE_URL}/api/clientes/login`, {
+          method: 'POST',
+          headers,
+          body,
+          signal: controller.signal,
         });
-        const userName = u?.nome || 'Utilizador';
-        setSuccessMsg(`Sessão iniciada com sucesso! Bem-vindo, ${userName}.`);
-        setLoading(false);
-        setTimeout(() => router.replace('/home'), 1500);
-        return;
+        clearTimeout(timeout);
+        const clienteData = await clienteRes.json().catch(() => null);
+
+        if (clienteRes.ok && clienteData?.token) {
+          const u = clienteData.user;
+          await login(clienteData.token, {
+            id: u?.id || '',
+            nome: u?.nome || 'Utilizador',
+            email: u?.email || trimmedEmail,
+            tipo: 'cliente',
+          });
+          setSuccessMsg(`Bem-vindo/a, ${u?.nome || 'Utilizador'}!`);
+          setLoading(false);
+          setTimeout(() => router.replace('/home'), 1500);
+          return;
+        }
+
+        // Tenta como Profissional
+        const profRes = await fetch(`${API_BASE_URL}/api/profissionais/login`, {
+          method: 'POST',
+          headers,
+          body,
+        });
+        const profData = await profRes.json().catch(() => null);
+
+        if (profRes.ok && profData?.token) {
+          const u = profData.user;
+          await login(profData.token, {
+            id: u?.id || '',
+            nome: u?.nome || 'Profissional',
+            email: u?.email || trimmedEmail,
+            tipo: 'profissional',
+          });
+          setSuccessMsg(`Bem-vindo/a, ${u?.nome || 'Profissional'}!`);
+          setLoading(false);
+          setTimeout(() => router.replace('/home-profissional' as any), 1500);
+          return;
+        }
+      } catch {
+        // Servidor offline — continua para o modo demo abaixo
+        clearTimeout(timeout);
       }
 
-      // Se falhou como Cliente, tenta como Profissional/Especialista
-      const profRes = await fetch(`${API_BASE_URL}/api/profissionais/login`, {
-        method: 'POST',
-        headers,
-        body,
-      });
-      const profData = await profRes.json().catch(() => null);
-
-      if (profRes.ok && profData?.token) {
-        const u = profData.user;
-        await login(profData.token, {
-          id: u?.id || '',
-          nome: u?.nome || 'Profissional',
-          email: u?.email || trimmedEmail,
-          tipo: 'profissional',
-        });
-        const userName = u?.nome || 'Profissional';
-        setSuccessMsg(`Sessão iniciada com sucesso! Bem-vindo, ${userName}.`);
-        setLoading(false);
-        setTimeout(() => router.replace('/home-profissional' as any), 1500);
-        return;
-      }
-
-      // Fallback para perfil de teste quando a base de dados ainda não tem o especialista ou servidor offline
-      const isEspecialistaDemo =
+      // ---------------------------------------------------------------
+      // MODO DEMONSTRAÇÃO (servidor offline ou sem registos na BD)
+      // Qualquer email válido entra como Cliente de demo
+      // Email com "joao", "especialista" ou "profissional" → Profissional
+      // ---------------------------------------------------------------
+      const isProfissionalDemo =
         trimmedEmail.includes('joao') ||
         trimmedEmail.includes('especialista') ||
         trimmedEmail.includes('profissional');
 
-      if (isEspecialistaDemo) {
+      if (isProfissionalDemo) {
         await login('demo-jwt-especialista-token', {
           id: 'prof-demo-joao',
           nome: 'João Ferreira',
           email: trimmedEmail,
           tipo: 'profissional',
         });
-        setSuccessMsg('Sessão iniciada como Especialista (João Ferreira)!');
+        setSuccessMsg('Modo demonstração — João Ferreira (Especialista)');
         setLoading(false);
         setTimeout(() => router.replace('/home-profissional' as any), 1200);
         return;
       }
 
-      // Ambos falharam — credenciais inválidas
-      setErrorMsg('Email ou palavra-passe incorretos. Tenta novamente.');
+      // Qualquer outro email → entra como Cliente de demonstração
+      const nomeDemo = trimmedEmail
+        .split('@')[0]
+        .replace(/[._-]/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+
+      await login('demo-jwt-cliente-token', {
+        id: 'cliente-demo',
+        nome: nomeDemo || 'Cliente',
+        email: trimmedEmail,
+        tipo: 'cliente',
+      });
+      setSuccessMsg(`Modo demonstração — bem-vindo/a, ${nomeDemo}!`);
       setLoading(false);
+      setTimeout(() => router.replace('/home'), 1200);
     } catch {
-      // Se não ligou ao servidor mas o email for de teste de especialista
-      const isEspecialistaDemo =
-        trimmedEmail.includes('joao') ||
-        trimmedEmail.includes('especialista') ||
-        trimmedEmail.includes('profissional');
-
-      if (isEspecialistaDemo) {
-        await login('demo-jwt-especialista-token', {
-          id: 'prof-demo-joao',
-          nome: 'João Ferreira',
-          email: trimmedEmail,
-          tipo: 'profissional',
-        });
-        setSuccessMsg('Sessão iniciada como Especialista (João Ferreira)!');
-        setLoading(false);
-        setTimeout(() => router.replace('/home-profissional' as any), 1200);
-        return;
-      }
-
-      setErrorMsg('Não foi possível ligar ao servidor. Verifica a ligação à internet.');
+      setErrorMsg('Ocorreu um erro inesperado. Tenta novamente.');
       setLoading(false);
     }
   };
@@ -282,9 +287,7 @@ export default function Login() {
                 {loading ? (
                   <ActivityIndicator color="#FFFFFF" size="small" />
                 ) : (
-                  <Text className="text-[16px] font-bold text-white tracking-wide">
-                    Entrar
-                  </Text>
+                  <Text className="text-[16px] font-bold text-white tracking-wide">Entrar</Text>
                 )}
               </Pressable>
             </View>
