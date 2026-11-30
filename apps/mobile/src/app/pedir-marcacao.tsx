@@ -152,16 +152,13 @@ export default function PaginaPedirMarcacao() {
             </View>
 
             <View className="flex-1">
-              <Text className="text-[15px] font-extrabold text-[#193553]">
-                {nome}
-              </Text>
+              <Text className="text-[15px] font-extrabold text-[#193553]">{nome}</Text>
               <Text className="text-[12px] text-[#525F6E] mt-0.5" numberOfLines={1}>
                 {especialidade}
               </Text>
               <View className="flex-row items-center mt-0.5">
                 <Text className="text-[12px] text-[#525F6E]">
-                  {localizacao} ·{' '}
-                  <Text className="text-[#FF803E]">★</Text>{' '}
+                  {localizacao} · <Text className="text-[#FF803E]">★</Text>{' '}
                   <Text className="font-bold text-[#193553]">
                     {classificacao} ({totalAvaliacoes} avaliações)
                   </Text>
@@ -172,9 +169,7 @@ export default function PaginaPedirMarcacao() {
 
           {/* 1. Secção: Serviço */}
           <View className="mb-5">
-            <Text className="text-[14px] font-bold text-[#193553] mb-2">
-              Serviço
-            </Text>
+            <Text className="text-[14px] font-bold text-[#193553] mb-2">Serviço</Text>
             <View className="h-[48px] rounded-xl bg-[#F4F6F8] px-3.5 flex-row items-center justify-between border border-[#E9EFF5]">
               <View className="flex-row items-center">
                 <Ionicons name="flash-outline" size={17} color="#193553" />
@@ -189,14 +184,10 @@ export default function PaginaPedirMarcacao() {
           {/* 2. Secção: Datas Disponíveis */}
           <View className="mb-5">
             <View className="flex-row items-center justify-between mb-2.5">
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Datas Disponíveis
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Datas Disponíveis</Text>
               <View className="flex-row items-center">
                 <Ionicons name="chevron-back" size={14} color="#525F6E" />
-                <Text className="text-[12px] font-semibold text-[#525F6E] mx-1">
-                  Outubro 2026
-                </Text>
+                <Text className="text-[12px] font-semibold text-[#525F6E] mx-1">Outubro 2026</Text>
                 <Ionicons name="chevron-forward" size={14} color="#525F6E" />
               </View>
             </View>
@@ -210,9 +201,7 @@ export default function PaginaPedirMarcacao() {
                     key={itemKey}
                     onPress={() => setDiaSelecionado(itemKey)}
                     className={`w-[23%] py-3 rounded-xl items-center justify-center active:opacity-85 ${
-                      isSelected
-                        ? 'bg-[#FF803E] shadow-sm'
-                        : 'bg-[#F4F6F8] border border-[#E9EFF5]'
+                      isSelected ? 'bg-[#FF803E] shadow-sm' : 'bg-[#F4F6F8] border border-[#E9EFF5]'
                     }`}
                   >
                     <Text
@@ -248,9 +237,7 @@ export default function PaginaPedirMarcacao() {
                     key={h}
                     onPress={() => setHoraSelecionada(h)}
                     className={`px-6 py-2.5 rounded-xl mr-2.5 items-center justify-center active:opacity-85 ${
-                      isSelected
-                        ? 'bg-[#FF803E] shadow-sm'
-                        : 'bg-[#F4F6F8] border border-[#E9EFF5]'
+                      isSelected ? 'bg-[#FF803E] shadow-sm' : 'bg-[#F4F6F8] border border-[#E9EFF5]'
                     }`}
                   >
                     <Text
@@ -308,7 +295,8 @@ export default function PaginaPedirMarcacao() {
               style={{ marginTop: 1, marginRight: 6 }}
             />
             <Text className="flex-1 text-[12px] text-[#525F6E] leading-relaxed">
-              O {nome.split(' ')[0]} confirma a disponibilidade e o orçamento. A marcação só fica confirmada depois.
+              O {nome.split(' ')[0]} confirma a disponibilidade e o orçamento. A marcação só fica
+              confirmada depois.
             </Text>
           </View>
 
@@ -340,9 +328,7 @@ export default function PaginaPedirMarcacao() {
                   color="#FFFFFF"
                   style={{ marginRight: 8 }}
                 />
-                <Text className="text-[15px] font-bold text-white">
-                  Enviar pedido de marcação
-                </Text>
+                <Text className="text-[15px] font-bold text-white">Enviar pedido de marcação</Text>
               </>
             )}
           </Pressable>

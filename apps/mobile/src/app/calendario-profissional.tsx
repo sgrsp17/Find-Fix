@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -200,7 +193,10 @@ export default function PaginaCalendarioProfissional() {
           TOPO: HEADER COM FUNDO PÊSSEGO E LOGÓTIPO CENTRAL FIND&FIX
           ========================================================================= */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -241,9 +237,7 @@ export default function PaginaCalendarioProfissional() {
               className="h-[36px] px-4 rounded-full bg-[#FF803E] flex-row items-center justify-center active:opacity-85 shadow-sm"
             >
               <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 2 }} />
-              <Text className="text-[13px] font-bold text-white">
-                Adicionar
-              </Text>
+              <Text className="text-[13px] font-bold text-white">Adicionar</Text>
             </Pressable>
           </View>
 
@@ -252,9 +246,7 @@ export default function PaginaCalendarioProfissional() {
             <Pressable className="p-2 active:opacity-70">
               <Ionicons name="chevron-back" size={18} color="#193553" />
             </Pressable>
-            <Text className="text-[18px] font-extrabold text-[#193553] mx-4">
-              Outubro 2026
-            </Text>
+            <Text className="text-[18px] font-extrabold text-[#193553] mx-4">Outubro 2026</Text>
             <Pressable className="p-2 active:opacity-70">
               <Ionicons name="chevron-forward" size={18} color="#193553" />
             </Pressable>

@@ -1,11 +1,11 @@
-import 'dotenv/config';
-import { getPayload } from 'payload';
-import config from './payload.config';
+import 'dotenv/config'
+import { getPayload } from 'payload'
+import config from './payload.config'
 
 async function seed() {
-  console.log('🌱 A iniciar o povoamento da base de dados...');
+  console.log('🌱 A iniciar o povoamento da base de dados...')
 
-  const payload = await getPayload({ config });
+  const payload = await getPayload({ config })
 
   // 1. Criar ou Obter Especialista (João Ferreira)
   const profExistente = await payload.find({
@@ -15,13 +15,13 @@ async function seed() {
         equals: 'joao.ferreira@findfix.pt',
       },
     },
-  });
+  })
 
-  let joaoId: string | number;
+  let joaoId: string | number
 
   if (profExistente.docs.length > 0) {
-    joaoId = profExistente.docs[0].id;
-    console.log(`✅ Especialista João Ferreira já existe (ID: ${joaoId})`);
+    joaoId = profExistente.docs[0].id
+    console.log(`✅ Especialista João Ferreira já existe (ID: ${joaoId})`)
   } else {
     const novoJoao = await payload.create({
       collection: 'profissionais',
@@ -48,9 +48,9 @@ async function seed() {
         morada: 'Rua Principal, 123',
         codigoPostal: '1000-001',
       },
-    });
-    joaoId = novoJoao.id;
-    console.log(`✅ Especialista João Ferreira criado com sucesso (ID: ${joaoId})`);
+    })
+    joaoId = novoJoao.id
+    console.log(`✅ Especialista João Ferreira criado com sucesso (ID: ${joaoId})`)
   }
 
   // 2. Criar ou Obter Cliente (Sofia Martins)
@@ -61,13 +61,13 @@ async function seed() {
         equals: 'sofia.martins@email.pt',
       },
     },
-  });
+  })
 
-  let sofiaId: string | number;
+  let sofiaId: string | number
 
   if (clienteExistente.docs.length > 0) {
-    sofiaId = clienteExistente.docs[0].id;
-    console.log(`✅ Cliente Sofia Martins já existe (ID: ${sofiaId})`);
+    sofiaId = clienteExistente.docs[0].id
+    console.log(`✅ Cliente Sofia Martins já existe (ID: ${sofiaId})`)
   } else {
     const novaSofia = await payload.create({
       collection: 'clientes',
@@ -82,9 +82,9 @@ async function seed() {
         morada: 'Avenida da Liberdade, 45',
         codigoPostal: '1250-096',
       },
-    });
-    sofiaId = novaSofia.id;
-    console.log(`✅ Cliente Sofia Martins criada com sucesso (ID: ${sofiaId})`);
+    })
+    sofiaId = novaSofia.id
+    console.log(`✅ Cliente Sofia Martins criada com sucesso (ID: ${sofiaId})`)
   }
 
   // 3. Criar Avaliações para o João Ferreira
@@ -95,7 +95,7 @@ async function seed() {
         equals: joaoId,
       },
     },
-  });
+  })
 
   if (avaliacoesExistentes.docs.length === 0) {
     const avaliacoesData = [
@@ -107,7 +107,8 @@ async function seed() {
       {
         autor: 'Carlos M.',
         classificacao: 5,
-        comentario: 'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
+        comentario:
+          'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
       },
       {
         autor: 'Beatriz P.',
@@ -119,7 +120,7 @@ async function seed() {
         classificacao: 4,
         comentario: 'Muito prestável e atencioso. Serviço bem executado.',
       },
-    ];
+    ]
 
     for (const a of avaliacoesData) {
       await payload.create({
@@ -130,11 +131,13 @@ async function seed() {
           classificacao: a.classificacao,
           comentario: a.comentario,
         },
-      });
+      })
     }
-    console.log(`✅ ${avaliacoesData.length} avaliações criadas para o João Ferreira.`);
+    console.log(`✅ ${avaliacoesData.length} avaliações criadas para o João Ferreira.`)
   } else {
-    console.log(`✅ Avaliações já existem na base de dados (${avaliacoesExistentes.docs.length} encontradas).`);
+    console.log(
+      `✅ Avaliações já existem na base de dados (${avaliacoesExistentes.docs.length} encontradas).`,
+    )
   }
 
   // 4. Criar Projetos de Portefólio para o João Ferreira
@@ -145,25 +148,27 @@ async function seed() {
         equals: joaoId,
       },
     },
-  });
+  })
 
   if (portfolioExistente.docs.length === 0) {
     const projetosData = [
       {
         titulo: 'Remodelação de Quadro Elétrico',
         servicoEspecialidade: 'Eletricista / Instalações elétricas',
-        descricao: 'Substituição completa de quadro antigo por novo sistema trifásico com disjuntores diferenciais.',
+        descricao:
+          'Substituição completa de quadro antigo por novo sistema trifásico com disjuntores diferenciais.',
         localidade: 'Lisboa (Parque das Nações)',
         dataConclusao: '2026-09-15',
       },
       {
         titulo: 'Instalação de Iluminação LED Embutida',
         servicoEspecialidade: 'Iluminação interior',
-        descricao: 'Instalação de fitas LED em sancas e focos encastráveis em teto falso com controlo inteligente.',
+        descricao:
+          'Instalação de fitas LED em sancas e focos encastráveis em teto falso com controlo inteligente.',
         localidade: 'Oeiras',
         dataConclusao: '2026-10-02',
       },
-    ];
+    ]
 
     for (const p of projetosData) {
       await payload.create({
@@ -176,18 +181,20 @@ async function seed() {
           localidade: p.localidade,
           dataConclusao: p.dataConclusao,
         },
-      });
+      })
     }
-    console.log(`✅ ${projetosData.length} projetos de portfólio criados.`);
+    console.log(`✅ ${projetosData.length} projetos de portfólio criados.`)
   } else {
-    console.log(`✅ Projetos de portfólio já existem (${portfolioExistente.docs.length} encontrados).`);
+    console.log(
+      `✅ Projetos de portfólio já existem (${portfolioExistente.docs.length} encontrados).`,
+    )
   }
 
-  console.log('🎉 Povoamento da base de dados concluído com sucesso!');
-  process.exit(0);
+  console.log('🎉 Povoamento da base de dados concluído com sucesso!')
+  process.exit(0)
 }
 
 seed().catch((err) => {
-  console.error('❌ Erro no povoamento da base de dados:', err);
-  process.exit(1);
-});
+  console.error('❌ Erro no povoamento da base de dados:', err)
+  process.exit(1)
+})

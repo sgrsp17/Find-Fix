@@ -89,9 +89,7 @@ export default function PaginaPortefolioEspecialista() {
             </View>
 
             <View className="flex-1">
-              <Text className="text-[16px] font-extrabold text-[#193553]">
-                {nome}
-              </Text>
+              <Text className="text-[16px] font-extrabold text-[#193553]">{nome}</Text>
               <Text className="text-[12px] text-[#525F6E] mt-0.5" numberOfLines={1}>
                 {especialidade}
               </Text>
@@ -109,9 +107,7 @@ export default function PaginaPortefolioEspecialista() {
 
           {/* Secção: Projetos publicados e Contador 0 */}
           <View className="flex-row items-center justify-between mb-3">
-            <Text className="text-[16px] font-extrabold text-[#193553]">
-              Projetos publicados
-            </Text>
+            <Text className="text-[16px] font-extrabold text-[#193553]">Projetos publicados</Text>
             <View className="rounded-md bg-[#EDF2F7] px-2.5 py-0.5">
               <Text className="text-[12px] font-bold text-[#525F6E]">0</Text>
             </View>
@@ -131,7 +127,8 @@ export default function PaginaPortefolioEspecialista() {
 
             {/* Descrição */}
             <Text className="text-[13px] text-[#525F6E] text-center leading-relaxed px-3">
-              O {nome} ainda não publicou trabalhos no seu portefólio. Quando o fizer, poderá consultá-los aqui.
+              O {nome} ainda não publicou trabalhos no seu portefólio. Quando o fizer, poderá
+              consultá-los aqui.
             </Text>
           </View>
         </ScrollView>

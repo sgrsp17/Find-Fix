@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -44,7 +37,7 @@ export default function PaginaPerfilProfissional() {
             setTotalAvaliacoes(avData.totalDocs || avData.docs.length);
             const soma = avData.docs.reduce(
               (acc: number, d: any) => acc + (Number(d.classificacao) || 5),
-              0
+              0,
             );
             setMediaAvaliacao((soma / avData.docs.length).toFixed(1).replace('.', ','));
           }
@@ -78,7 +71,10 @@ export default function PaginaPerfilProfissional() {
           TOPO: HEADER COM FUNDO PÊSSEGO E LOGÓTIPO CENTRAL FIND&FIX
           ========================================================================= */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -107,12 +103,8 @@ export default function PaginaPerfilProfissional() {
               <Ionicons name="person-outline" size={32} color="#193553" />
             </View>
             <View className="flex-1">
-              <Text className="text-[20px] font-extrabold text-[#193553]">
-                {nomeExibicao}
-              </Text>
-              <Text className="text-[13px] text-[#525F6E] mt-0.5">
-                {emailExibicao}
-              </Text>
+              <Text className="text-[20px] font-extrabold text-[#193553]">{nomeExibicao}</Text>
+              <Text className="text-[13px] text-[#525F6E] mt-0.5">{emailExibicao}</Text>
             </View>
           </View>
 
@@ -127,9 +119,7 @@ export default function PaginaPerfilProfissional() {
             <View className="space-y-2 mb-4">
               <View className="flex-row items-center mb-2">
                 <Ionicons name="call-outline" size={17} color="#193553" />
-                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
-                  {telemovel}
-                </Text>
+                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">{telemovel}</Text>
               </View>
 
               <View className="flex-row items-center mb-2">
@@ -148,9 +138,7 @@ export default function PaginaPerfilProfissional() {
 
               <View className="flex-row items-center">
                 <Ionicons name="location-outline" size={17} color="#193553" />
-                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
-                  {localizacao}
-                </Text>
+                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">{localizacao}</Text>
               </View>
             </View>
 
@@ -159,9 +147,7 @@ export default function PaginaPerfilProfissional() {
               onPress={() => router.push('/informacoes-pessoais-profissional' as any)}
               className="w-full h-[44px] rounded-xl bg-[#2B4E73] flex-row items-center justify-center active:opacity-85 shadow-xs"
             >
-              <Text className="text-[14px] font-bold text-white mr-1">
-                Alterar Dados
-              </Text>
+              <Text className="text-[14px] font-bold text-white mr-1">Alterar Dados</Text>
               <Ionicons name="chevron-forward" size={15} color="#FFFFFF" />
             </Pressable>
           </View>
@@ -174,12 +160,8 @@ export default function PaginaPerfilProfissional() {
             className="w-full rounded-2xl bg-white border border-[#E2E8F0] p-4 mb-3.5 flex-row items-center justify-between active:opacity-75 shadow-2xs"
           >
             <View>
-              <Text className="text-[15px] font-bold text-[#193553]">
-                Informação do Negócio
-              </Text>
-              <Text className="text-[12px] text-[#525F6E] mt-0.5">
-                Editar dados do negócio
-              </Text>
+              <Text className="text-[15px] font-bold text-[#193553]">Informação do Negócio</Text>
+              <Text className="text-[12px] text-[#525F6E] mt-0.5">Editar dados do negócio</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color="#193553" />
           </Pressable>
@@ -192,9 +174,7 @@ export default function PaginaPerfilProfissional() {
             className="w-full rounded-2xl bg-white border border-[#E2E8F0] p-4 mb-3.5 flex-row items-center justify-between active:opacity-75 shadow-2xs"
           >
             <View>
-              <Text className="text-[15px] font-bold text-[#193553]">
-                Portefólio
-              </Text>
+              <Text className="text-[15px] font-bold text-[#193553]">Portefólio</Text>
               <Text className="text-[12px] text-[#525F6E] mt-0.5">
                 Adicionar e gerir os seus projetos
               </Text>
@@ -214,9 +194,7 @@ export default function PaginaPerfilProfissional() {
                 <Ionicons name="lock-closed-outline" size={22} color="#193553" />
               </View>
               <View>
-                <Text className="text-[15px] font-bold text-[#193553]">
-                  Dados de acesso
-                </Text>
+                <Text className="text-[15px] font-bold text-[#193553]">Dados de acesso</Text>
                 <Text className="text-[12px] text-[#525F6E] mt-0.5">
                   Alterar email e palavra-passe
                 </Text>
@@ -230,9 +208,7 @@ export default function PaginaPerfilProfissional() {
               ===================================================================== */}
           <View className="w-full rounded-2xl bg-[#EDF3F8] p-4 mb-4 border border-[#DCE7F0] flex-row items-center justify-between shadow-2xs">
             <View>
-              <Text className="text-[15px] font-bold text-[#193553]">
-                Avaliações recebidas
-              </Text>
+              <Text className="text-[15px] font-bold text-[#193553]">Avaliações recebidas</Text>
               <Text className="text-[12px] text-[#525F6E] mt-0.5">
                 {mediaAvaliacao} · {totalAvaliacoes} avaliações
               </Text>
@@ -242,9 +218,7 @@ export default function PaginaPerfilProfissional() {
               onPress={() => router.push('/avaliacoes-recebidas' as any)}
               className="rounded-full bg-white border border-[#CBD5E1] px-3.5 py-1.5 flex-row items-center active:opacity-75"
             >
-              <Text className="text-[12px] font-bold text-[#193553] mr-0.5">
-                Ver todas
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mr-0.5">Ver todas</Text>
               <Ionicons name="chevron-forward" size={14} color="#193553" />
             </Pressable>
           </View>
@@ -257,9 +231,7 @@ export default function PaginaPerfilProfissional() {
             className="w-full rounded-xl bg-[#F9EBE7] border border-[#A85A4E] py-3.5 flex-row items-center justify-center active:opacity-75 mt-1"
           >
             <Ionicons name="log-out-outline" size={18} color="#8B2519" style={{ marginRight: 8 }} />
-            <Text className="text-[14px] font-bold text-[#8B2519]">
-              Terminar Sessão
-            </Text>
+            <Text className="text-[14px] font-bold text-[#8B2519]">Terminar Sessão</Text>
           </Pressable>
         </ScrollView>
 

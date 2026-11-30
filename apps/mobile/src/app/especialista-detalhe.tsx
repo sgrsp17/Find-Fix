@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -106,10 +99,7 @@ export default function PaginaEspecialistaDetalhe() {
               </View>
 
               {/* Botão Voltar `<` */}
-              <Pressable
-                onPress={handleBack}
-                className="p-1 -ml-1 mr-1 active:opacity-70"
-              >
+              <Pressable onPress={handleBack} className="p-1 -ml-1 mr-1 active:opacity-70">
                 <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
               </Pressable>
 
@@ -138,9 +128,7 @@ export default function PaginaEspecialistaDetalhe() {
               3. SECÇÃO: COMPETÊNCIAS
               =================================================================== */}
           <View className="px-5 mt-4">
-            <Text className="text-[17px] font-extrabold text-[#193553] mb-3">
-              Competências
-            </Text>
+            <Text className="text-[17px] font-extrabold text-[#193553] mb-3">Competências</Text>
 
             <View className="flex-row flex-wrap justify-between">
               {competencias.map((comp) => (
@@ -165,9 +153,7 @@ export default function PaginaEspecialistaDetalhe() {
               =================================================================== */}
           <View className="px-5 mt-4">
             <View className="flex-row items-center justify-between mb-2">
-              <Text className="text-[17px] font-extrabold text-[#193553]">
-                Avaliações
-              </Text>
+              <Text className="text-[17px] font-extrabold text-[#193553]">Avaliações</Text>
               <Pressable className="active:opacity-75">
                 <Text className="text-[12px] font-semibold text-[#2B4E73] underline">
                   Ver todas
@@ -203,13 +189,9 @@ export default function PaginaEspecialistaDetalhe() {
 
               <View className="flex-1">
                 <View className="flex-row items-center justify-between">
-                  <Text className="text-[13px] font-bold text-[#193553]">
-                    Mariana S.
-                  </Text>
+                  <Text className="text-[13px] font-bold text-[#193553]">Mariana S.</Text>
                 </View>
-                <Text className="text-[11px] text-[#8A99A8] mb-1.5">
-                  12 de outubro de 2026
-                </Text>
+                <Text className="text-[11px] text-[#8A99A8] mb-1.5">12 de outubro de 2026</Text>
                 <Text className="text-[12px] text-[#193553] leading-relaxed">
                   Pontual, explicou a avaria e deixou tudo limpo.
                 </Text>
@@ -221,18 +203,14 @@ export default function PaginaEspecialistaDetalhe() {
               5. SECÇÃO: LOCALIZAÇÃO
               =================================================================== */}
           <View className="px-5 mt-5">
-            <Text className="text-[17px] font-extrabold text-[#193553] mb-3">
-              Localização
-            </Text>
+            <Text className="text-[17px] font-extrabold text-[#193553] mb-3">Localização</Text>
 
             <View className="w-full rounded-2xl bg-[#F4F6F8] p-3.5 border border-[#E9EFF5] flex-row items-center">
               <View className="h-10 w-10 rounded-full bg-[#DCE7F0] items-center justify-center mr-3">
                 <Ionicons name="location-outline" size={20} color="#193553" />
               </View>
               <View className="flex-1">
-                <Text className="text-[14px] font-bold text-[#193553]">
-                  {localizacao}
-                </Text>
+                <Text className="text-[14px] font-bold text-[#193553]">{localizacao}</Text>
                 <Text className="text-[12px] text-[#525F6E] mt-0.5">
                   Lisboa, Oeiras, Amadora e Loures
                 </Text>
@@ -267,9 +245,7 @@ export default function PaginaEspecialistaDetalhe() {
                 color="#193553"
                 style={{ marginRight: 8 }}
               />
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Ver portefólio
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Ver portefólio</Text>
             </Pressable>
 
             {/* Botão 2: Pedir Marcação */}
@@ -295,9 +271,7 @@ export default function PaginaEspecialistaDetalhe() {
                 color="#FFFFFF"
                 style={{ marginRight: 8 }}
               />
-              <Text className="text-[15px] font-bold text-white">
-                Pedir marcação
-              </Text>
+              <Text className="text-[15px] font-bold text-white">Pedir marcação</Text>
             </Pressable>
           </View>
         </ScrollView>

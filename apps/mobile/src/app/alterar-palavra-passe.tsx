@@ -97,7 +97,8 @@ export default function PaginaAlterarPalavraPasse() {
       } else {
         const data = await res.json().catch(() => null);
         const erroMsg =
-          data?.errors?.[0]?.message || 'Não foi possível alterar a palavra-passe. Tenta novamente.';
+          data?.errors?.[0]?.message ||
+          'Não foi possível alterar a palavra-passe. Tenta novamente.';
         setMensagemErro(erroMsg);
       }
     } catch {
@@ -181,10 +182,7 @@ export default function PaginaAlterarPalavraPasse() {
         >
           {/* Linha de Navegação: < Voltar e Título */}
           <View className="relative w-full items-center justify-center mb-6">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[22px] font-extrabold text-[#193553] tracking-tight">
@@ -194,14 +192,13 @@ export default function PaginaAlterarPalavraPasse() {
 
           {/* Subtítulo informativo */}
           <Text className="text-[13px] text-[#525F6E] mb-5 leading-relaxed">
-            A tua nova palavra-passe deve conter pelo menos 8 caracteres para garantir a segurança da tua conta.
+            A tua nova palavra-passe deve conter pelo menos 8 caracteres para garantir a segurança
+            da tua conta.
           </Text>
 
           {/* Campo 1: Palavra-passe Atual */}
           <View className="mb-4">
-            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">
-              Palavra-passe atual
-            </Text>
+            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">Palavra-passe atual</Text>
             <View className="h-[48px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 flex-row items-center">
               <Ionicons name="lock-closed" size={18} color="#8A99A8" />
               <TextInput
@@ -228,9 +225,7 @@ export default function PaginaAlterarPalavraPasse() {
 
           {/* Campo 2: Nova Palavra-passe */}
           <View className="mb-4">
-            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">
-              Nova palavra-passe
-            </Text>
+            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">Nova palavra-passe</Text>
             <View className="h-[48px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 flex-row items-center">
               <Ionicons name="key" size={18} color="#8A99A8" />
               <TextInput
@@ -288,18 +283,14 @@ export default function PaginaAlterarPalavraPasse() {
           {mensagemErro && (
             <View className="mb-4 rounded-xl bg-[#FDE8E8] border border-[#F8B4B4] p-3 flex-row items-center">
               <Ionicons name="alert-circle" size={18} color="#E02424" />
-              <Text className="ml-2 text-[13px] text-[#E02424] flex-1">
-                {mensagemErro}
-              </Text>
+              <Text className="ml-2 text-[13px] text-[#E02424] flex-1">{mensagemErro}</Text>
             </View>
           )}
 
           {mensagemSucesso && (
             <View className="mb-4 rounded-xl bg-[#DEF7EC] border border-[#BCF0DA] p-3 flex-row items-center">
               <Ionicons name="checkmark-circle" size={18} color="#0E9F6E" />
-              <Text className="ml-2 text-[13px] text-[#0E9F6E] flex-1">
-                {mensagemSucesso}
-              </Text>
+              <Text className="ml-2 text-[13px] text-[#0E9F6E] flex-1">{mensagemSucesso}</Text>
             </View>
           )}
 
@@ -314,9 +305,7 @@ export default function PaginaAlterarPalavraPasse() {
             {aGuardar ? (
               <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
-              <Text className="text-[15px] font-bold text-white">
-                Guardar nova palavra-passe
-              </Text>
+              <Text className="text-[15px] font-bold text-white">Guardar nova palavra-passe</Text>
             )}
           </Pressable>
         </ScrollView>

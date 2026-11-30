@@ -81,7 +81,10 @@ export default function PaginaInformacoesPessoaisProfissional() {
     <SafeAreaView className="flex-1 bg-[#FFC09F]" edges={['top']}>
       {/* Header Superior Pêssego com Logótipo Central */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -108,9 +111,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
             className="flex-row items-center mb-1 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Perfil
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Perfil</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -127,9 +128,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
               <Ionicons name="person-outline" size={32} color="#193553" />
             </View>
             <View className="flex-1">
-              <Text className="text-[15px] font-bold text-[#193553]">
-                Fotografia de perfil
-              </Text>
+              <Text className="text-[15px] font-bold text-[#193553]">Fotografia de perfil</Text>
               <Pressable
                 onPress={() => {
                   Alert.alert('Fotografia', 'Opção de alteração de fotografia de perfil.');
@@ -146,9 +145,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
 
           {/* Campo: Nome Completo */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Nome completo
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Nome completo</Text>
             <TextInput
               value={nome}
               onChangeText={setNome}
@@ -160,9 +157,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
 
           {/* Campo: Email */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Email
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Email</Text>
             <TextInput
               value={email}
               onChangeText={setEmail}
@@ -177,9 +172,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
           {/* Linha 2 Colunas: Telemóvel & Data de Nascimento */}
           <View className="flex-row items-center justify-between mb-3.5">
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Telemóvel
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Telemóvel</Text>
               <TextInput
                 value={telemovel}
                 onChangeText={setTelemovel}
@@ -210,21 +203,15 @@ export default function PaginaInformacoesPessoaisProfissional() {
           {/* Linha 2 Colunas: Nacionalidade & Localização */}
           <View className="flex-row items-center justify-between mb-6">
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Nacionalidade
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Nacionalidade</Text>
               <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3.5 flex-row items-center justify-between">
-                <Text className="text-[13px] text-[#193553] font-medium">
-                  {nacionalidade}
-                </Text>
+                <Text className="text-[13px] text-[#193553] font-medium">{nacionalidade}</Text>
                 <Ionicons name="chevron-down" size={16} color="#193553" />
               </View>
             </View>
 
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Localização
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Localização</Text>
               <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3 flex-row items-center justify-between">
                 <TextInput
                   value={localizacao}
@@ -246,9 +233,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
               onPress={handleBack}
               className="w-[45%] h-[48px] rounded-xl bg-white border border-[#193553] items-center justify-center active:opacity-75 shadow-2xs"
             >
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Cancelar
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Cancelar</Text>
             </Pressable>
 
             <Pressable
@@ -261,9 +246,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
               {aGuardar ? (
                 <ActivityIndicator size="small" color="#FFFFFF" />
               ) : (
-                <Text className="text-[14px] font-bold text-white">
-                  Guardar alterações
-                </Text>
+                <Text className="text-[14px] font-bold text-white">Guardar alterações</Text>
               )}
             </Pressable>
           </View>

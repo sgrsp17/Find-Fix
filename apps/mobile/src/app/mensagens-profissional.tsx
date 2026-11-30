@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -103,7 +96,10 @@ export default function PaginaMensagensProfissional() {
           TOPO: HEADER COM FUNDO PÊSSEGO E LOGÓTIPO CENTRAL FIND&FIX
           ========================================================================= */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -128,10 +124,7 @@ export default function PaginaMensagensProfissional() {
         >
           {/* Linha de Navegação: < Voltar à esquerda e Título ao centro */}
           <View className="relative w-full items-center justify-center mb-5">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Ionicons name="chevron-back" size={24} color="#193553" />
             </Pressable>
             <Text className="text-center text-[22px] font-extrabold text-[#193553] tracking-tight">
@@ -211,28 +204,17 @@ export default function PaginaMensagensProfissional() {
                   {/* Informações da Conversa */}
                   <View className="flex-1 mr-2">
                     <View className="flex-row items-center justify-between">
-                      <Text
-                        className="text-[15px] font-bold text-[#193553]"
-                        numberOfLines={1}
-                      >
+                      <Text className="text-[15px] font-bold text-[#193553]" numberOfLines={1}>
                         {item.nome}
                       </Text>
-                      <Text className="text-[11px] text-[#525F6E]">
-                        {item.dataHora}
-                      </Text>
+                      <Text className="text-[11px] text-[#525F6E]">{item.dataHora}</Text>
                     </View>
 
-                    <Text
-                      className="text-[12px] text-[#525F6E] mt-0.5"
-                      numberOfLines={1}
-                    >
+                    <Text className="text-[12px] text-[#525F6E] mt-0.5" numberOfLines={1}>
                       {item.servico}
                     </Text>
 
-                    <Text
-                      className="text-[12px] text-[#8A99A8] mt-0.5"
-                      numberOfLines={1}
-                    >
+                    <Text className="text-[12px] text-[#8A99A8] mt-0.5" numberOfLines={1}>
                       {item.ultimaMensagem}
                     </Text>
                   </View>
@@ -240,9 +222,7 @@ export default function PaginaMensagensProfissional() {
                   {/* Badge de Mensagens Não Lidas */}
                   {temNaoLida && (
                     <View className="h-[20px] w-[20px] items-center justify-center rounded-full bg-[#FF803E] ml-1">
-                      <Text className="text-[11px] font-bold text-white">
-                        {item.naoLidas}
-                      </Text>
+                      <Text className="text-[11px] font-bold text-white">{item.naoLidas}</Text>
                     </View>
                   )}
                 </Pressable>

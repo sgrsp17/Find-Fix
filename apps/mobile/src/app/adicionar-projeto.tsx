@@ -30,7 +30,7 @@ export default function PaginaAdicionarProjeto() {
 
   const [titulo, setTitulo] = useState('');
   const [servicoEspecialidade, setServicoEspecialidade] = useState(
-    'Eletricista / Instalações elétricas'
+    'Eletricista / Instalações elétricas',
   );
   const [mostrarDropdown, setMostrarDropdown] = useState(false);
   const [descricao, setDescricao] = useState('');
@@ -57,10 +57,7 @@ export default function PaginaAdicionarProjeto() {
 
   const handleSelecionarFoto = () => {
     setTemFoto(true);
-    Alert.alert(
-      'Fotografia Selecionada',
-      'Fotografia do trabalho adicionada com sucesso.'
-    );
+    Alert.alert('Fotografia Selecionada', 'Fotografia do trabalho adicionada com sucesso.');
   };
 
   const handlePublicar = async () => {
@@ -89,17 +86,13 @@ export default function PaginaAdicionarProjeto() {
         });
       }
 
-      Alert.alert(
-        'Sucesso',
-        'Projeto publicado com sucesso no seu portefólio!',
-        [{ text: 'OK', onPress: () => router.replace('/meu-portefolio' as any) }]
-      );
+      Alert.alert('Sucesso', 'Projeto publicado com sucesso no seu portefólio!', [
+        { text: 'OK', onPress: () => router.replace('/meu-portefolio' as any) },
+      ]);
     } catch {
-      Alert.alert(
-        'Sucesso',
-        'Projeto guardado no seu portefólio!',
-        [{ text: 'OK', onPress: () => router.replace('/meu-portefolio' as any) }]
-      );
+      Alert.alert('Sucesso', 'Projeto guardado no seu portefólio!', [
+        { text: 'OK', onPress: () => router.replace('/meu-portefolio' as any) },
+      ]);
     } finally {
       setAPublicar(false);
     }
@@ -143,9 +136,7 @@ export default function PaginaAdicionarProjeto() {
             className="flex-row items-center mb-1 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Portefólio
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Portefólio</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -161,9 +152,7 @@ export default function PaginaAdicionarProjeto() {
             <Pressable
               onPress={handleSelecionarFoto}
               className={`w-full rounded-2xl border-2 border-dashed items-center justify-center py-6 px-4 active:opacity-85 ${
-                temFoto
-                  ? 'border-[#2B4E73] bg-[#EBF3FA]'
-                  : 'border-[#CBD5E1] bg-white/70'
+                temFoto ? 'border-[#2B4E73] bg-[#EBF3FA]' : 'border-[#CBD5E1] bg-white/70'
               }`}
             >
               <View className="h-10 w-10 rounded-full bg-[#EDF3F8] items-center justify-center mb-2">
@@ -184,9 +173,7 @@ export default function PaginaAdicionarProjeto() {
 
           {/* Campo 2: Título do trabalho */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Título do trabalho
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Título do trabalho</Text>
             <TextInput
               value={titulo}
               onChangeText={setTitulo}
@@ -230,16 +217,12 @@ export default function PaginaAdicionarProjeto() {
                       setMostrarDropdown(false);
                     }}
                     className={`p-3 active:bg-[#F1F5F9] ${
-                      idx !== OPCOES_SERVICO.length - 1
-                        ? 'border-b border-[#F1F5F9]'
-                        : ''
+                      idx !== OPCOES_SERVICO.length - 1 ? 'border-b border-[#F1F5F9]' : ''
                     }`}
                   >
                     <Text
                       className={`text-[13px] ${
-                        servicoEspecialidade === op
-                          ? 'font-bold text-[#FF803E]'
-                          : 'text-[#193553]'
+                        servicoEspecialidade === op ? 'font-bold text-[#FF803E]' : 'text-[#193553]'
                       }`}
                     >
                       {op}
@@ -252,9 +235,7 @@ export default function PaginaAdicionarProjeto() {
 
           {/* Campo 4: Descrição */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Descrição
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Descrição</Text>
             <TextInput
               value={descricao}
               onChangeText={setDescricao}
@@ -271,9 +252,7 @@ export default function PaginaAdicionarProjeto() {
           <View className="flex-row items-center justify-between mb-6">
             {/* Coluna Esquerda: Localidade */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Localidade
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Localidade</Text>
               <TextInput
                 value={localidade}
                 onChangeText={setLocalidade}
@@ -285,9 +264,7 @@ export default function PaginaAdicionarProjeto() {
 
             {/* Coluna Direita: Data de conclusão */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Data de conclusão
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Data de conclusão</Text>
               <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3 flex-row items-center justify-between">
                 <TextInput
                   value={dataConclusao}
@@ -309,9 +286,7 @@ export default function PaginaAdicionarProjeto() {
               onPress={handleBack}
               className="w-[35%] h-[48px] rounded-xl bg-white border border-[#193553] items-center justify-center active:opacity-75 shadow-2xs"
             >
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Cancelar
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Cancelar</Text>
             </Pressable>
 
             <Pressable
@@ -324,9 +299,7 @@ export default function PaginaAdicionarProjeto() {
               {aPublicar ? (
                 <ActivityIndicator size="small" color="#193553" />
               ) : (
-                <Text className="text-[14px] font-extrabold text-[#193553]">
-                  Publicar projeto
-                </Text>
+                <Text className="text-[14px] font-extrabold text-[#193553]">Publicar projeto</Text>
               )}
             </Pressable>
           </View>

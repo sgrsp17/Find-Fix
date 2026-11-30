@@ -1,4 +1,12 @@
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -95,10 +103,7 @@ export default function PaginaDadosAcesso() {
         >
           {/* Linha de Navegação: < Voltar e Título */}
           <View className="relative w-full items-center justify-center mb-6">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[22px] font-extrabold text-[#193553] tracking-tight">
@@ -116,18 +121,12 @@ export default function PaginaDadosAcesso() {
               <View className="flex-row items-center flex-1 mr-2">
                 <Ionicons name="mail-outline" size={20} color="#193553" />
                 <View className="ml-3">
-                  <Text className="text-[14px] font-medium text-[#193553]">
-                    Email
-                  </Text>
-                  <Text className="text-[12px] text-[#525F6E] mt-0.5">
-                    {emailExibicao}
-                  </Text>
+                  <Text className="text-[14px] font-medium text-[#193553]">Email</Text>
+                  <Text className="text-[12px] text-[#525F6E] mt-0.5">{emailExibicao}</Text>
                 </View>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Alterar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Alterar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>
@@ -140,18 +139,14 @@ export default function PaginaDadosAcesso() {
               <View className="flex-row items-center flex-1 mr-2">
                 <Ionicons name="lock-closed-outline" size={20} color="#193553" />
                 <View className="ml-3">
-                  <Text className="text-[14px] font-medium text-[#193553]">
-                    Palavra-passe
-                  </Text>
+                  <Text className="text-[14px] font-medium text-[#193553]">Palavra-passe</Text>
                   <Text className="text-[14px] text-[#525F6E] tracking-widest mt-0.5">
                     ••••••••
                   </Text>
                 </View>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Alterar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Alterar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>

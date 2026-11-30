@@ -1,13 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -54,28 +46,27 @@ export default function PaginaDetalhesMarcacao() {
   };
 
   const handleCancelar = () => {
-    Alert.alert(
-      'Cancelar marcação',
-      'Tens a certeza que pretendes cancelar esta marcação?',
-      [
-        { text: 'Não', style: 'cancel' },
-        {
-          text: 'Sim, cancelar',
-          style: 'destructive',
-          onPress: () => {
-            Alert.alert('Sucesso', 'Marcação cancelada com sucesso.');
-            handleBack();
-          },
+    Alert.alert('Cancelar marcação', 'Tens a certeza que pretendes cancelar esta marcação?', [
+      { text: 'Não', style: 'cancel' },
+      {
+        text: 'Sim, cancelar',
+        style: 'destructive',
+        onPress: () => {
+          Alert.alert('Sucesso', 'Marcação cancelada com sucesso.');
+          handleBack();
         },
-      ]
-    );
+      },
+    ]);
   };
 
   return (
     <SafeAreaView className="flex-1 bg-[#FFC09F]" edges={['top']}>
       {/* Header Superior Pêssego com Logótipo Central */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -102,9 +93,7 @@ export default function PaginaDetalhesMarcacao() {
             className="flex-row items-center mb-2 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Calendário
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Calendário</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -177,9 +166,7 @@ export default function PaginaDetalhesMarcacao() {
 
             <View className="mt-1">
               <Text className="text-[12px] text-[#525F6E]">Contacto</Text>
-              <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">
-                {contacto}
-              </Text>
+              <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">{contacto}</Text>
             </View>
           </View>
 
@@ -189,9 +176,7 @@ export default function PaginaDetalhesMarcacao() {
           <View className="w-full rounded-2xl bg-[#F4F7FA] p-4 mb-4 border border-[#CBD5E1] shadow-2xs">
             <View className="flex-row items-center mb-3">
               <Ionicons name="location-outline" size={20} color="#193553" />
-              <Text className="text-[16px] font-extrabold text-[#193553] ml-1.5">
-                Localização
-              </Text>
+              <Text className="text-[16px] font-extrabold text-[#193553] ml-1.5">Localização</Text>
             </View>
 
             <View className="flex-row items-start justify-between">
@@ -204,9 +189,7 @@ export default function PaginaDetalhesMarcacao() {
 
               <View className="w-[52%]">
                 <Text className="text-[12px] text-[#525F6E]">Morada</Text>
-                <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">
-                  {morada}
-                </Text>
+                <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">{morada}</Text>
               </View>
             </View>
           </View>
@@ -215,12 +198,8 @@ export default function PaginaDetalhesMarcacao() {
               SECÇÃO: NOTAS
               =================================================================== */}
           <View className="mb-6 px-1">
-            <Text className="text-[14px] font-extrabold text-[#193553]">
-              Notas
-            </Text>
-            <Text className="text-[13px] text-[#525F6E] mt-0.5">
-              {notas}
-            </Text>
+            <Text className="text-[14px] font-extrabold text-[#193553]">Notas</Text>
+            <Text className="text-[13px] text-[#525F6E] mt-0.5">{notas}</Text>
           </View>
 
           {/* ===================================================================
@@ -240,9 +219,7 @@ export default function PaginaDetalhesMarcacao() {
                 color="#FFFFFF"
                 style={{ marginRight: 6 }}
               />
-              <Text className="text-[13px] font-bold text-white">
-                Reagendar marcação
-              </Text>
+              <Text className="text-[13px] font-bold text-white">Reagendar marcação</Text>
             </Pressable>
 
             {/* Botão Editar */}
@@ -258,9 +235,7 @@ export default function PaginaDetalhesMarcacao() {
                 color="#193553"
                 style={{ marginRight: 6 }}
               />
-              <Text className="text-[13px] font-bold text-[#193553]">
-                Editar marcação
-              </Text>
+              <Text className="text-[13px] font-bold text-[#193553]">Editar marcação</Text>
             </Pressable>
           </View>
 
@@ -269,9 +244,7 @@ export default function PaginaDetalhesMarcacao() {
             onPress={handleCancelar}
             className="w-full h-[48px] rounded-xl bg-[#F9EBE7] border border-[#D96628] items-center justify-center active:opacity-75 mt-1"
           >
-            <Text className="text-[14px] font-bold text-[#8B2519]">
-              Cancelar marcação
-            </Text>
+            <Text className="text-[14px] font-bold text-[#8B2519]">Cancelar marcação</Text>
           </Pressable>
         </ScrollView>
       </View>

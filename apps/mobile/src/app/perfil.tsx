@@ -1,5 +1,13 @@
 import { useEffect } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -25,7 +33,8 @@ export default function PaginaPerfil() {
 
   const isProfissional = user?.tipo === 'profissional';
   const nomeExibicao = user?.nome || (isProfissional ? 'João Ferreira' : 'Sofia Martins');
-  const emailExibicao = user?.email || (isProfissional ? 'joao.ferreira@findfix.pt' : 'sofia.martins@email.pt');
+  const emailExibicao =
+    user?.email || (isProfissional ? 'joao.ferreira@findfix.pt' : 'sofia.martins@email.pt');
 
   const handleLogout = async () => {
     await logout();
@@ -65,7 +74,9 @@ export default function PaginaPerfil() {
           {/* Mensagens */}
           <Pressable
             onPress={() =>
-              router.push(isProfissional ? ('/mensagens-profissional' as any) : ('/mensagens' as any))
+              router.push(
+                isProfissional ? ('/mensagens-profissional' as any) : ('/mensagens' as any),
+              )
             }
             className="h-11 w-11 items-center justify-center rounded-full bg-[#FF8E4D] active:opacity-75 shadow-sm relative"
           >
@@ -111,12 +122,8 @@ export default function PaginaPerfil() {
               <Ionicons name="person-outline" size={34} color="#193553" />
             </View>
             <View className="flex-1">
-              <Text className="text-[20px] font-extrabold text-[#193553]">
-                {nomeExibicao}
-              </Text>
-              <Text className="text-[14px] text-[#525F6E] mt-0.5">
-                {emailExibicao}
-              </Text>
+              <Text className="text-[20px] font-extrabold text-[#193553]">{nomeExibicao}</Text>
+              <Text className="text-[14px] text-[#525F6E] mt-0.5">{emailExibicao}</Text>
             </View>
           </View>
 
@@ -126,13 +133,9 @@ export default function PaginaPerfil() {
           <View className="w-full rounded-2xl bg-[#EDF3F8] p-4 mb-4 shadow-sm">
             {/* Topo do Card: Título e Badge "4 dados em falta" */}
             <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-[16px] font-bold text-[#193553]">
-                Informações pessoais
-              </Text>
+              <Text className="text-[16px] font-bold text-[#193553]">Informações pessoais</Text>
               <View className="rounded-full bg-white/80 px-2.5 py-0.5 shadow-xs">
-                <Text className="text-[11px] font-semibold text-[#193553]">
-                  4 dados em falta
-                </Text>
+                <Text className="text-[11px] font-semibold text-[#193553]">4 dados em falta</Text>
               </View>
             </View>
 
@@ -176,9 +179,7 @@ export default function PaginaPerfil() {
               onPress={() => router.push('/informacoes-pessoais' as any)}
               className="mt-4 w-full h-[46px] items-center justify-center rounded-xl bg-[#2B4E73] flex-row active:opacity-85 shadow-sm"
             >
-              <Text className="text-[15px] font-bold text-white mr-1">
-                Completar perfil
-              </Text>
+              <Text className="text-[15px] font-bold text-white mr-1">Completar perfil</Text>
               <Text className="text-[14px] font-bold text-white">›</Text>
             </Pressable>
           </View>
@@ -195,9 +196,7 @@ export default function PaginaPerfil() {
                 <Ionicons name="lock-closed-outline" size={24} color="#2B4E73" />
               </View>
               <View>
-                <Text className="text-[15px] font-bold text-[#193553]">
-                  Dados de acesso
-                </Text>
+                <Text className="text-[15px] font-bold text-[#193553]">Dados de acesso</Text>
                 <Text className="text-[12px] text-[#525F6E] mt-0.5">
                   Alterar email e palavra-passe
                 </Text>
@@ -214,9 +213,7 @@ export default function PaginaPerfil() {
             className="w-full rounded-xl bg-[#FFEBEB] border border-[#FFCDCD] py-3.5 flex-row items-center justify-center active:opacity-75 mt-1"
           >
             <Ionicons name="log-out-outline" size={20} color="#D32F2F" style={{ marginRight: 8 }} />
-            <Text className="text-[15px] font-bold text-[#D32F2F]">
-              Terminar Sessão
-            </Text>
+            <Text className="text-[15px] font-bold text-[#D32F2F]">Terminar Sessão</Text>
           </Pressable>
         </ScrollView>
 

@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -38,7 +31,8 @@ const AVALIACOES_MOCK: AvaliacaoItem[] = [
     iniciais: 'CM',
     data: '08 de outubro de 2026',
     estrelas: 5,
-    comentario: 'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
+    comentario:
+      'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
   },
   {
     id: '3',
@@ -103,7 +97,10 @@ export default function PaginaAvaliacoesRecebidas() {
 
             setAvaliacoes(formatadas);
             setTotalAvaliacoes(data.totalDocs || formatadas.length);
-            const soma = formatadas.reduce((acc: number, item: AvaliacaoItem) => acc + item.estrelas, 0);
+            const soma = formatadas.reduce(
+              (acc: number, item: AvaliacaoItem) => acc + item.estrelas,
+              0,
+            );
             const media = (soma / formatadas.length).toFixed(1).replace('.', ',');
             setMediaNota(media);
           }
@@ -174,9 +171,7 @@ export default function PaginaAvaliacoesRecebidas() {
             className="flex-row items-center mb-1 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              O meu perfil
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">O meu perfil</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -192,15 +187,11 @@ export default function PaginaAvaliacoesRecebidas() {
               <Text className="text-[42px] font-black text-[#193553] leading-none">
                 {mediaNota}
               </Text>
-              <Text className="text-[16px] font-bold text-[#193553] ml-1.5">
-                / 5
-              </Text>
+              <Text className="text-[16px] font-bold text-[#193553] ml-1.5">/ 5</Text>
             </View>
 
             <View className="flex-1">
-              <Text className="text-[15px] font-extrabold text-[#193553]">
-                Classificação geral
-              </Text>
+              <Text className="text-[15px] font-extrabold text-[#193553]">Classificação geral</Text>
               <Text className="text-[13px] text-[#525F6E] mt-0.5">
                 {totalAvaliacoes} avaliações
               </Text>
@@ -213,9 +204,7 @@ export default function PaginaAvaliacoesRecebidas() {
           <View className="flex-row items-center justify-between mb-4 z-20">
             {/* Coluna 1: Ordenar por */}
             <View className="w-[48%] relative">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Ordenar por
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Ordenar por</Text>
               <Pressable
                 onPress={() => {
                   setMostrarDropdownOrdenar(!mostrarDropdownOrdenar);
@@ -259,9 +248,7 @@ export default function PaginaAvaliacoesRecebidas() {
 
             {/* Coluna 2: Classificação */}
             <View className="w-[48%] relative">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Classificação
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Classificação</Text>
               <Pressable
                 onPress={() => {
                   setMostrarDropdownNota(!mostrarDropdownNota);
@@ -301,7 +288,7 @@ export default function PaginaAvaliacoesRecebidas() {
                           {opcao}
                         </Text>
                       </Pressable>
-                    )
+                    ),
                   )}
                 </View>
               )}
@@ -325,12 +312,8 @@ export default function PaginaAvaliacoesRecebidas() {
                     </Text>
                   </View>
                   <View className="flex-1">
-                    <Text className="text-[14px] font-bold text-[#193553]">
-                      {item.autor}
-                    </Text>
-                    <Text className="text-[12px] text-[#525F6E] mt-0.5">
-                      {item.data}
-                    </Text>
+                    <Text className="text-[14px] font-bold text-[#193553]">{item.autor}</Text>
+                    <Text className="text-[12px] text-[#525F6E] mt-0.5">{item.data}</Text>
                   </View>
                 </View>
 
@@ -348,9 +331,7 @@ export default function PaginaAvaliacoesRecebidas() {
                 </View>
 
                 {/* Comentário */}
-                <Text className="text-[13px] text-[#193553] leading-5">
-                  {item.comentario}
-                </Text>
+                <Text className="text-[13px] text-[#193553] leading-5">{item.comentario}</Text>
               </View>
             ))}
           </View>

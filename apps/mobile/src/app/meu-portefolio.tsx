@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -37,7 +30,7 @@ export default function PaginaMeuPortefolio() {
             headers: {
               Authorization: `JWT ${token}`,
             },
-          }
+          },
         );
         if (res.ok) {
           const data = await res.json();
@@ -113,29 +106,21 @@ export default function PaginaMeuPortefolio() {
             className="flex-row items-center mb-1 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Perfil
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Perfil</Text>
           </Pressable>
 
           {/* Título e Subtítulo */}
           <Text className="text-[24px] font-extrabold text-[#193553] tracking-tight">
             O meu portefólio
           </Text>
-          <Text className="text-[13px] text-[#525F6E] mt-0.5 mb-4">
-            Mostre o que sabe fazer.
-          </Text>
+          <Text className="text-[13px] text-[#525F6E] mt-0.5 mb-4">Mostre o que sabe fazer.</Text>
 
           {/* Status Badge: Contador de Projetos */}
           <View className="w-full rounded-2xl bg-white border border-[#E2E8F0] p-3.5 mb-4 flex-row items-center shadow-2xs">
-            <Ionicons
-              name="folder-outline"
-              size={18}
-              color="#193553"
-              style={{ marginRight: 10 }}
-            />
+            <Ionicons name="folder-outline" size={18} color="#193553" style={{ marginRight: 10 }} />
             <Text className="text-[13px] font-bold text-[#193553]">
-              {projetos.length} {projetos.length === 1 ? 'projeto publicado' : 'projetos publicados'}
+              {projetos.length}{' '}
+              {projetos.length === 1 ? 'projeto publicado' : 'projetos publicados'}
             </Text>
           </View>
 
@@ -160,7 +145,8 @@ export default function PaginaMeuPortefolio() {
 
               {/* Descrição */}
               <Text className="text-[12.5px] text-[#525F6E] text-center leading-5 mb-5 px-1">
-                Adicione fotografias e uma breve descrição dos seus trabalhos. Os projetos publicados serão apresentados no seu perfil público.
+                Adicione fotografias e uma breve descrição dos seus trabalhos. Os projetos
+                publicados serão apresentados no seu perfil público.
               </Text>
 
               {/* Botão de Ação CTA */}
@@ -168,15 +154,8 @@ export default function PaginaMeuPortefolio() {
                 onPress={() => router.push('/adicionar-projeto' as any)}
                 className="w-full h-[48px] rounded-xl bg-[#FF803E] flex-row items-center justify-center active:opacity-85 shadow-xs"
               >
-                <Ionicons
-                  name="add"
-                  size={20}
-                  color="#193553"
-                  style={{ marginRight: 4 }}
-                />
-                <Text className="text-[14px] font-extrabold text-[#193553]">
-                  Adicionar projeto
-                </Text>
+                <Ionicons name="add" size={20} color="#193553" style={{ marginRight: 4 }} />
+                <Text className="text-[14px] font-extrabold text-[#193553]">Adicionar projeto</Text>
               </Pressable>
             </View>
           ) : (
@@ -189,9 +168,7 @@ export default function PaginaMeuPortefolio() {
                   key={proj.id}
                   className="w-full rounded-2xl bg-white border border-[#E2E8F0] p-4 mb-3 shadow-2xs"
                 >
-                  <Text className="text-[15px] font-bold text-[#193553]">
-                    {proj.titulo}
-                  </Text>
+                  <Text className="text-[15px] font-bold text-[#193553]">{proj.titulo}</Text>
                   {proj.servicoEspecialidade ? (
                     <Text className="text-[12px] font-semibold text-[#FF803E] mt-0.5">
                       {proj.servicoEspecialidade}
@@ -207,9 +184,7 @@ export default function PaginaMeuPortefolio() {
                       {proj.localidade || 'Portugal'}
                     </Text>
                     {proj.dataConclusao ? (
-                      <Text className="text-[11px] text-[#8C9BAE]">
-                        {proj.dataConclusao}
-                      </Text>
+                      <Text className="text-[11px] text-[#8C9BAE]">{proj.dataConclusao}</Text>
                     ) : null}
                   </View>
                 </View>
@@ -219,12 +194,7 @@ export default function PaginaMeuPortefolio() {
                 onPress={() => router.push('/adicionar-projeto' as any)}
                 className="w-full h-[46px] rounded-xl bg-[#FF803E] flex-row items-center justify-center active:opacity-85 shadow-xs mt-2"
               >
-                <Ionicons
-                  name="add"
-                  size={19}
-                  color="#193553"
-                  style={{ marginRight: 4 }}
-                />
+                <Ionicons name="add" size={19} color="#193553" style={{ marginRight: 4 }} />
                 <Text className="text-[14px] font-extrabold text-[#193553]">
                   Adicionar outro projeto
                 </Text>
@@ -243,7 +213,8 @@ export default function PaginaMeuPortefolio() {
               style={{ marginRight: 8, marginTop: 1 }}
             />
             <Text className="flex-1 text-[12px] text-[#525F6E] leading-4">
-              Escolha fotografias nítidas e explique o serviço realizado para ajudar os clientes a conhecer o seu trabalho.
+              Escolha fotografias nítidas e explique o serviço realizado para ajudar os clientes a
+              conhecer o seu trabalho.
             </Text>
           </View>
         </ScrollView>

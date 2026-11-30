@@ -1,4 +1,12 @@
-﻿import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+﻿import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -135,7 +143,9 @@ export default function PaginaConstrucao() {
               <View key={item.id} className="w-[30%] items-center mb-8">
                 <Pressable
                   onPress={() => {
-                    router.push(`/especialistas?categoriaId=${item.id}&categoriaNome=${encodeURIComponent(item.nome)}`);
+                    router.push(
+                      `/especialistas?categoriaId=${item.id}&categoriaNome=${encodeURIComponent(item.nome)}`,
+                    );
                   }}
                   className="h-[74px] w-[74px] rounded-full bg-[#DCE7F0] items-center justify-center active:opacity-75 shadow-sm"
                 >
@@ -151,8 +161,6 @@ export default function PaginaConstrucao() {
             ))}
           </View>
         </ScrollView>
-
-
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)

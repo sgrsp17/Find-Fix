@@ -1,5 +1,13 @@
 ﻿import { useEffect } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -119,13 +127,12 @@ export default function HomeDashboard() {
             {/* Conteúdo textual */}
             <View className="p-4">
               <View className="flex-row items-center mb-1">
-                <Text className="text-[19px] font-extrabold text-[#193553]">
-                  Construção
-                </Text>
+                <Text className="text-[19px] font-extrabold text-[#193553]">Construção</Text>
                 <Text className="text-[19px] font-bold text-[#193553] ml-2">›</Text>
               </View>
               <Text className="text-[13px] text-[#525F6E] leading-[18px]">
-                Arquitetos, engenheiros, carpinteiros e especialistas para reformas, obras e acabamentos.
+                Arquitetos, engenheiros, carpinteiros e especialistas para reformas, obras e
+                acabamentos.
               </Text>
               <Pressable
                 onPress={() => router.push('/construcao')}
@@ -157,9 +164,7 @@ export default function HomeDashboard() {
               />
               {/* Badge: INTERIORES */}
               <View className="absolute top-3 left-3 rounded-md bg-[#193553] px-3 py-1 shadow-sm">
-                <Text className="text-[11px] font-bold text-white tracking-wider">
-                  INTERIORES
-                </Text>
+                <Text className="text-[11px] font-bold text-white tracking-wider">INTERIORES</Text>
               </View>
             </View>
 
@@ -182,8 +187,6 @@ export default function HomeDashboard() {
             </View>
           </Pressable>
         </ScrollView>
-
-
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)

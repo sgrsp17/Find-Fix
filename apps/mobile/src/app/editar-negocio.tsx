@@ -22,11 +22,9 @@ export default function PaginaEditarNegocio() {
   const [titular, setTitular] = useState(user?.nome || 'João Ferreira');
   const [nif, setNif] = useState('123456789');
   const [emailProfissional, setEmailProfissional] = useState(
-    user?.email || 'joao.ferreira@email.pt'
+    user?.email || 'joao.ferreira@email.pt',
   );
-  const [especialidade, setEspecialidade] = useState(
-    'Eletricista / Instalações elétricas'
-  );
+  const [especialidade, setEspecialidade] = useState('Eletricista / Instalações elétricas');
 
   const [competencias, setCompetencias] = useState([
     'Instalações elétricas',
@@ -35,9 +33,7 @@ export default function PaginaEditarNegocio() {
     'Tomadas e avarias',
   ]);
 
-  const [areaServico, setAreaServico] = useState(
-    'Lisboa, Oeiras, Amadora e Loures'
-  );
+  const [areaServico, setAreaServico] = useState('Lisboa, Oeiras, Amadora e Loures');
   const [morada, setMorada] = useState('');
   const [codigoPostal, setCodigoPostal] = useState('');
 
@@ -65,15 +61,11 @@ export default function PaginaEditarNegocio() {
 
   const handleAdicionarCompetencia = () => {
     Alert.prompt
-      ? Alert.prompt(
-          'Nova Competência',
-          'Introduz o nome da competência:',
-          (text) => {
-            if (text && text.trim()) {
-              setCompetencias((prev) => [...prev, text.trim()]);
-            }
+      ? Alert.prompt('Nova Competência', 'Introduz o nome da competência:', (text) => {
+          if (text && text.trim()) {
+            setCompetencias((prev) => [...prev, text.trim()]);
           }
-        )
+        })
       : Alert.alert('Adicionar', 'Adicionar nova competência.');
   };
 
@@ -104,9 +96,7 @@ export default function PaginaEditarNegocio() {
         { text: 'OK', onPress: handleBack },
       ]);
     } catch {
-      Alert.alert('Sucesso', 'Dados guardados com sucesso!', [
-        { text: 'OK', onPress: handleBack },
-      ]);
+      Alert.alert('Sucesso', 'Dados guardados com sucesso!', [{ text: 'OK', onPress: handleBack }]);
     } finally {
       setAGuardar(false);
     }
@@ -116,7 +106,10 @@ export default function PaginaEditarNegocio() {
     <SafeAreaView className="flex-1 bg-[#FFC09F]" edges={['top']}>
       {/* Header Superior Pêssego com Logótipo Central */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -143,9 +136,7 @@ export default function PaginaEditarNegocio() {
             className="flex-row items-center mb-1 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Perfil
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Perfil</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -159,9 +150,7 @@ export default function PaginaEditarNegocio() {
           {/* Linha 1 (2 Colunas): Titular & NIF / NIPC */}
           <View className="flex-row items-center justify-between mb-3.5">
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Titular
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Titular</Text>
               <TextInput
                 value={titular}
                 onChangeText={setTitular}
@@ -172,9 +161,7 @@ export default function PaginaEditarNegocio() {
             </View>
 
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                NIF / NIPC
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">NIF / NIPC</Text>
               <TextInput
                 value={nif}
                 onChangeText={setNif}
@@ -188,9 +175,7 @@ export default function PaginaEditarNegocio() {
 
           {/* Linha 2: Email Profissional */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Email profissional
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Email profissional</Text>
             <TextInput
               value={emailProfissional}
               onChangeText={setEmailProfissional}
@@ -204,9 +189,7 @@ export default function PaginaEditarNegocio() {
 
           {/* Linha 3: Especialidade (Dropdown) */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Especialidade
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Especialidade</Text>
             <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3.5 flex-row items-center justify-between">
               <Text className="text-[13px] text-[#193553] font-medium" numberOfLines={1}>
                 {especialidade}
@@ -218,16 +201,9 @@ export default function PaginaEditarNegocio() {
           {/* Linha 4: Competências e Tags */}
           <View className="mb-3.5">
             <View className="flex-row items-center justify-between mb-2">
-              <Text className="text-[12px] font-bold text-[#193553]">
-                Competências
-              </Text>
-              <Pressable
-                onPress={handleAdicionarCompetencia}
-                className="active:opacity-75"
-              >
-                <Text className="text-[12px] font-bold text-[#2B4E73]">
-                  + Adicionar
-                </Text>
+              <Text className="text-[12px] font-bold text-[#193553]">Competências</Text>
+              <Pressable onPress={handleAdicionarCompetencia} className="active:opacity-75">
+                <Text className="text-[12px] font-bold text-[#2B4E73]">+ Adicionar</Text>
               </Pressable>
             </View>
 
@@ -257,9 +233,7 @@ export default function PaginaEditarNegocio() {
 
           {/* Linha 5: Área de Serviço */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Área de serviço
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Área de serviço</Text>
             <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3.5 flex-row items-center justify-between">
               <TextInput
                 value={areaServico}
@@ -275,9 +249,7 @@ export default function PaginaEditarNegocio() {
           {/* Linha 6 (2 Colunas): Morada & Código Postal */}
           <View className="flex-row items-center justify-between mb-6">
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Morada
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Morada</Text>
               <TextInput
                 value={morada}
                 onChangeText={setMorada}
@@ -288,9 +260,7 @@ export default function PaginaEditarNegocio() {
             </View>
 
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Código postal
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Código postal</Text>
               <TextInput
                 value={codigoPostal}
                 onChangeText={setCodigoPostal}
@@ -309,9 +279,7 @@ export default function PaginaEditarNegocio() {
               onPress={handleBack}
               className="w-[45%] h-[48px] rounded-xl bg-white border border-[#193553] items-center justify-center active:opacity-75 shadow-2xs"
             >
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Cancelar
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Cancelar</Text>
             </Pressable>
 
             <Pressable
@@ -324,9 +292,7 @@ export default function PaginaEditarNegocio() {
               {aGuardar ? (
                 <ActivityIndicator size="small" color="#FFFFFF" />
               ) : (
-                <Text className="text-[14px] font-bold text-white">
-                  Guardar alterações
-                </Text>
+                <Text className="text-[14px] font-bold text-white">Guardar alterações</Text>
               )}
             </Pressable>
           </View>

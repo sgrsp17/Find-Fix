@@ -1,4 +1,12 @@
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -95,10 +103,7 @@ export default function PaginaInformacoesPessoais() {
         >
           {/* Linha de Navegação: < Voltar e Título */}
           <View className="relative w-full items-center justify-center mb-6">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[22px] font-extrabold text-[#193553] tracking-tight">
@@ -119,9 +124,7 @@ export default function PaginaInformacoesPessoais() {
             </View>
 
             <View className="ml-4">
-              <Text className="text-[18px] font-extrabold text-[#193553]">
-                {nomeExibicao}
-              </Text>
+              <Text className="text-[18px] font-extrabold text-[#193553]">{nomeExibicao}</Text>
               <Pressable
                 onPress={() => {
                   // Upload de foto de perfil
@@ -137,13 +140,9 @@ export default function PaginaInformacoesPessoais() {
 
           {/* Secção: Completar perfil + Badge */}
           <View className="flex-row items-center justify-between mb-3">
-            <Text className="text-[16px] font-bold text-[#193553]">
-              Completar perfil
-            </Text>
+            <Text className="text-[16px] font-bold text-[#193553]">Completar perfil</Text>
             <View className="rounded-full bg-[#FCE8DC] px-2.5 py-0.5">
-              <Text className="text-[11px] font-semibold text-[#193553]">
-                4 dados em falta
-              </Text>
+              <Text className="text-[11px] font-semibold text-[#193553]">4 dados em falta</Text>
             </View>
           </View>
 
@@ -163,9 +162,7 @@ export default function PaginaInformacoesPessoais() {
                 </Text>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Adicionar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>
@@ -184,9 +181,7 @@ export default function PaginaInformacoesPessoais() {
                 </Text>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Adicionar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>
@@ -200,14 +195,10 @@ export default function PaginaInformacoesPessoais() {
             >
               <View className="flex-row items-center">
                 <Ionicons name="globe-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">
-                  Nacionalidade
-                </Text>
+                <Text className="ml-3 text-[14px] font-medium text-[#193553]">Nacionalidade</Text>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Adicionar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>
@@ -221,14 +212,10 @@ export default function PaginaInformacoesPessoais() {
             >
               <View className="flex-row items-center">
                 <Ionicons name="location-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">
-                  Localização
-                </Text>
+                <Text className="ml-3 text-[14px] font-medium text-[#193553]">Localização</Text>
               </View>
               <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">
-                  Adicionar
-                </Text>
+                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
                 <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
               </View>
             </Pressable>

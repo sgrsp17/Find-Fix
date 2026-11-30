@@ -139,9 +139,7 @@ export default function PaginaMensagens() {
   const hasDbItems = conversas.length > 0;
   const listaFonte = hasDbItems ? conversas : showMockPreview ? EXEMPLOS_MOCKUP : [];
   const conversasFiltradas =
-    tabFiltro === 'nao_lidas'
-      ? listaFonte.filter((c) => (c.naoLidas ?? 0) > 0)
-      : listaFonte;
+    tabFiltro === 'nao_lidas' ? listaFonte.filter((c) => (c.naoLidas ?? 0) > 0) : listaFonte;
 
   const totalNaoLidas = listaFonte.reduce((acc, c) => acc + (c.naoLidas ?? 0), 0);
 
@@ -212,10 +210,7 @@ export default function PaginaMensagens() {
         >
           {/* Linha de Navegação: < Voltar e Título Central */}
           <View className="relative w-full items-center justify-center mb-4">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[24px] font-extrabold text-[#193553] tracking-tight">
@@ -230,16 +225,12 @@ export default function PaginaMensagens() {
               <Pressable
                 onPress={() => setTabFiltro('todas')}
                 className={`px-5 py-1.5 rounded-full mr-2.5 active:opacity-85 ${
-                  tabFiltro === 'todas'
-                    ? 'bg-[#FF803E]'
-                    : 'bg-transparent border border-[#DCE3EA]'
+                  tabFiltro === 'todas' ? 'bg-[#FF803E]' : 'bg-transparent border border-[#DCE3EA]'
                 }`}
               >
                 <Text
                   className={`text-[13px] ${
-                    tabFiltro === 'todas'
-                      ? 'font-bold text-white'
-                      : 'font-medium text-[#525F6E]'
+                    tabFiltro === 'todas' ? 'font-bold text-white' : 'font-medium text-[#525F6E]'
                   }`}
                 >
                   Todas
@@ -346,9 +337,7 @@ export default function PaginaMensagens() {
                     <View className="items-end justify-between self-stretch py-0.5">
                       <Text
                         className={`text-[11px] ${
-                          temNaoLidas
-                            ? 'font-semibold text-[#193553]'
-                            : 'text-[#7E8D9F]'
+                          temNaoLidas ? 'font-semibold text-[#193553]' : 'text-[#7E8D9F]'
                         }`}
                       >
                         {item.dataHora}
@@ -356,9 +345,7 @@ export default function PaginaMensagens() {
 
                       {temNaoLidas ? (
                         <View className="h-5 w-5 rounded-full bg-[#FF803E] items-center justify-center mt-1.5 shadow-sm">
-                          <Text className="text-[10px] font-bold text-white">
-                            {item.naoLidas}
-                          </Text>
+                          <Text className="text-[10px] font-bold text-white">{item.naoLidas}</Text>
                         </View>
                       ) : (
                         <View style={{ height: 20 }} />
@@ -380,7 +367,8 @@ export default function PaginaMensagens() {
                 Ainda não tens mensagens {tabFiltro === 'nao_lidas' ? 'por ler' : ''}
               </Text>
               <Text className="mt-2 text-center text-[13px] text-[#525F6E] leading-5 max-w-[280px]">
-                Quando contactares especialistas ou receberes orçamentos e respostas, as conversas surgirão aqui.
+                Quando contactares especialistas ou receberes orçamentos e respostas, as conversas
+                surgirão aqui.
               </Text>
               <Pressable
                 onPress={() => setShowMockPreview(true)}

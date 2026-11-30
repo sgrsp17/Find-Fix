@@ -175,10 +175,7 @@ export default function PaginaAlterarEmail() {
         >
           {/* Linha de Navegação: < Voltar e Título */}
           <View className="relative w-full items-center justify-center mb-6">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[22px] font-extrabold text-[#193553] tracking-tight">
@@ -188,7 +185,8 @@ export default function PaginaAlterarEmail() {
 
           {/* Subtítulo informativo */}
           <Text className="text-[13px] text-[#525F6E] mb-5 leading-relaxed">
-            Introduz o novo endereço de email associado à tua conta e confirma a tua palavra-passe para validar a alteração.
+            Introduz o novo endereço de email associado à tua conta e confirma a tua palavra-passe
+            para validar a alteração.
           </Text>
 
           {/* Card com Email Atual */}
@@ -198,17 +196,13 @@ export default function PaginaAlterarEmail() {
             </Text>
             <View className="flex-row items-center">
               <Ionicons name="mail-outline" size={18} color="#193553" />
-              <Text className="ml-2 text-[15px] font-bold text-[#193553]">
-                {emailAtual}
-              </Text>
+              <Text className="ml-2 text-[15px] font-bold text-[#193553]">{emailAtual}</Text>
             </View>
           </View>
 
           {/* Campo: Novo Email */}
           <View className="mb-4">
-            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">
-              Novo email
-            </Text>
+            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">Novo email</Text>
             <View className="h-[48px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 flex-row items-center">
               <Ionicons name="mail" size={18} color="#8A99A8" />
               <TextInput
@@ -226,9 +220,7 @@ export default function PaginaAlterarEmail() {
 
           {/* Campo: Palavra-passe Atual */}
           <View className="mb-6">
-            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">
-              Palavra-passe atual
-            </Text>
+            <Text className="text-[13px] font-bold text-[#193553] mb-1.5">Palavra-passe atual</Text>
             <View className="h-[48px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 flex-row items-center">
               <Ionicons name="lock-closed" size={18} color="#8A99A8" />
               <TextInput
@@ -257,18 +249,14 @@ export default function PaginaAlterarEmail() {
           {mensagemErro && (
             <View className="mb-4 rounded-xl bg-[#FDE8E8] border border-[#F8B4B4] p-3 flex-row items-center">
               <Ionicons name="alert-circle" size={18} color="#E02424" />
-              <Text className="ml-2 text-[13px] text-[#E02424] flex-1">
-                {mensagemErro}
-              </Text>
+              <Text className="ml-2 text-[13px] text-[#E02424] flex-1">{mensagemErro}</Text>
             </View>
           )}
 
           {mensagemSucesso && (
             <View className="mb-4 rounded-xl bg-[#DEF7EC] border border-[#BCF0DA] p-3 flex-row items-center">
               <Ionicons name="checkmark-circle" size={18} color="#0E9F6E" />
-              <Text className="ml-2 text-[13px] text-[#0E9F6E] flex-1">
-                {mensagemSucesso}
-              </Text>
+              <Text className="ml-2 text-[13px] text-[#0E9F6E] flex-1">{mensagemSucesso}</Text>
             </View>
           )}
 
@@ -283,9 +271,7 @@ export default function PaginaAlterarEmail() {
             {aGuardar ? (
               <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
-              <Text className="text-[15px] font-bold text-white">
-                Guardar novo email
-              </Text>
+              <Text className="text-[15px] font-bold text-white">Guardar novo email</Text>
             )}
           </Pressable>
         </ScrollView>

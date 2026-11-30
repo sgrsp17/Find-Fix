@@ -152,11 +152,7 @@ export default function PaginaMarcacoes() {
                 {/* O ponto do passo */}
                 <View
                   className={`h-2.5 w-2.5 rounded-full ${
-                    isCurrent
-                      ? 'bg-[#FF803E]'
-                      : isCompleted
-                        ? 'bg-[#193553]'
-                        : 'bg-[#C6D5E3]'
+                    isCurrent ? 'bg-[#FF803E]' : isCompleted ? 'bg-[#193553]' : 'bg-[#C6D5E3]'
                   }`}
                 />
                 {/* Linha que liga ao próximo passo (se não for o último) */}
@@ -331,7 +327,9 @@ export default function PaginaMarcacoes() {
               <Pressable
                 onPress={() => setTabAtiva('passadas')}
                 className={`px-6 py-2 rounded-full active:opacity-85 ${
-                  tabAtiva === 'passadas' ? 'bg-[#193553]' : 'bg-transparent border border-[#DCE3EA]'
+                  tabAtiva === 'passadas'
+                    ? 'bg-[#193553]'
+                    : 'bg-transparent border border-[#DCE3EA]'
                 }`}
               >
                 <Text
@@ -471,7 +469,8 @@ export default function PaginaMarcacoes() {
                 Ainda não tens marcações {tabAtiva}
               </Text>
               <Text className="mt-2 text-center text-[13px] text-[#525F6E] leading-5 max-w-[280px]">
-                Quando agendares serviços com os especialistas, poderás acompanhar o estado de cada visita aqui.
+                Quando agendares serviços com os especialistas, poderás acompanhar o estado de cada
+                visita aqui.
               </Text>
               <Pressable
                 onPress={() => setShowMockPreview(true)}

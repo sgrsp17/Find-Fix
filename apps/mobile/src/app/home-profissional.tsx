@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -32,7 +25,10 @@ export default function HomeProfissional() {
           TOPO: HEADER COM FUNDO PÊSSEGO E LOGÓTIPO CENTRAL FIND&FIX
           ========================================================================= */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -72,9 +68,7 @@ export default function HomeProfissional() {
           >
             {/* Topo do card: Título e Badge Hoje */}
             <View className="flex-row items-center justify-between mb-3">
-              <Text className="text-[16px] font-extrabold text-[#193553]">
-                Próximo atendimento
-              </Text>
+              <Text className="text-[16px] font-extrabold text-[#193553]">Próximo atendimento</Text>
               <View className="rounded-full bg-[#FDE8DC] px-2.5 py-0.5">
                 <Text className="text-[11px] font-bold text-[#D96628]">Hoje</Text>
               </View>
@@ -91,14 +85,13 @@ export default function HomeProfissional() {
               </View>
 
               <View className="flex-1">
-                <Text className="text-[16px] font-extrabold text-[#193553]">
-                  Maria Silva
-                </Text>
+                <Text className="text-[16px] font-extrabold text-[#193553]">Maria Silva</Text>
                 <Text className="text-[13px] font-semibold text-[#2B4E73] mt-0.5">
                   Fuga de água
                 </Text>
                 <Text className="text-[11px] italic text-[#525F6E] mt-1 leading-4">
-                  "De repente, o cano por baixo do lavatório começou a verter muita água pelas juntas e uniões."
+                  "De repente, o cano por baixo do lavatório começou a verter muita água pelas
+                  juntas e uniões."
                 </Text>
               </View>
             </View>
@@ -107,9 +100,7 @@ export default function HomeProfissional() {
             <View className="flex-row items-center justify-between pt-2.5 border-t border-[#DCE7F0]/60">
               <View>
                 <Text className="text-[11px] text-[#525F6E]">Horário</Text>
-                <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">
-                  14h00
-                </Text>
+                <Text className="text-[14px] font-extrabold text-[#193553] mt-0.5">14h00</Text>
               </View>
               <View className="items-end">
                 <Text className="text-[11px] text-[#525F6E]">Local</Text>
@@ -135,9 +126,7 @@ export default function HomeProfissional() {
               }}
               className="py-2.5 flex-row items-center justify-between border-b border-[#DCE7F0]/60 active:opacity-70"
             >
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Preparação da visita
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Preparação da visita</Text>
               <Ionicons name="chevron-forward" size={16} color="#193553" />
             </Pressable>
 
@@ -149,9 +138,7 @@ export default function HomeProfissional() {
               className="pt-2.5 flex-row items-center justify-between active:opacity-70"
             >
               <View>
-                <Text className="text-[14px] font-bold text-[#193553]">
-                  Orçamentos pendentes
-                </Text>
+                <Text className="text-[14px] font-bold text-[#193553]">Orçamentos pendentes</Text>
                 <Text className="text-[12px] text-[#525F6E] mt-0.5">
                   2 pedidos aguardam a sua resposta.
                 </Text>
@@ -206,36 +193,24 @@ export default function HomeProfissional() {
               ===================================================================== */}
           <View className="w-full rounded-2xl bg-[#FFF5ED] p-4 border border-[#FFA36B] shadow-2xs">
             <View className="flex-row items-center justify-between mb-2">
-              <Text className="text-[16px] font-extrabold text-[#193553]">
-                Classificação
-              </Text>
+              <Text className="text-[16px] font-extrabold text-[#193553]">Classificação</Text>
               <Pressable
                 onPress={() => {
                   // Ver avaliações
                 }}
                 className="rounded-full bg-white border border-[#CBD5E1] px-3 py-1 active:opacity-75"
               >
-                <Text className="text-[11px] font-bold text-[#193553]">
-                  Ver avaliações
-                </Text>
+                <Text className="text-[11px] font-bold text-[#193553]">Ver avaliações</Text>
               </Pressable>
             </View>
 
             <View className="flex-row items-center mt-1">
-              <Text className="text-[38px] font-extrabold text-[#193553]">
-                4,9
-              </Text>
-              <Text className="text-[14px] text-[#525F6E] font-medium self-end mb-2 ml-1">
-                / 5
-              </Text>
+              <Text className="text-[38px] font-extrabold text-[#193553]">4,9</Text>
+              <Text className="text-[14px] text-[#525F6E] font-medium self-end mb-2 ml-1">/ 5</Text>
 
               <View className="ml-4 justify-center">
-                <Text className="text-[13px] font-bold text-[#193553]">
-                  Classificação geral
-                </Text>
-                <Text className="text-[12px] text-[#525F6E] mt-0.5">
-                  38 avaliações
-                </Text>
+                <Text className="text-[13px] font-bold text-[#193553]">Classificação geral</Text>
+                <Text className="text-[12px] text-[#525F6E] mt-0.5">38 avaliações</Text>
               </View>
             </View>
           </View>

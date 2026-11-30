@@ -124,7 +124,10 @@ export default function PaginaAdicionarMarcacao() {
     <SafeAreaView className="flex-1 bg-[#FFC09F]" edges={['top']}>
       {/* Header Superior Pêssego com Logótipo Central */}
       <View className="bg-[#FFC09F] items-center justify-center py-3.5 shadow-xs z-10">
-        <Pressable onPress={() => router.push('/home-profissional' as any)} className="active:opacity-80">
+        <Pressable
+          onPress={() => router.push('/home-profissional' as any)}
+          className="active:opacity-80"
+        >
           <Image
             source={require('../../assets/images/logo-findfix.png')}
             style={{ width: 140, height: 46 }}
@@ -151,9 +154,7 @@ export default function PaginaAdicionarMarcacao() {
             className="flex-row items-center mb-2 active:opacity-75 -ml-1"
           >
             <Ionicons name="chevron-back" size={18} color="#193553" />
-            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">
-              Calendário
-            </Text>
+            <Text className="text-[14px] font-semibold text-[#193553] ml-0.5">Calendário</Text>
           </Pressable>
 
           {/* Título Principal */}
@@ -162,9 +163,7 @@ export default function PaginaAdicionarMarcacao() {
           </Text>
 
           {/* Auxiliar: * Campos obrigatórios */}
-          <Text className="text-[11px] text-[#525F6E] mb-4">
-            * Campos obrigatórios
-          </Text>
+          <Text className="text-[11px] text-[#525F6E] mb-4">* Campos obrigatórios</Text>
 
           {/* ===================================================================
               LINHA 1: NOME DO CLIENTE * & CONTACTO *
@@ -172,9 +171,7 @@ export default function PaginaAdicionarMarcacao() {
           <View className="flex-row items-center justify-between mb-3.5">
             {/* Nome do Cliente */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Nome do cliente *
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Nome do cliente *</Text>
               <TextInput
                 value={nomeCliente}
                 onChangeText={setNomeCliente}
@@ -186,9 +183,7 @@ export default function PaginaAdicionarMarcacao() {
 
             {/* Contacto */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Contacto *
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Contacto *</Text>
               <TextInput
                 value={contacto}
                 onChangeText={setContacto}
@@ -204,9 +199,7 @@ export default function PaginaAdicionarMarcacao() {
               LINHA 2: SERVIÇO *
               =================================================================== */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Serviço *
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Serviço *</Text>
             <TextInput
               value={servico}
               onChangeText={setServico}
@@ -220,9 +213,7 @@ export default function PaginaAdicionarMarcacao() {
               LINHA 3: DESCRIÇÃO
               =================================================================== */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Descrição
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Descrição</Text>
             <TextInput
               value={descricao}
               onChangeText={setDescricao}
@@ -241,9 +232,7 @@ export default function PaginaAdicionarMarcacao() {
           <View className="flex-row items-center justify-between mb-3.5">
             {/* Data */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Data *
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Data *</Text>
               <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3 flex-row items-center justify-between">
                 <TextInput
                   value={data}
@@ -258,9 +247,7 @@ export default function PaginaAdicionarMarcacao() {
 
             {/* Hora */}
             <View className="w-[48%]">
-              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-                Hora *
-              </Text>
+              <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Hora *</Text>
               <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3 flex-row items-center justify-between">
                 <TextInput
                   value={hora}
@@ -278,9 +265,7 @@ export default function PaginaAdicionarMarcacao() {
               LINHA 5: LOCALIDADE *
               =================================================================== */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Localidade *
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Localidade *</Text>
             <View className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3 flex-row items-center justify-between">
               <TextInput
                 value={localidade}
@@ -297,9 +282,7 @@ export default function PaginaAdicionarMarcacao() {
               LINHA 6: MORADA
               =================================================================== */}
           <View className="mb-3.5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Morada
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Morada</Text>
             <TextInput
               value={morada}
               onChangeText={setMorada}
@@ -313,9 +296,7 @@ export default function PaginaAdicionarMarcacao() {
               LINHA 7: NOTAS (OPCIONAL)
               =================================================================== */}
           <View className="mb-5">
-            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">
-              Notas (opcional)
-            </Text>
+            <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Notas (opcional)</Text>
             <TextInput
               value={notas}
               onChangeText={setNotas}
@@ -332,9 +313,7 @@ export default function PaginaAdicionarMarcacao() {
           {mensagemErro && (
             <View className="mb-4 rounded-xl bg-[#FDE8E8] border border-[#F8B4B4] p-3 flex-row items-center">
               <Ionicons name="alert-circle" size={18} color="#E02424" />
-              <Text className="ml-2 text-[12px] text-[#E02424] flex-1">
-                {mensagemErro}
-              </Text>
+              <Text className="ml-2 text-[12px] text-[#E02424] flex-1">{mensagemErro}</Text>
             </View>
           )}
 
@@ -347,9 +326,7 @@ export default function PaginaAdicionarMarcacao() {
               onPress={handleBack}
               className="w-[45%] h-[48px] rounded-xl bg-white border border-[#193553] items-center justify-center active:opacity-75 shadow-2xs"
             >
-              <Text className="text-[14px] font-bold text-[#193553]">
-                Cancelar
-              </Text>
+              <Text className="text-[14px] font-bold text-[#193553]">Cancelar</Text>
             </Pressable>
 
             {/* Botão Guardar Marcação */}
@@ -365,9 +342,7 @@ export default function PaginaAdicionarMarcacao() {
               ) : (
                 <>
                   <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 2 }} />
-                  <Text className="text-[14px] font-bold text-white">
-                    Guardar marcação
-                  </Text>
+                  <Text className="text-[14px] font-bold text-white">Guardar marcação</Text>
                 </>
               )}
             </Pressable>

@@ -200,10 +200,7 @@ export default function PaginaEspecialistas() {
         >
           {/* Linha de Navegação: < Voltar à esquerda e Título ao Centro */}
           <View className="relative w-full items-center justify-center mb-1">
-            <Pressable
-              onPress={handleBack}
-              className="absolute left-0 p-1 -ml-1 active:opacity-70"
-            >
+            <Pressable onPress={handleBack} className="absolute left-0 p-1 -ml-1 active:opacity-70">
               <Text className="text-[26px] font-bold text-[#193553]">‹</Text>
             </Pressable>
             <Text className="text-center text-[24px] font-extrabold text-[#193553] tracking-tight">
@@ -255,14 +252,14 @@ export default function PaginaEspecialistas() {
                   .replace('.', ',');
 
                 if (authLoading || !isAuthenticated) {
-    return (
-      <SafeAreaView className="flex-1 bg-[#FFFCF5] items-center justify-center">
-        <ActivityIndicator size="large" color="#FF803E" />
-      </SafeAreaView>
-    );
-  }
+                  return (
+                    <SafeAreaView className="flex-1 bg-[#FFFCF5] items-center justify-center">
+                      <ActivityIndicator size="large" color="#FF803E" />
+                    </SafeAreaView>
+                  );
+                }
 
-  return (
+                return (
                   <View
                     key={prof.id}
                     className="w-full rounded-2xl bg-[#F4F6F8] p-3.5 mb-3 flex-row items-center justify-between shadow-sm"
@@ -412,7 +409,8 @@ export default function PaginaEspecialistas() {
                 Ainda não existem especialistas registados
               </Text>
               <Text className="mt-2 text-center text-[13px] text-[#525F6E] leading-5 max-w-[280px]">
-                Quando os profissionais se registarem na aplicação ou forem adicionados, serão listados aqui neste formato.
+                Quando os profissionais se registarem na aplicação ou forem adicionados, serão
+                listados aqui neste formato.
               </Text>
               <Pressable
                 onPress={() => setShowMockPreview(true)}
