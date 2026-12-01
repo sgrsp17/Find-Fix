@@ -389,8 +389,10 @@ export interface Avaliacoe {
 export interface Diagnostico {
   id: number;
   cliente: number | Cliente;
+  estado: 'em_curso' | 'finalizado' | 'cancelado';
   area: 'construcao' | 'interiores';
   problemaDescrito: string;
+  local?: string | null;
   fotografias?: (number | Media)[] | null;
   urgencia?: ('low' | 'medium' | 'high') | null;
   causasProvaveis?:
@@ -402,6 +404,34 @@ export interface Diagnostico {
   precoMinimo?: number | null;
   precoMaximo?: number | null;
   especialidadeRecomendada?: string | null;
+  sinais?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  questionario?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  resultado?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  profissionalSugerido?: (number | null) | Profissionai;
   updatedAt: string;
   createdAt: string;
 }
@@ -727,8 +757,10 @@ export interface AvaliacoesSelect<T extends boolean = true> {
  */
 export interface DiagnosticosSelect<T extends boolean = true> {
   cliente?: T;
+  estado?: T;
   area?: T;
   problemaDescrito?: T;
+  local?: T;
   fotografias?: T;
   urgencia?: T;
   causasProvaveis?:
@@ -740,6 +772,10 @@ export interface DiagnosticosSelect<T extends boolean = true> {
   precoMinimo?: T;
   precoMaximo?: T;
   especialidadeRecomendada?: T;
+  sinais?: T;
+  questionario?: T;
+  resultado?: T;
+  profissionalSugerido?: T;
   updatedAt?: T;
   createdAt?: T;
 }

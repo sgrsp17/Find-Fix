@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, equipaOr, equipaOrDono } from '../access'
+import { adminOnly, equipaOnly, equipaOrDono } from '../access'
 import { campoDono } from '../fields/dono'
 
 /** Diagnósticos e análises geradas pelo assistente de Inteligência Artificial. */
@@ -9,10 +9,18 @@ export const Diagnosticos: CollectionConfig = {
   labels: { singular: 'Diagnóstico IA', plural: 'Diagnósticos IA' },
   admin: {
     useAsTitle: 'problemaDescrito',
-    defaultColumns: ['problemaDescrito', 'area', 'urgencia', 'cliente', 'createdAt'],
+    defaultColumns: [
+      'problemaDescrito',
+      'estado',
+      'especialidadeRecomendada',
+      'urgencia',
+      'cliente',
+      'createdAt',
+    ],
   },
   access: {
-    create: equipaOr('clientes'),
+    // Só as rotas /api/diagnostico (que aplicam o limite por utilizador) criam diagnósticos.
+    create: equipaOnly,
     // Descrições e fotografias da casa do cliente: só o próprio e a equipa (RGPD).
     read: equipaOrDono('cliente', 'clientes'),
     update: adminOnly,
@@ -20,6 +28,18 @@ export const Diagnosticos: CollectionConfig = {
   },
   fields: [
     campoDono('cliente', 'clientes', 'Cliente'),
+    {
+      name: 'estado',
+      type: 'select',
+      label: 'Estado',
+      required: true,
+      defaultValue: 'em_curso',
+      options: [
+        { label: 'Em curso', value: 'em_curso' },
+        { label: 'Finalizado', value: 'finalizado' },
+        { label: 'Cancelado (fotografia inadequada)', value: 'cancelado' },
+      ],
+    },
     {
       name: 'area',
       type: 'select',
@@ -35,6 +55,11 @@ export const Diagnosticos: CollectionConfig = {
       type: 'textarea',
       label: 'Descrição fornecida pelo cliente',
       required: true,
+    },
+    {
+      name: 'local',
+      type: 'text',
+      label: 'Onde precisa de ajuda',
     },
     {
       name: 'fotografias',
@@ -80,6 +105,27 @@ export const Diagnosticos: CollectionConfig = {
       name: 'especialidadeRecomendada',
       type: 'text',
       label: 'Especialidade recomendada (ex: Eletricista, Canalizador)',
+    },
+    {
+      name: 'sinais',
+      type: 'json',
+      label: 'Análise da fotografia (sinais visuais e adequação)',
+    },
+    {
+      name: 'questionario',
+      type: 'json',
+      label: 'Perguntas feitas e respostas do cliente',
+    },
+    {
+      name: 'resultado',
+      type: 'json',
+      label: 'Resultado completo devolvido ao cliente',
+    },
+    {
+      name: 'profissionalSugerido',
+      type: 'relationship',
+      relationTo: 'profissionais',
+      label: 'Profissional sugerido',
     },
   ],
 }
