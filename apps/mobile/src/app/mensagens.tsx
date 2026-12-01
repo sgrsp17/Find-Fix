@@ -13,6 +13,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { API_BASE_URL, cabecalhosApi } from '../lib/api';
+import { AssistenteFab } from '../components/AssistenteFab';
 
 interface ConversaItem {
   id: string;
@@ -377,23 +378,7 @@ export default function PaginaMensagens() {
           )}
         </ScrollView>
 
-        {/* =====================================================================
-            FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            ===================================================================== */}
-        <View className="absolute bottom-[76px] right-5 z-20">
-          <Pressable
-            onPress={() => {
-              // Assistente
-            }}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 52, height: 52 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
+        <AssistenteFab />
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)

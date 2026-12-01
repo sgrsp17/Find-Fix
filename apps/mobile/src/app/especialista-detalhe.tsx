@@ -275,24 +275,6 @@ export default function PaginaEspecialistaDetalhe() {
             </Pressable>
           </View>
         </ScrollView>
-
-        {/* ===================================================================
-            7. FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            =================================================================== */}
-        <View className="absolute bottom-5 right-5 z-20">
-          <Pressable
-            onPress={() => {
-              // Assistente
-            }}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 50, height: 50 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
       </View>
     </SafeAreaView>
   );

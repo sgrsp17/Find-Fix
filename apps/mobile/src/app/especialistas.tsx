@@ -18,6 +18,7 @@ import {
   type PublicProfessional,
 } from '@findfix/shared';
 import { API_BASE_URL } from '../lib/api';
+import { AssistenteFab } from '../components/AssistenteFab';
 
 const listaProfissionaisSchema = paginatedSchema(publicProfessionalSchema);
 
@@ -411,23 +412,7 @@ export default function PaginaEspecialistas() {
           )}
         </ScrollView>
 
-        {/* =====================================================================
-            FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            ===================================================================== */}
-        <View className="absolute bottom-[76px] right-5 z-20">
-          <Pressable
-            onPress={() => {
-              // Assistente
-            }}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 52, height: 52 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
+        <AssistenteFab />
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE
