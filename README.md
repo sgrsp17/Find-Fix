@@ -97,6 +97,16 @@ NODE_ENV=production NODE_OPTIONS=--no-deprecation node --no-warnings --env-file=
 
 Usa-se o `node` diretamente porque o `npx payload` não aceita o `--env-file` dentro do `NODE_OPTIONS`. O `NODE_ENV=production` desliga o `push` do esquema. Se a migração já estiver aplicada, não repete nada.
 
+## Assistente de diagnóstico (IA)
+
+O cliente fotografa o problema, descreve-o e responde a perguntas adaptadas; no fim recebe uma orientação e um profissional sugerido (por agora só a área Construção). Está em `apps/web/src/lib/ai/` (módulo isolado) e `apps/web/src/diagnostico/endpoints.ts` (rotas).
+
+- **Rotas** (só clientes com sessão): `POST /api/diagnosticos/iniciar` (foto + descrição + local), `POST /api/diagnosticos/:id/refinar` e `POST /api/diagnosticos/:id/concluir`. Os esquemas de pedido e resposta estão em `@findfix/shared`. Só estas rotas criam diagnósticos: o `POST /api/diagnosticos` direto é só da equipa.
+- **Fotografia**: o modelo avalia se serve (`ok`, `fora_do_tema`, `conteudo_improprio`, `pessoas_visiveis` ou `ilegivel`). Se não servir, o diagnóstico é cancelado e a fotografia apagada. As perguntas vêm de regras fixas ligadas aos sinais vistos (`lib/ai/regras.ts`, por exemplo, esquentador visível → "Sente cheiro a gás?") mais até 2 perguntas do modelo. Os avisos de segurança (gás, faíscas) não dependem da IA.
+- **Limite**: por omissão 3 diagnósticos por cliente e 200 no total, por dia (`AI_LIMITE_DIAGNOSTICOS_DIA` e `AI_LIMITE_GLOBAL_DIA`), para não esgotar a quota gratuita. Contam os diagnósticos iniciados nas últimas 24 horas, incluindo os cancelados.
+- **Gemini**: a chave (`GEMINI_API_KEY`) cria-se no [Google AI Studio](https://aistudio.google.com/apikey) e só existe no servidor (na Vercel, em `apps/web`, seguida de Redeploy). Sem chave, em desenvolvimento usa-se o modo simulado; em produção o assistente responde que não está disponível. Com `AI_MODE=mock` usa-se sempre o modo simulado (demonstrações e testes sem gastar quota). No modo simulado, uma descrição com "fora do tema" simula uma fotografia inadequada.
+- No `/admin`, a lista "Diagnósticos IA" mostra todos os diagnósticos; a coluna "Estado" distingue os finalizados dos em curso e dos cancelados (filtrar por estado dá só os finalizados).
+
 ## Qualidade
 
 ```bash
@@ -119,7 +129,7 @@ Tudo em planos gratuitos:
 - **Porquê dois projetos e não um:** cada app tem o seu deploy e as suas pré-visualizações por PR, e uma não parte a outra. O preço é que a PWA e a API ficam em domínios diferentes, por isso a API só aceita chamadas das origens listadas na variável `CORS_ORIGINS`.
 - Cada merge na `main` publica em produção. Cada app tem o seu `vercel.json` (instalação a partir da raiz do monorepo e comandos de build).
 
-Variáveis de ambiente do servidor (`apps/web`): `DATABASE_URL`, `PAYLOAD_SECRET`, `CORS_ORIGINS` e, só em produção, `BLOB_READ_WRITE_TOKEN`. Nunca vão para o repositório (só o `.env.example`). Na Vercel as variáveis só se aplicam a deploys novos: depois de as alterar, fazer Redeploy.
+Variáveis de ambiente do servidor (`apps/web`): `DATABASE_URL`, `PAYLOAD_SECRET`, `CORS_ORIGINS` e, só em produção, `BLOB_READ_WRITE_TOKEN` e `GEMINI_API_KEY` (ver o assistente de diagnóstico). Nunca vão para o repositório (só o `.env.example`). Na Vercel as variáveis só se aplicam a deploys novos: depois de as alterar, fazer Redeploy.
 
 Variável da PWA (`apps/mobile`): `EXPO_PUBLIC_API_URL`, o URL da API (em produção `https://find-fix-website.vercel.app`). Sem ela, a app usa `http://localhost:3000`. É pública, porque entra no bundle e é lida na build: nunca pôr segredos em variáveis `EXPO_PUBLIC_*`. O endereço e os cabeçalhos dos pedidos estão em `apps/mobile/src/lib/api.ts`.
 
