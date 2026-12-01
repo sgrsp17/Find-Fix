@@ -171,7 +171,7 @@ Localização: ${local}
 
 1. "adequacao": "ok" só se a imagem mostra um problema de construção/reparação numa casa. Usa "fora_do_tema" se mostra outra coisa (animais, comida, paisagens, capturas de ecrã...), "conteudo_improprio" se for sexual, violento ou ofensivo, "pessoas_visiveis" se o foco são pessoas ou rostos, "ilegivel" se estiver demasiado escura ou desfocada.
 2. "sinais": para cada sinal da lista fechada, diz se está visível ("sim"), claramente ausente ("nao") ou "incerto", com a confiança entre 0 e 1.
-3. "perguntasExtra": no máximo 2 perguntas de escolha (2 a 5 opções) que um profissional faria e que o resto não cobre. Ids simples em minúsculas com prefixo "ia_". Se a adequação não for "ok", devolve listas vazias.`,
+3. "perguntasExtra": no máximo 2 perguntas de escolha (2 a 5 opções) que um profissional faria e que o resto não cobre. Ids simples em minúsculas com prefixo "ia_". Em "sugeridas" só pões ids de opções que a fotografia já confirme (normalmente vazio), nunca texto. Se a adequação não for "ok", devolve listas vazias.`,
           },
         ],
         esquemaAnaliseFotografia,

@@ -156,3 +156,19 @@ export function descreverRespostas(
     })
     .join('\n')
 }
+
+/**
+ * Limpa uma pergunta gerada pelo modelo: não se confia no que ele devolve. Garante que as opções
+ * têm ids únicos, que as sugeridas são ids de opções que existem e que o id não colide com o das
+ * perguntas das regras (por isso começa por "ia_").
+ */
+export function normalizarPerguntaIA(pergunta: DiagnosisQuestion): DiagnosisQuestion {
+  const vistos = new Set<string>()
+  const opcoes = pergunta.opcoes.filter((o) => !vistos.has(o.id) && vistos.add(o.id))
+  return {
+    ...pergunta,
+    id: pergunta.id.startsWith('ia_') ? pergunta.id : `ia_${pergunta.id}`,
+    opcoes,
+    sugeridas: pergunta.sugeridas.filter((id) => vistos.has(id)),
+  }
+}

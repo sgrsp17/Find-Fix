@@ -15,7 +15,7 @@ import type { Endpoint, PayloadRequest, Where } from 'payload'
 import { ErroIA, obterFornecedor, type FornecedorIA } from '../lib/ai'
 import { ImagemInvalidaErro, lerImagem } from '../lib/ai/imagem'
 import { estadoDoLimite } from '../lib/ai/limite'
-import { avisoDeSeguranca, perguntasIniciais } from '../lib/ai/regras'
+import { avisoDeSeguranca, normalizarPerguntaIA, perguntasIniciais } from '../lib/ai/regras'
 import type { Diagnostico } from '../payload-types'
 
 /** Máximo de chamadas ao modelo por diagnóstico (análise, refinar, concluir e repetições). */
@@ -203,7 +203,10 @@ const iniciar: Endpoint = {
       })
     }
 
-    const perguntas = [...perguntasIniciais(analise), ...analise.perguntasExtra]
+    const perguntas = [
+      ...perguntasIniciais(analise),
+      ...analise.perguntasExtra.map(normalizarPerguntaIA),
+    ]
     const questionario: DiagnosisQuestionnaire = {
       etapa: 'perguntas',
       chamadas: 1,
@@ -269,7 +272,9 @@ const refinar: Endpoint = {
 
     // Sem repetir ids da primeira ronda (as respostas das duas rondas juntam-se por id).
     const idsUsados = new Set(questionario.ronda1.map((p) => p.id))
-    const perguntas = resposta.perguntas.filter((p) => !idsUsados.has(p.id))
+    const perguntas = resposta.perguntas
+      .map(normalizarPerguntaIA)
+      .filter((p) => !idsUsados.has(p.id))
     const aviso = avisoDeSeguranca(corpo.data.respostas) ?? resposta.aviso
 
     await req.payload.update({
