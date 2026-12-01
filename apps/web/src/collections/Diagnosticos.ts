@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { adminOnly, equipaOnly, equipaOrDono } from '../access'
+import { endpointsDiagnostico } from '../diagnostico/endpoints'
 import { campoDono } from '../fields/dono'
 
 /** Diagnósticos e análises geradas pelo assistente de Inteligência Artificial. */
@@ -18,6 +19,8 @@ export const Diagnosticos: CollectionConfig = {
       'createdAt',
     ],
   },
+  // Rotas do assistente: /api/diagnosticos/iniciar, /:id/refinar e /:id/concluir.
+  endpoints: endpointsDiagnostico,
   access: {
     // Só as rotas /api/diagnostico (que aplicam o limite por utilizador) criam diagnósticos.
     create: equipaOnly,
