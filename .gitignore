@@ -12,3 +12,6 @@ expo-env.d.ts
 # Documentação/gestão do projeto (fora do repositório)
 /Documentacao_Projeto/
 .claude/
+
+# Uploads locais do Payload (Media em desenvolvimento)
+apps/web/media/

@@ -110,13 +110,16 @@ O CI (GitHub Actions) corre formatação, lint, typecheck e as builds da app e d
 Tudo em planos gratuitos:
 
 - **Neon:** PostgreSQL + PostGIS, região UE. Adormece sem pedidos e demora a acordar.
+- **Vercel Blob:** ficheiros da coleção `media` (fotografias e documentos). Na Vercel o disco das funções é só de leitura, por isso os uploads não podem ficar em disco. Em local, sem token, ficam em `apps/web/media/`.
 - **Dois projetos Vercel (plano Hobby) a partir deste repositório**, cada um com a sua pasta raiz:
   - `apps/mobile` → a PWA (build estática): <https://find-fix-mobile.vercel.app>
   - `apps/web` → a API e o `/admin` (funções serverless): <https://find-fix-website.vercel.app> (backoffice em <https://find-fix-website.vercel.app/admin>)
 - **Porquê dois projetos e não um:** cada app tem o seu deploy e as suas pré-visualizações por PR, e uma não parte a outra. O preço é que a PWA e a API ficam em domínios diferentes, por isso a API só aceita chamadas das origens listadas na variável `CORS_ORIGINS`.
 - Cada merge na `main` publica em produção. Cada app tem o seu `vercel.json` (instalação a partir da raiz do monorepo e comandos de build).
 
-Variáveis de ambiente do servidor (`apps/web`): `DATABASE_URL`, `PAYLOAD_SECRET` e `CORS_ORIGINS`. Nunca vão para o repositório (só o `.env.example`). Na Vercel as variáveis só se aplicam a deploys novos: depois de as alterar, fazer Redeploy.
+Variáveis de ambiente do servidor (`apps/web`): `DATABASE_URL`, `PAYLOAD_SECRET`, `CORS_ORIGINS` e, só em produção, `BLOB_READ_WRITE_TOKEN`. Nunca vão para o repositório (só o `.env.example`). Na Vercel as variáveis só se aplicam a deploys novos: depois de as alterar, fazer Redeploy.
+
+O `BLOB_READ_WRITE_TOKEN` é criado pela Vercel ao ligar um Blob store ao projeto `apps/web` (Storage → Create → Blob). Sem ele, os uploads em produção falham. O Blob só tem acesso público: os ficheiros ficam com nome aleatório e a app deve usar sempre o `url` devolvido pela API, que aplica as permissões da `media`. Os uploads pela API estão limitados a 4,5 MB pela Vercel, por isso a app deve reduzir as fotografias antes de as enviar.
 
 O `CORS_ORIGINS` também alimenta a proteção CSRF do Payload, que só aceita o cookie de sessão se a origem do pedido estiver na lista. Por isso tem de incluir **o URL da própria API** (para o `/admin` poder guardar e apagar), o da PWA e, se for preciso, o de desenvolvimento, sem espaços nem barra final:
 
