@@ -13,8 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 export default function PaginaEditarNegocio() {
   const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
@@ -78,10 +77,7 @@ export default function PaginaEditarNegocio() {
       if (user?.id && token) {
         await fetch(`${API_BASE_URL}/api/profissionais/${user.id}`, {
           method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `JWT ${token}`,
-          },
+          headers: cabecalhosApi(token),
           body: JSON.stringify({
             titular,
             nif,

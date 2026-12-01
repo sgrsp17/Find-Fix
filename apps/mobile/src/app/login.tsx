@@ -12,8 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAuth } from '../context/AuthContext';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 export default function Login() {
   const { login } = useAuth();
@@ -62,7 +61,7 @@ export default function Login() {
 
     try {
       const body = JSON.stringify({ email: trimmedEmail, password });
-      const headers = { 'Content-Type': 'application/json' };
+      const headers = cabecalhosApi();
 
       // Tenta login como Cliente (com timeout de 4 segundos)
       const controller = new AbortController();

@@ -12,8 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 interface ConversaItem {
   id: string;
@@ -93,11 +92,7 @@ export default function PaginaMensagens() {
     async function carregarConversas() {
       setLoading(true);
       try {
-        const headers: Record<string, string> = {};
-        if (token) {
-          headers['Authorization'] = `JWT ${token}`;
-        }
-        const res = await fetch(`${API_BASE_URL}/api/mensagens`, { headers });
+        const res = await fetch(`${API_BASE_URL}/api/mensagens`, { headers: cabecalhosApi(token) });
         const data = await res.json().catch(() => null);
 
         if (isMounted && data && Array.isArray(data.docs)) {

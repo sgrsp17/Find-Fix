@@ -11,8 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 const SERVICOS_CONSTRUCAO = [
   'Canalizador',
@@ -227,9 +226,7 @@ export default function RegistoEmpresa() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/profissionais`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: cabecalhosApi(),
         body: JSON.stringify({
           nome: nome.trim(),
           email: emailProfissional.trim().toLowerCase(),

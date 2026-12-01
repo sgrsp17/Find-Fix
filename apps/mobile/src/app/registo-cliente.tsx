@@ -10,8 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 export default function RegistoCliente() {
   const [nome, setNome] = useState('');
@@ -91,9 +90,7 @@ export default function RegistoCliente() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/clientes`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: cabecalhosApi(),
         body: JSON.stringify({
           nome: trimmedNome,
           email: trimmedEmail,

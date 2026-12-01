@@ -13,8 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
 export default function PaginaPedirMarcacao() {
   const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
@@ -83,10 +82,7 @@ export default function PaginaPedirMarcacao() {
 
       const res = await fetch(`${API_BASE_URL}/api/marcacoes`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `JWT ${token}` } : {}),
-        },
+        headers: cabecalhosApi(token),
         body: JSON.stringify(payloadBody),
       });
 
