@@ -139,6 +139,25 @@ export const diagnosisResultSchema = z.object({
 });
 export type DiagnosisResult = z.infer<typeof diagnosisResultSchema>;
 
+export const diagnosisConcludeResponseSchema = z.object({
+  resultado: diagnosisResultSchema,
+  /** Profissional da especialidade sugerida (o melhor classificado, de preferência na mesma zona). */
+  profissionalSugeridoId: idSchema.nullable(),
+});
+export type DiagnosisConcludeResponse = z.infer<typeof diagnosisConcludeResponseSchema>;
+
+/** Estado do questionário guardado no diagnóstico, para o servidor validar a ordem dos passos. */
+export const diagnosisQuestionnaireSchema = z.object({
+  etapa: z.enum(['perguntas', 'refinado']),
+  /** Chamadas feitas ao modelo (limita o custo de um mesmo diagnóstico). */
+  chamadas: z.number().int().nonnegative(),
+  ronda1: z.array(diagnosisQuestionSchema),
+  respostas1: diagnosisAnswersSchema.nullable(),
+  ronda2: z.array(diagnosisQuestionSchema),
+  respostas2: diagnosisAnswersSchema.nullable().default(null),
+});
+export type DiagnosisQuestionnaire = z.infer<typeof diagnosisQuestionnaireSchema>;
+
 // ---------------------------------------------------------------------------
 // Respostas da API (a app valida o que recebe antes de o usar)
 // ---------------------------------------------------------------------------
