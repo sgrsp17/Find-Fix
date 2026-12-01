@@ -11,8 +11,8 @@ export const Clientes: CollectionConfig = {
   access: {
     admin: () => false,
     create: () => true, // registo aberto
-    read: equipaOrSelf,
-    update: equipaOrSelf,
+    read: equipaOrSelf('clientes'),
+    update: equipaOrSelf('clientes'),
     delete: adminOnly,
   },
   fields: [

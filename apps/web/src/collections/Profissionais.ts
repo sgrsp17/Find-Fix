@@ -1,6 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, adminOnlyField, equipaOrSelf } from '../access'
+import { adminOnly, adminOnlyField, equipaOrSelf, equipaOrSelfField } from '../access'
+
+// Dados pessoais e fiscais: o perfil é público, mas estes campos só os vê o próprio e a equipa (RGPD).
+const dadosPrivados = { read: equipaOrSelfField('profissionais') }
+
+// Escritos só pelos hooks do servidor (Local API, que ignora estas regras).
+const calculadoPeloServidor = { create: () => false, update: () => false }
 
 /** Profissionais / Especialistas: entram pela app (JWT) e têm perfil público na plataforma. */
 export const Profissionais: CollectionConfig = {
@@ -12,10 +18,13 @@ export const Profissionais: CollectionConfig = {
     admin: () => false,
     create: () => true, // registo aberto
     read: () => true, // clientes podem consultar profissionais e ver o perfil público
-    update: equipaOrSelf,
+    update: equipaOrSelf('profissionais'),
     delete: adminOnly,
   },
   fields: [
+    // Junta-se ao campo de email da autenticação; só muda quem o pode ler.
+    { name: 'email', type: 'email', access: dadosPrivados },
+
     // -------------------------------------------------------------------------
     // Informações Pessoais
     // -------------------------------------------------------------------------
@@ -27,11 +36,13 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'telemovel',
+      access: dadosPrivados,
       type: 'text',
       label: 'Telemóvel',
     },
     {
       name: 'dataNascimento',
+      access: dadosPrivados,
       type: 'date',
       label: 'Data de nascimento',
       admin: {
@@ -42,6 +53,7 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'nacionalidade',
+      access: dadosPrivados,
       type: 'text',
       label: 'Nacionalidade',
       defaultValue: 'Portugal',
@@ -63,11 +75,13 @@ export const Profissionais: CollectionConfig = {
     // -------------------------------------------------------------------------
     {
       name: 'titular',
+      access: dadosPrivados,
       type: 'text',
       label: 'Titular do negócio / Nome fiscal',
     },
     {
       name: 'nif',
+      access: dadosPrivados,
       type: 'text',
       label: 'NIF / NIPC',
     },
@@ -117,26 +131,31 @@ export const Profissionais: CollectionConfig = {
     },
     {
       name: 'morada',
+      access: dadosPrivados,
       type: 'text',
       label: 'Morada comercial / Rua',
     },
     {
       name: 'numeroAndar',
+      access: dadosPrivados,
       type: 'text',
       label: 'Número do andar (opcional)',
     },
     {
       name: 'numeroPorta',
+      access: dadosPrivados,
       type: 'text',
       label: 'Número da porta (opcional)',
     },
     {
       name: 'codigoPostal',
+      access: dadosPrivados,
       type: 'text',
       label: 'Código postal',
     },
     {
       name: 'documentos',
+      access: dadosPrivados,
       type: 'upload',
       relationTo: 'media',
       hasMany: true,
@@ -147,22 +166,26 @@ export const Profissionais: CollectionConfig = {
       type: 'checkbox',
       label: 'Profissional verificado pela equipa',
       defaultValue: false,
+      // Só o admin da equipa valida a documentação: nem no registo (aberto) o próprio o pode marcar.
       access: {
-        update: adminOnlyField, // Só admins da equipa podem validar a documentação
+        create: adminOnlyField,
+        update: adminOnlyField,
       },
     },
 
     // -------------------------------------------------------------------------
     // Estatísticas e Classificação
+    // Calculadas a partir das avaliações (ver hooks em Avaliacoes.ts); ninguém as edita pela API.
     // -------------------------------------------------------------------------
     {
       name: 'classificacaoMedia',
       type: 'number',
       label: 'Classificação média (1 a 5)',
-      min: 0,
+      min: 1,
       max: 5,
-      defaultValue: 5,
+      access: calculadoPeloServidor,
       admin: {
+        readOnly: true,
         step: 0.1,
       },
     },
@@ -172,6 +195,10 @@ export const Profissionais: CollectionConfig = {
       label: 'Total de avaliações',
       defaultValue: 0,
       min: 0,
+      access: calculadoPeloServidor,
+      admin: {
+        readOnly: true,
+      },
     },
   ],
 }

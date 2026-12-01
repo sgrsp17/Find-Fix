@@ -236,6 +236,18 @@ export interface Cliente {
 export interface Media {
   id: number;
   alt?: string | null;
+  publico?: boolean | null;
+  dono?:
+    | ({
+        relationTo: 'clientes';
+        value: number | Cliente;
+      } | null)
+    | ({
+        relationTo: 'profissionais';
+        value: number | Profissionai;
+      } | null);
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -364,7 +376,7 @@ export interface Avaliacoe {
   id: number;
   profissional: number | Profissionai;
   cliente: number | Cliente;
-  marcacao?: (number | null) | Marcacoe;
+  marcacao: number | Marcacoe;
   classificacao: number;
   comentario?: string | null;
   updatedAt: string;
@@ -621,6 +633,10 @@ export interface ProfissionaisSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  publico?: T;
+  dono?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
