@@ -21,36 +21,41 @@ export default function PaginaMeuPortefolio() {
   const [projetos, setProjetos] = useState<ProjetoItem[]>([]);
   const [carregando, setCarregando] = useState(true);
 
-  const carregarProjetos = async () => {
-    try {
-      if (user?.id && token) {
-        const res = await fetch(
-          `${API_BASE_URL}/api/portfolio?where[profissional][equals]=${user.id}&depth=1`,
-          {
-            headers: {
-              Authorization: `JWT ${token}`,
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregarProjetos() {
+      try {
+        if (user?.id && token) {
+          const res = await fetch(
+            `${API_BASE_URL}/api/portfolio?where[profissional][equals]=${user.id}&depth=1`,
+            {
+              headers: {
+                Authorization: `JWT ${token}`,
+              },
             },
-          },
-        );
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.docs && Array.isArray(data.docs)) {
-            setProjetos(data.docs);
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (ativo && data?.docs && Array.isArray(data.docs)) {
+              setProjetos(data.docs);
+            }
           }
         }
+      } catch {
+        // Ignora erro de rede e mantém estado local
+      } finally {
+        if (ativo) setCarregando(false);
       }
-    } catch {
-      // Ignora erro de rede e mantém estado local
-    } finally {
-      setCarregando(false);
     }
-  };
 
-  useEffect(() => {
     if (isAuthenticated) {
       carregarProjetos();
     }
-  }, [isAuthenticated, user]);
+    return () => {
+      ativo = false;
+    };
+  }, [isAuthenticated, user, token]);
 
   if (authLoading || !isAuthenticated) {
     return (

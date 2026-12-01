@@ -103,7 +103,7 @@ export default function PaginaMensagens() {
         if (isMounted && data && Array.isArray(data.docs)) {
           setConversas(data.docs);
         }
-      } catch (err) {
+      } catch {
         // Se a coleção ainda não existir no backend, mantém a lista vazia
         console.log('Sem coleção de mensagens no momento');
       } finally {

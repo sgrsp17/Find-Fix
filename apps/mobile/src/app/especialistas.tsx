@@ -251,14 +251,6 @@ export default function PaginaEspecialistas() {
                   .toFixed(1)
                   .replace('.', ',');
 
-                if (authLoading || !isAuthenticated) {
-                  return (
-                    <SafeAreaView className="flex-1 bg-[#FFFCF5] items-center justify-center">
-                      <ActivityIndicator size="large" color="#FF803E" />
-                    </SafeAreaView>
-                  );
-                }
-
                 return (
                   <View
                     key={prof.id}

@@ -24,7 +24,7 @@ export default function PaginaEditarNegocio() {
   const [emailProfissional, setEmailProfissional] = useState(
     user?.email || 'joao.ferreira@email.pt',
   );
-  const [especialidade, setEspecialidade] = useState('Eletricista / Instalações elétricas');
+  const [especialidade] = useState('Eletricista / Instalações elétricas');
 
   const [competencias, setCompetencias] = useState([
     'Instalações elétricas',
@@ -60,13 +60,16 @@ export default function PaginaEditarNegocio() {
   };
 
   const handleAdicionarCompetencia = () => {
-    Alert.prompt
-      ? Alert.prompt('Nova Competência', 'Introduz o nome da competência:', (text) => {
-          if (text && text.trim()) {
-            setCompetencias((prev) => [...prev, text.trim()]);
-          }
-        })
-      : Alert.alert('Adicionar', 'Adicionar nova competência.');
+    // O Alert.prompt só existe no iOS; nas outras plataformas mostra só um aviso.
+    if (Alert.prompt) {
+      Alert.prompt('Nova Competência', 'Introduz o nome da competência:', (text) => {
+        if (text && text.trim()) {
+          setCompetencias((prev) => [...prev, text.trim()]);
+        }
+      });
+    } else {
+      Alert.alert('Adicionar', 'Adicionar nova competência.');
+    }
   };
 
   const handleGuardar = async () => {

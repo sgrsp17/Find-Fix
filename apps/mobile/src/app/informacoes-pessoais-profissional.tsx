@@ -23,7 +23,7 @@ export default function PaginaInformacoesPessoaisProfissional() {
   const [email, setEmail] = useState(user?.email || 'joao.ferreira@email.pt');
   const [telemovel, setTelemovel] = useState('+351 912 345 678');
   const [dataNascimento, setDataNascimento] = useState('01-02-2000');
-  const [nacionalidade, setNacionalidade] = useState('Portugal');
+  const [nacionalidade] = useState('Portugal');
   const [localizacao, setLocalizacao] = useState('Lisboa');
 
   const [aGuardar, setAGuardar] = useState(false);

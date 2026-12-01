@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -90,8 +89,8 @@ export default function HomeProfissional() {
                   Fuga de água
                 </Text>
                 <Text className="text-[11px] italic text-[#525F6E] mt-1 leading-4">
-                  "De repente, o cano por baixo do lavatório começou a verter muita água pelas
-                  juntas e uniões."
+                  &quot;De repente, o cano por baixo do lavatório começou a verter muita água pelas
+                  juntas e uniões.&quot;
                 </Text>
               </View>
             </View>

@@ -145,7 +145,6 @@ export default function PaginaMarcacoes() {
           {STEPS.map((step, idx) => {
             const isCompleted = idx < currentStep;
             const isCurrent = idx === currentStep;
-            const isUpcoming = idx > currentStep;
 
             return (
               <View key={step} className="flex-1 flex-row items-center">
