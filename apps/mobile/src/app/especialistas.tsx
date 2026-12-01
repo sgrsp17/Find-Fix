@@ -12,18 +12,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import {
+  paginatedSchema,
+  publicProfessionalSchema,
+  type PublicProfessional,
+} from '@findfix/shared';
 import { API_BASE_URL } from '../lib/api';
 
-interface ProfissionalDoc {
-  id: string;
-  nome: string;
-  especialidade?: string;
-  competencias?: { nome: string }[];
-  localizacao?: string;
-  classificacaoMedia?: number;
-  totalAvaliacoes?: number;
-  fotoPerfil?: { url?: string };
-}
+const listaProfissionaisSchema = paginatedSchema(publicProfessionalSchema);
 
 // Exemplos fiéis ao mockup para pré-visualização enquanto a base de dados não tem registos
 const EXEMPLOS_MOCKUP = [
@@ -67,7 +63,7 @@ export default function PaginaEspecialistas() {
   const categoriaId = params.categoriaId || 'eletricista';
   const categoriaNome = params.categoriaNome || 'Eletricistas';
 
-  const [profissionais, setProfissionais] = useState<ProfissionalDoc[]>([]);
+  const [profissionais, setProfissionais] = useState<PublicProfessional[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMockPreview, setShowMockPreview] = useState(false);
 
@@ -78,14 +74,14 @@ export default function PaginaEspecialistas() {
       setLoading(true);
       try {
         const res = await fetch(`${API_BASE_URL}/api/profissionais`);
-        const data = await res.json().catch(() => null);
+        const resposta = listaProfissionaisSchema.safeParse(await res.json().catch(() => null));
 
-        if (isMounted && data && Array.isArray(data.docs)) {
+        if (isMounted && res.ok && resposta.success) {
           // Filtra pela especialidade se houver correspondência
           const catLower = categoriaId.toLowerCase();
-          const filtrados = data.docs.filter((d: ProfissionalDoc) => {
+          const filtrados = resposta.data.docs.filter((d) => {
             const esp = (d.especialidade || '').toLowerCase();
-            const area = ((d as any).areaTrabalho || '').toLowerCase();
+            const area = (d.areaTrabalho || '').toLowerCase();
             const comp = (d.competencias || []).map((c) => c.nome.toLowerCase()).join(' ');
             return esp.includes(catLower) || comp.includes(catLower) || area.includes(catLower);
           });

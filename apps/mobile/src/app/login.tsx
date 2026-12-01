@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { loginResponseSchema } from '@findfix/shared';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
@@ -75,17 +76,14 @@ export default function Login() {
           signal: controller.signal,
         });
         clearTimeout(timeout);
-        const clienteData = await clienteRes.json().catch(() => null);
+        const clienteData = loginResponseSchema.safeParse(
+          await clienteRes.json().catch(() => null),
+        );
 
-        if (clienteRes.ok && clienteData?.token) {
-          const u = clienteData.user;
-          await login(clienteData.token, {
-            id: u?.id || '',
-            nome: u?.nome || 'Utilizador',
-            email: u?.email || trimmedEmail,
-            tipo: 'cliente',
-          });
-          setSuccessMsg(`Bem-vindo/a, ${u?.nome || 'Utilizador'}!`);
+        if (clienteRes.ok && clienteData.success) {
+          const { token, user: u } = clienteData.data;
+          await login(token, { id: u.id, nome: u.nome, email: u.email, tipo: 'cliente' });
+          setSuccessMsg(`Bem-vindo/a, ${u.nome}!`);
           setLoading(false);
           setTimeout(() => router.replace('/home'), 1500);
           return;
@@ -97,17 +95,12 @@ export default function Login() {
           headers,
           body,
         });
-        const profData = await profRes.json().catch(() => null);
+        const profData = loginResponseSchema.safeParse(await profRes.json().catch(() => null));
 
-        if (profRes.ok && profData?.token) {
-          const u = profData.user;
-          await login(profData.token, {
-            id: u?.id || '',
-            nome: u?.nome || 'Profissional',
-            email: u?.email || trimmedEmail,
-            tipo: 'profissional',
-          });
-          setSuccessMsg(`Bem-vindo/a, ${u?.nome || 'Profissional'}!`);
+        if (profRes.ok && profData.success) {
+          const { token, user: u } = profData.data;
+          await login(token, { id: u.id, nome: u.nome, email: u.email, tipo: 'profissional' });
+          setSuccessMsg(`Bem-vindo/a, ${u.nome}!`);
           setLoading(false);
           setTimeout(() => router.replace('/home-profissional' as any), 1500);
           return;

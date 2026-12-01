@@ -45,3 +45,67 @@ export const repairDiagnosisSchema = z.object({
     .refine((p) => p.max >= p.min, 'O máximo tem de ser >= ao mínimo'),
 });
 export type RepairDiagnosis = z.infer<typeof repairDiagnosisSchema>;
+
+// ---------------------------------------------------------------------------
+// Respostas da API (a app valida o que recebe antes de o usar)
+// ---------------------------------------------------------------------------
+
+// Os ids do Payload em Postgres são números; a app guarda-os como texto.
+const idSchema = z.union([z.number(), z.string()]).transform(String);
+
+/** Listas do Payload (`GET /api/<coleção>`): só se usam os documentos. */
+export const paginatedSchema = <T extends z.ZodType>(item: T) => z.object({ docs: z.array(item) });
+
+export const sessionUserSchema = z.object({
+  id: idSchema,
+  email: emailSchema,
+  nome: z.string(),
+});
+
+/** `POST /api/clientes/login` e `POST /api/profissionais/login`. */
+export const loginResponseSchema = z.object({
+  token: z.string().min(1),
+  user: sessionUserSchema,
+});
+export type LoginResponse = z.infer<typeof loginResponseSchema>;
+
+// Uma relação vem como id (depth 0) ou como documento; a app só usa o documento.
+const relacao = <T extends z.ZodType>(doc: T) =>
+  z
+    .union([doc, z.number(), z.null()])
+    .optional()
+    .transform((v) => (v && typeof v === 'object' ? v : undefined));
+
+/** Perfil público de um profissional (os dados pessoais não vêm na resposta). */
+export const publicProfessionalSchema = z.object({
+  id: idSchema,
+  nome: z.string(),
+  especialidade: z.string().nullish(),
+  areaTrabalho: z.string().nullish(),
+  localizacao: z.string().nullish(),
+  competencias: z.array(z.object({ nome: z.string() })).nullish(),
+  // null enquanto não houver avaliações
+  classificacaoMedia: z.number().nullish(),
+  totalAvaliacoes: z.number().nullish(),
+  fotoPerfil: relacao(z.object({ url: z.string().nullish() })),
+});
+export type PublicProfessional = z.infer<typeof publicProfessionalSchema>;
+
+export const bookingStatusSchema = z.enum(['pendente', 'confirmada', 'concluida', 'cancelada']);
+export type BookingStatus = z.infer<typeof bookingStatusSchema>;
+
+export const bookingSchema = z.object({
+  id: idSchema,
+  servico: z.string(),
+  estado: bookingStatusSchema,
+  data: z.string(),
+  hora: z.string(),
+  profissional: relacao(
+    z.object({
+      nome: z.string(),
+      especialidade: z.string().nullish(),
+      areaTrabalho: z.string().nullish(),
+    }),
+  ),
+});
+export type Booking = z.infer<typeof bookingSchema>;

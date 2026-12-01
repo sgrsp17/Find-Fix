@@ -12,22 +12,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { bookingSchema, paginatedSchema, type Booking } from '@findfix/shared';
 import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 
-type EstadoMarcacao = 'aguardar' | 'confirmada' | 'em_curso' | 'concluida' | 'cancelada';
+const listaMarcacoesSchema = paginatedSchema(bookingSchema);
 
-interface MarcacaoDoc {
-  id: string;
-  servico: string;
-  estado: EstadoMarcacao | string;
-  profissional?: {
-    nome?: string;
-    especialidade?: string;
-    areaTrabalho?: string;
-  };
-  data: string;
-  hora: string;
-}
+type EstadoMarcacao = 'aguardar' | 'confirmada' | 'em_curso' | 'concluida' | 'cancelada';
 
 // 3 marcações fiéis ao mockup para pré-visualização quando a BD ainda não tem dados
 const EXEMPLOS_MOCKUP = [
@@ -71,7 +61,7 @@ const STEPS = ['A aguardar', 'Confirmada', 'Em curso', 'Concluída'];
 export default function PaginaMarcacoes() {
   const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
   const [tabAtiva, setTabAtiva] = useState<'ativas' | 'passadas'>('ativas');
-  const [marcacoes, setMarcacoes] = useState<MarcacaoDoc[]>([]);
+  const [marcacoes, setMarcacoes] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMockPreview, setShowMockPreview] = useState(false);
 
@@ -89,10 +79,10 @@ export default function PaginaMarcacoes() {
       setLoading(true);
       try {
         const res = await fetch(`${API_BASE_URL}/api/marcacoes`, { headers: cabecalhosApi(token) });
-        const data = await res.json().catch(() => null);
+        const resposta = listaMarcacoesSchema.safeParse(await res.json().catch(() => null));
 
-        if (isMounted && data && Array.isArray(data.docs)) {
-          setMarcacoes(data.docs);
+        if (isMounted && res.ok && resposta.success) {
+          setMarcacoes(resposta.data.docs);
         }
       } catch (err) {
         console.error('Erro ao procurar marcações:', err);
