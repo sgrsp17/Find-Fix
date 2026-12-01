@@ -68,6 +68,8 @@ npm run mobile                           # Expo (QR code para Expo Go)
 
 Em desenvolvimento o Payload cria as tabelas sozinho. Na primeira vez, cria o teu utilizador da equipa em <http://localhost:3000/admin>.
 
+Para ter dados de demonstração na base local (o especialista João Ferreira, a cliente Sofia Martins, marcações, avaliações e portefólio), define `SEED_PASSWORD` no `apps/web/.env` e corre `npm run seed -w apps/web`. As contas usam essa palavra-passe (`joao.ferreira@findfix.pt` e `sofia.martins@findfix.pt`). O seed só corre contra a base local e pode ser repetido sem duplicar dados.
+
 ## Trabalhar com o modelo de dados (Payload)
 
 As coleções ficam em `apps/web/src/collections/` e as regras de acesso em `apps/web/src/access.ts`.
@@ -118,6 +120,8 @@ Tudo em planos gratuitos:
 - Cada merge na `main` publica em produção. Cada app tem o seu `vercel.json` (instalação a partir da raiz do monorepo e comandos de build).
 
 Variáveis de ambiente do servidor (`apps/web`): `DATABASE_URL`, `PAYLOAD_SECRET`, `CORS_ORIGINS` e, só em produção, `BLOB_READ_WRITE_TOKEN`. Nunca vão para o repositório (só o `.env.example`). Na Vercel as variáveis só se aplicam a deploys novos: depois de as alterar, fazer Redeploy.
+
+Variável da PWA (`apps/mobile`): `EXPO_PUBLIC_API_URL`, o URL da API (em produção `https://find-fix-website.vercel.app`). Sem ela, a app usa `http://localhost:3000`. É pública, porque entra no bundle e é lida na build: nunca pôr segredos em variáveis `EXPO_PUBLIC_*`. O endereço e os cabeçalhos dos pedidos estão em `apps/mobile/src/lib/api.ts`.
 
 O `BLOB_READ_WRITE_TOKEN` é criado pela Vercel ao ligar um Blob store ao projeto `apps/web` (Storage → Create → Blob). Sem ele, os uploads em produção falham. O Blob só tem acesso público: os ficheiros ficam com nome aleatório e a app deve usar sempre o `url` devolvido pela API, que aplica as permissões da `media`. Os uploads pela API estão limitados a 4,5 MB pela Vercel, por isso a app deve reduzir as fotografias antes de as enviar.
 
