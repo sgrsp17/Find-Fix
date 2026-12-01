@@ -61,18 +61,6 @@ export const imageAdequacySchema = z.enum([
 ]);
 export type ImageAdequacy = z.infer<typeof imageAdequacySchema>;
 
-export const photoAnalysisSchema = z.object({
-  adequacao: imageAdequacySchema,
-  sinais: z.array(
-    z.object({
-      sinal: diagnosisSignalSchema,
-      estado: z.enum(['sim', 'nao', 'incerto']),
-      confianca: z.number().min(0).max(1),
-    }),
-  ),
-});
-export type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
-
 export const diagnosisQuestionSchema = z.object({
   id: z.string().min(1),
   titulo: z.string().min(1),
@@ -82,6 +70,21 @@ export const diagnosisQuestionSchema = z.object({
   sugeridas: z.array(z.string()).default([]),
 });
 export type DiagnosisQuestion = z.infer<typeof diagnosisQuestionSchema>;
+
+export const photoAnalysisSchema = z.object({
+  adequacao: imageAdequacySchema,
+  sinais: z.array(
+    z.object({
+      sinal: diagnosisSignalSchema,
+      estado: z.enum(['sim', 'nao', 'incerto']),
+      confianca: z.number().min(0).max(1),
+    }),
+  ),
+  /** Até 2 perguntas sobre o que as regras fixas não cobrem. */
+  perguntasExtra: z.array(diagnosisQuestionSchema).max(2).default([]),
+});
+
+export type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
 
 /** Respostas do utilizador: id da pergunta -> ids das opções escolhidas. */
 export const diagnosisAnswersSchema = z.record(z.string(), z.array(z.string()));
