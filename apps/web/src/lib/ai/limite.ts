@@ -13,7 +13,7 @@ const inteiroPositivo = (valor: string | undefined, omissao: number) => {
  */
 export const limites = () => ({
   porUtilizador: inteiroPositivo(process.env.AI_LIMITE_DIAGNOSTICOS_DIA, 3),
-  global: inteiroPositivo(process.env.AI_LIMITE_GLOBAL_DIA, 200),
+  global: inteiroPositivo(process.env.AI_LIMITE_GLOBAL_DIA, 100),
 })
 
 export type EstadoLimite = {

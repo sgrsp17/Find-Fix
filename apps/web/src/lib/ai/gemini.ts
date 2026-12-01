@@ -10,7 +10,8 @@ import {
 import { ErroIA, type FornecedorIA } from './fornecedor'
 import { descreverRespostas } from './regras'
 
-const MODELO_OMISSAO = 'gemini-2.5-flash'
+// No plano gratuito o Flash-Lite dá 500 pedidos/dia (os Flash só 20). Cada diagnóstico usa 3 pedidos.
+const MODELO_OMISSAO = 'gemini-3.5-flash-lite'
 const TEMPO_LIMITE_MS = 25_000
 
 const INSTRUCAO_BASE = `És o assistente de diagnóstico da Find&Fix, uma app portuguesa que liga clientes a profissionais de construção e reparação.
