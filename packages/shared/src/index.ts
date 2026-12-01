@@ -146,6 +146,9 @@ export const diagnosisConcludeResponseSchema = z.object({
 });
 export type DiagnosisConcludeResponse = z.infer<typeof diagnosisConcludeResponseSchema>;
 
+/** Resposta do Payload ao carregar um ficheiro (`POST /api/media`): só interessa o id. */
+export const uploadResponseSchema = z.object({ doc: z.object({ id: idSchema }) });
+
 /** Estado do questionário guardado no diagnóstico, para o servidor validar a ordem dos passos. */
 export const diagnosisQuestionnaireSchema = z.object({
   etapa: z.enum(['perguntas', 'refinado']),
