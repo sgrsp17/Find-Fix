@@ -12,10 +12,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-import { API_BASE_URL, cabecalhosApi } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
+import {
+  API_BASE_URL,
+  cabecalhosApi,
+  confirmarPalavraPasse,
+  mensagemErroApi,
+  sessaoDemo,
+} from '../lib/api';
 
 export default function PaginaAlterarEmail() {
   const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
+  const { login } = useAuth();
 
   const [novoEmail, setNovoEmail] = useState('');
   const [passwordAtual, setPasswordAtual] = useState('');
@@ -32,7 +40,7 @@ export default function PaginaAlterarEmail() {
     );
   }
 
-  const emailAtual = user?.email || 'sofia.martins@email.pt';
+  const emailAtual = user?.email ?? '';
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -68,10 +76,24 @@ export default function PaginaAlterarEmail() {
       return;
     }
 
+    // Modo de demonstração: o token é falso, por isso simula-se o resultado sem chamar a API.
+    if (sessaoDemo(token)) {
+      setMensagemSucesso('Email atualizado com sucesso (modo de demonstração).');
+      setTimeout(() => {
+        handleBack();
+      }, 1500);
+      return;
+    }
+    if (!user || !token) return;
+
     setAGuardar(true);
     try {
-      const colecao = user?.tipo === 'profissional' ? 'profissionais' : 'clientes';
-      const endpoint = `${API_BASE_URL}/api/${colecao}/${user?.id}`;
+      const colecao = user.tipo === 'profissional' ? 'profissionais' : 'clientes';
+      if (!(await confirmarPalavraPasse(colecao, user.email, passwordAtual))) {
+        setMensagemErro('A palavra-passe atual está incorreta.');
+        return;
+      }
+      const endpoint = `${API_BASE_URL}/api/${colecao}/${user.id}`;
 
       const res = await fetch(endpoint, {
         method: 'PATCH',
@@ -80,22 +102,23 @@ export default function PaginaAlterarEmail() {
       });
 
       if (res.ok) {
+        // Atualiza a sessão guardada, senão a app continua a mostrar (e a usar) o email antigo.
+        await login(token, { ...user, email: emailLimpo.toLowerCase() });
         setMensagemSucesso('Email alterado com sucesso!');
         setTimeout(() => {
           handleBack();
         }, 1500);
       } else {
-        const data = await res.json().catch(() => null);
-        const erroMsg =
-          data?.errors?.[0]?.message || 'Não foi possível atualizar o email. Tenta novamente.';
-        setMensagemErro(erroMsg);
+        // 400: o caso mais comum é o email já estar registado (é único).
+        setMensagemErro(
+          mensagemErroApi(
+            res.status,
+            'Não foi possível atualizar o email. Confirma que não está já registado.',
+          ),
+        );
       }
     } catch {
-      // Caso a API não esteja acessível em desenvolvimento, dá feedback amigável
-      setMensagemSucesso('Email atualizado com sucesso (modo de pré-visualização).');
-      setTimeout(() => {
-        handleBack();
-      }, 1500);
+      setMensagemErro('Não foi possível ligar ao servidor. Verifica a ligação à internet.');
     } finally {
       setAGuardar(false);
     }

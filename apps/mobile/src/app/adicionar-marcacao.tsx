@@ -13,10 +13,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-import { API_BASE_URL, cabecalhosApi } from '../lib/api';
+import { sessaoDemo } from '../lib/api';
 
 export default function PaginaAdicionarMarcacao() {
-  const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
+  const { isLoading: authLoading, isAuthenticated, token } = useRequireAuth();
 
   const [nomeCliente, setNomeCliente] = useState('');
   const [contacto, setContacto] = useState('');
@@ -28,7 +28,6 @@ export default function PaginaAdicionarMarcacao() {
   const [morada, setMorada] = useState('');
   const [notas, setNotas] = useState('');
 
-  const [aGuardar, setAGuardar] = useState(false);
   const [mensagemErro, setMensagemErro] = useState<string | null>(null);
 
   if (authLoading || !isAuthenticated) {
@@ -47,7 +46,7 @@ export default function PaginaAdicionarMarcacao() {
     }
   };
 
-  const handleGuardar = async () => {
+  const handleGuardar = () => {
     setMensagemErro(null);
 
     // Validação dos campos obrigatórios
@@ -76,44 +75,18 @@ export default function PaginaAdicionarMarcacao() {
       return;
     }
 
-    setAGuardar(true);
-    try {
-      const payloadBody = {
-        servico: servico.trim(),
-        estado: 'confirmada',
-        cliente: user?.id,
-        profissional: user?.id,
-        data: data.trim(),
-        hora: hora.trim(),
-        localidade: localidade.trim(),
-        morada: morada.trim(),
-        descricao: descricao.trim(),
-        notas: notas.trim(),
-      };
-
-      await fetch(`${API_BASE_URL}/api/marcacoes`, {
-        method: 'POST',
-        headers: cabecalhosApi(token),
-        body: JSON.stringify(payloadBody),
-      });
-
-      Alert.alert('Sucesso', 'Marcação adicionada com sucesso!', [
-        {
-          text: 'OK',
-          onPress: () => router.replace('/calendario-profissional' as any),
-        },
-      ]);
-    } catch {
-      // Caso a API não esteja acessível em desenvolvimento, simula sucesso
-      Alert.alert('Sucesso', 'Marcação guardada com sucesso no calendário!', [
-        {
-          text: 'OK',
-          onPress: () => router.replace('/calendario-profissional' as any),
-        },
-      ]);
-    } finally {
-      setAGuardar(false);
+    // Só em modo de demonstração: a API só aceita marcações pedidas por clientes,
+    // por isso um profissional ainda não as pode criar à mão.
+    if (!sessaoDemo(token)) {
+      setMensagemErro('Por agora, as marcações são pedidas pelos clientes na app.');
+      return;
     }
+    Alert.alert('Sucesso', 'Marcação guardada com sucesso no calendário!', [
+      {
+        text: 'OK',
+        onPress: () => router.replace('/calendario-profissional' as any),
+      },
+    ]);
   };
 
   return (
@@ -328,19 +301,10 @@ export default function PaginaAdicionarMarcacao() {
             {/* Botão Guardar Marcação */}
             <Pressable
               onPress={handleGuardar}
-              disabled={aGuardar}
-              className={`w-[52%] h-[48px] rounded-xl bg-[#FF803E] flex-row items-center justify-center active:opacity-85 shadow-sm ${
-                aGuardar ? 'opacity-70' : ''
-              }`}
+              className="w-[52%] h-[48px] rounded-xl bg-[#FF803E] flex-row items-center justify-center active:opacity-85 shadow-sm"
             >
-              {aGuardar ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <>
-                  <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 2 }} />
-                  <Text className="text-[14px] font-bold text-white">Guardar marcação</Text>
-                </>
-              )}
+              <Ionicons name="add" size={18} color="#FFFFFF" style={{ marginRight: 2 }} />
+              <Text className="text-[14px] font-bold text-white">Guardar marcação</Text>
             </Pressable>
           </View>
         </ScrollView>

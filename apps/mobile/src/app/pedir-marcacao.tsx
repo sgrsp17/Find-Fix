@@ -13,10 +13,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
-import { API_BASE_URL, cabecalhosApi } from '../lib/api';
+import { API_BASE_URL, cabecalhosApi, mensagemErroApi, sessaoDemo } from '../lib/api';
 
 export default function PaginaPedirMarcacao() {
-  const { isLoading: authLoading, isAuthenticated, user, token } = useRequireAuth();
+  const { isLoading: authLoading, isAuthenticated, token } = useRequireAuth();
   const params = useLocalSearchParams<{
     id?: string;
     nome?: string;
@@ -32,13 +32,14 @@ export default function PaginaPedirMarcacao() {
   const classificacao = params.classificacao || '4,9';
   const totalAvaliacoes = params.totalAvaliacoes || '38';
 
-  // Opções de serviços do especialista
-  const [servicoSelecionado, setServicoSelecionado] = useState('Instalações elétricas');
+  // O serviço pedido é o do especialista escolhido (ex: "Eletricista · Instalações elétricas").
+  const servicoSelecionado = especialidade.split('·').pop()?.trim() || especialidade;
   const [diaSelecionado, setDiaSelecionado] = useState('Qua 28');
   const [horaSelecionada, setHoraSelecionada] = useState('09:00');
   const [descricao, setDescricao] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [sucesso, setSucesso] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   const dias = [
     { label: 'Qua', dia: '28' },
@@ -66,13 +67,21 @@ export default function PaginaPedirMarcacao() {
   };
 
   const handleEnviarPedido = async () => {
+    setErro(null);
+    // Modo de demonstração, ou especialista de exemplo (sem registo na API): simula o pedido.
+    if (sessaoDemo(token) || !params.id) {
+      setSucesso(true);
+      setTimeout(() => {
+        router.replace('/marcacoes' as any);
+      }, 1500);
+      return;
+    }
     setEnviando(true);
     try {
+      // O cliente e o estado (pendente) são definidos pelo servidor.
       const payloadBody = {
         servico: servicoSelecionado,
-        estado: 'pendente',
-        cliente: user?.id,
-        profissional: params.id || undefined,
+        profissional: params.id,
         data: '2026-10-28',
         hora: horaSelecionada,
         localidade: localizacao,
@@ -86,16 +95,16 @@ export default function PaginaPedirMarcacao() {
         body: JSON.stringify(payloadBody),
       });
 
+      if (!res.ok) {
+        setErro(mensagemErroApi(res.status, 'Não foi possível enviar o pedido. Tenta novamente.'));
+        return;
+      }
       setSucesso(true);
       setTimeout(() => {
         router.replace('/marcacoes' as any);
       }, 1500);
     } catch {
-      // Caso a API não esteja com o registo do especialista, simula pedido criado
-      setSucesso(true);
-      setTimeout(() => {
-        router.replace('/marcacoes' as any);
-      }, 1500);
+      setErro('Não foi possível ligar ao servidor. Verifica a ligação à internet.');
     } finally {
       setEnviando(false);
     }
@@ -295,6 +304,12 @@ export default function PaginaPedirMarcacao() {
               confirmada depois.
             </Text>
           </View>
+
+          {erro && (
+            <View className="mb-4 rounded-md bg-red-50 p-2 border border-red-200">
+              <Text className="text-center text-[12px] font-medium text-red-600">{erro}</Text>
+            </View>
+          )}
 
           {/* Feedback de Sucesso */}
           {sucesso && (
