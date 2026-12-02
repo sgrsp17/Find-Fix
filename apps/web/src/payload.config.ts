@@ -8,6 +8,7 @@ import sharp from 'sharp'
 
 import { Avaliacoes } from './collections/Avaliacoes'
 import { Clientes } from './collections/Clientes'
+import { Contactos } from './collections/Contactos'
 import { Diagnosticos } from './collections/Diagnosticos'
 import { Equipa } from './collections/Equipa'
 import { Marcacoes } from './collections/Marcacoes'
@@ -40,6 +41,7 @@ export default buildConfig({
     Portfolio,
     Avaliacoes,
     Diagnosticos,
+    Contactos,
   ],
   cors: allowedOrigins,
   csrf: allowedOrigins,

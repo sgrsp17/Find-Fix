@@ -1,37 +1,146 @@
+/*
+ * Tokens do website corporativo. Todos os valores visuais vivem aqui; os componentes só usam
+ * estas variáveis. As cores vêm da marca (as mesmas da app): azul-petróleo, laranja e creme.
+ * Os breakpoints (768px e 1024px) ficam escritos nas media queries, porque o CSS não aceita
+ * variáveis dentro delas.
+ */
 :root {
-  --font-mono: 'Roboto Mono', monospace;
+  /* Paleta da marca (valores base, não usar diretamente nos componentes) */
+  --paleta-azul: #193553;
+  --paleta-azul-claro: #2b4e73;
+  --paleta-azul-profundo: #10233a;
+  --paleta-creme: #fffcf5;
+  --paleta-laranja: #ff803e;
+  --paleta-creme-suave: #c9d6e3;
+
+  /* Cor (papéis). As zonas .tema-escuro, .tema-claro e .tema-destaque redefinem estes papéis. */
+  --cor-fundo: var(--paleta-creme);
+  --cor-fundo-alt: #f7f2e8;
+  --cor-fundo-translucido: rgb(255 252 245 / 0.88);
+  --cor-superficie: #ffffff;
+  --cor-texto: #1a1f26;
+  --cor-texto-suave: #525f6e;
+  --cor-marca: var(--paleta-azul);
+  --cor-marca-hover: var(--paleta-azul-claro);
+  --cor-marca-suave: #dce7f0;
+  --cor-sobre-marca: var(--paleta-creme);
+  --cor-sobre-marca-suave: var(--paleta-creme-suave);
+  /* O laranja só serve de fundo aos CTAs, com texto azul-petróleo (5:1, AA). Como texto sobre
+     o creme não chega ao AA, por isso os links usam a cor da marca. */
+  --cor-destaque: var(--paleta-laranja);
+  --cor-destaque-hover: #ffa36b;
+  --cor-sobre-destaque: var(--paleta-azul);
+  --cor-linha: #e6e0d4;
+  --cor-linha-forte: #c8c0b0;
+  --cor-linha-marca: var(--paleta-azul-claro);
+  --cor-erro: #b42318;
+  --cor-sucesso: #1f6f43;
+  --cor-urgencia-baixa: #1f6f43;
+  --cor-urgencia-media: #a15c07;
+  --cor-urgencia-alta: #b42318;
+  --cor-marcador-fundo: #fff1c2;
+  --cor-marcador-texto: #5c4300;
+
+  /* Tipografia */
+  --fonte: var(--fonte-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --texto-14: 0.875rem;
+  --texto-16: 1rem;
+  --texto-20: 1.25rem;
+  --texto-28: 1.75rem;
+  --texto-40: 2.5rem;
+  --texto-56: 3.5rem;
+  --peso-normal: 400;
+  --peso-forte: 600;
+  --altura-texto: 1.5;
+  --altura-titulo: 1.15;
+  --espacamento-letras-titulo: -0.02em;
+  --espacamento-letras-etiqueta: 0.06em;
+
+  /* Espaçamento (múltiplos de 8px) */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-4: 32px;
+  --esp-5: 40px;
+  --esp-6: 48px;
+  --esp-8: 64px;
+  --esp-10: 80px;
+  --esp-12: 96px;
+  --esp-16: 128px;
+
+  /* Layout */
+  --largura-max: 1200px;
+  --largura-texto: 640px;
+  --margem-lateral: var(--esp-2);
+  --altura-cabecalho: 64px;
+  --colunas: 12;
+  --intervalo-grelha: var(--esp-3);
+
+  /* Forma e movimento */
+  --raio-0: 0;
+  --raio-1: 2px;
+  --raio-2: 4px;
+  --borda: 1px solid var(--cor-linha);
+  --borda-forte: 1px solid var(--cor-linha-forte);
+  --transicao: 200ms ease;
+  /* Entrada das secções ao fazer scroll (ver EfeitosScroll) e ciclo do mockup do hero. */
+  --transicao-revelar: 600ms ease;
+  --deslocamento-revelar: 24px;
+  --atraso-escalonado: 80ms;
+  --elevacao-hover: -2px;
+  --desfoque-cabecalho: 8px;
+  --foco: 2px solid var(--cor-marca);
+  --foco-afastamento: 2px;
 }
 
-* {
+@media (min-width: 768px) {
+  :root {
+    --margem-lateral: var(--esp-4);
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  font-size: 18px;
-  line-height: 32px;
-
-  background: rgb(0, 0, 0);
   -webkit-font-smoothing: antialiased;
-}
-
-html,
-body,
-#app {
-  height: 100%;
+  scroll-padding-top: var(--altura-cabecalho);
 }
 
 body {
-  font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
-
   margin: 0;
-  color: rgb(1000, 1000, 1000);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  font-size: var(--texto-16);
+  font-weight: var(--peso-normal);
+  line-height: var(--altura-texto);
+}
 
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
-  }
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--peso-forte);
+  line-height: var(--altura-titulo);
+  letter-spacing: var(--espacamento-letras-titulo);
+  color: var(--cor-marca);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
 }
 
 img {
@@ -40,125 +149,205 @@ img {
   display: block;
 }
 
-h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
-  font-weight: bold;
-
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 38px;
-    line-height: 38px;
-  }
-
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
-  }
-}
-
-p {
-  margin: 24px 0;
-
-  @media (max-width: 1024px) {
-    margin: calc(var(--base) * 0.75) 0;
-  }
-}
-
 a {
-  color: currentColor;
-
-  &:focus {
-    opacity: 0.8;
-    outline: none;
-  }
-
-  &:active {
-    opacity: 0.7;
-    outline: none;
-  }
+  color: var(--cor-marca);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transicao);
 }
 
-svg {
-  vertical-align: middle;
+a:hover {
+  color: var(--cor-marca-hover);
 }
 
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  height: 100vh;
-  padding: 45px;
-  max-width: 1024px;
-  margin: 0 auto;
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: var(--foco-afastamento);
+}
+
+::selection {
+  background: var(--cor-marca-suave);
+}
+
+/* Marcador visível para dados ainda por confirmar (regra do guião: nunca inventar números). */
+.marcador {
+  display: inline-block;
+  padding: 0 var(--esp-1);
+  border-radius: var(--raio-1);
+  background: var(--cor-marcador-fundo);
+  color: var(--cor-marcador-texto);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0;
+  line-height: var(--altura-texto);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-  @media (max-width: 400px) {
-    padding: 24px;
+.saltar-conteudo {
+  position: absolute;
+  left: var(--esp-2);
+  top: -100px;
+  z-index: 20;
+  padding: var(--esp-1) var(--esp-2);
+  background: var(--cor-marca);
+  color: var(--cor-sobre-marca);
+}
+
+.saltar-conteudo:focus {
+  top: var(--esp-1);
+  color: var(--cor-sobre-marca);
+}
+
+/* Zonas escuras (secções e faixas em azul-petróleo): os papéis de cor passam a valores claros,
+   para que títulos, links, linhas e botões secundários se adaptem sem estilos próprios. */
+.tema-escuro {
+  --cor-fundo: var(--paleta-azul);
+  --cor-fundo-alt: var(--paleta-azul-profundo);
+  --cor-fundo-translucido: rgb(25 53 83 / 0.9);
+  --cor-superficie: var(--paleta-azul-profundo);
+  --cor-texto: var(--paleta-creme);
+  --cor-texto-suave: var(--paleta-creme-suave);
+  --cor-marca: var(--paleta-creme);
+  --cor-marca-hover: var(--paleta-creme-suave);
+  --cor-linha: var(--cor-linha-marca);
+  --cor-linha-forte: var(--paleta-creme-suave);
+  --borda: 1px solid var(--cor-linha-marca);
+  --borda-forte: 1px solid var(--paleta-creme-suave);
+  --foco: 2px solid var(--paleta-creme);
+  background: var(--paleta-azul);
+  color: var(--cor-texto);
+}
+
+/* Repõe os papéis claros dentro de uma zona escura (por exemplo, o ecrã do telemóvel). */
+.tema-claro {
+  --cor-fundo: var(--paleta-creme);
+  --cor-fundo-alt: #f7f2e8;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1a1f26;
+  --cor-texto-suave: #525f6e;
+  --cor-marca: var(--paleta-azul);
+  --cor-marca-hover: var(--paleta-azul-claro);
+  --cor-linha: #e6e0d4;
+  --cor-linha-forte: #c8c0b0;
+  --borda: 1px solid #e6e0d4;
+  --borda-forte: 1px solid #c8c0b0;
+  --foco: 2px solid var(--paleta-azul);
+  color: var(--cor-texto);
+}
+
+/* Faixa laranja: o laranja passa a fundo, por isso os botões principais ficam azul-petróleo. */
+.tema-destaque {
+  --cor-texto: var(--paleta-azul);
+  --cor-texto-suave: var(--paleta-azul);
+  --cor-marca: var(--paleta-azul);
+  --cor-marca-hover: var(--paleta-azul-claro);
+  --cor-fundo: var(--paleta-laranja);
+  --cor-destaque: var(--paleta-azul);
+  --cor-destaque-hover: var(--paleta-azul-claro);
+  --cor-sobre-destaque: var(--paleta-creme);
+  --foco: 2px solid var(--paleta-azul);
+  background: var(--paleta-laranja);
+  color: var(--cor-texto);
+}
+
+/*
+ * Entrada suave ao fazer scroll. Só se ativa com JavaScript (classe posta pelo EfeitosScroll),
+ * para o conteúdo nunca ficar escondido, e desliga-se para quem prefere menos movimento.
+ * O fill "backwards" não segura o transform depois de acabar, para não anular o hover.
+ */
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(var(--deslocamento-revelar));
+  }
+}
+
+.revelar-ativo [data-revelar]:not(.revelado),
+.revelar-ativo [data-revelar]:not(.revelado) [data-escalonar] {
+  opacity: 0;
+}
+
+.revelar-ativo [data-revelar].revelado {
+  animation: revelar var(--transicao-revelar) backwards;
+}
+
+/* Itens de uma grelha entram um a um quando o bloco que os contém é revelado. */
+.revelar-ativo [data-revelar].revelado [data-escalonar] {
+  animation: revelar var(--transicao-revelar) backwards;
+  animation-delay: calc(var(--indice, 0) * var(--atraso-escalonado));
+}
+
+[data-escalonar]:nth-child(2) {
+  --indice: 1;
+}
+
+[data-escalonar]:nth-child(3) {
+  --indice: 2;
+}
+
+[data-escalonar]:nth-child(4) {
+  --indice: 3;
+}
+
+[data-escalonar]:nth-child(5) {
+  --indice: 4;
+}
+
+[data-escalonar]:nth-child(n + 6) {
+  --indice: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar-ativo [data-revelar]:not(.revelado),
+  .revelar-ativo [data-revelar]:not(.revelado) [data-escalonar] {
+    opacity: 1;
   }
 
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
+  .revelar-ativo [data-revelar].revelado,
+  .revelar-ativo [data-revelar].revelado [data-escalonar] {
+    animation: none;
+  }
+}
 
-    h1 {
-      text-align: center;
-    }
+/* Tipografia partilhada (títulos de página e de secção, texto de introdução e etiquetas). */
+.titulo-pagina {
+  font-size: var(--texto-40);
+}
+
+.titulo-secao {
+  font-size: var(--texto-28);
+}
+
+@media (min-width: 768px) {
+  .titulo-pagina {
+    font-size: var(--texto-56);
   }
 
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    a {
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .admin {
-      color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
-      border: 1px solid rgb(0, 0, 0);
-    }
-
-    .docs {
-      color: rgb(1000, 1000, 1000);
-      background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
-    }
+  .titulo-secao {
+    font-size: var(--texto-40);
   }
+}
 
-  .footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.texto-intro {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-20);
+}
 
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .codeLink {
-      text-decoration: none;
-      padding: 0 0.5rem;
-      background: rgb(60, 60, 60);
-      border-radius: 4px;
-    }
-  }
+.etiqueta {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--espacamento-letras-etiqueta);
+  text-transform: uppercase;
 }

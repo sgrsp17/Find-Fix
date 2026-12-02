@@ -1,0 +1,17 @@
+/* Áreas abrangidas, por baixo dos botões do hero: retângulos de 1px (sem pills). */
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  padding-top: var(--esp-3);
+  border-top: var(--borda);
+  list-style: none;
+}
+
+.categorias li {
+  padding: 0 var(--esp-1);
+  border: var(--borda);
+  border-radius: var(--raio-1);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+}

@@ -1,0 +1,39 @@
+.fila {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4) var(--intervalo-grelha);
+}
+
+@media (min-width: 768px) {
+  .fila {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  margin: 0;
+  padding-top: var(--esp-3);
+  border-top: var(--borda-forte);
+}
+
+.valor {
+  color: var(--cor-marca);
+  font-size: var(--texto-56);
+  font-weight: var(--peso-forte);
+  line-height: 1;
+  letter-spacing: var(--espacamento-letras-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.texto {
+  color: var(--cor-texto);
+  font-size: var(--texto-16);
+}
+
+.fonte {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+}

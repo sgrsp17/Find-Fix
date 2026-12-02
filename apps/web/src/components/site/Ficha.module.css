@@ -1,0 +1,42 @@
+.ficha {
+  width: 100%;
+  border: var(--borda-forte);
+  border-top: 4px solid var(--cor-marca);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+}
+
+.titulo {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: var(--borda);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--espacamento-letras-etiqueta);
+  text-transform: uppercase;
+}
+
+.lista {
+  margin: 0;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+}
+
+.linha + .linha {
+  border-top: var(--borda);
+}
+
+.termo {
+  color: var(--cor-texto-suave);
+}
+
+.valor {
+  margin: 0;
+  color: var(--cor-marca);
+  font-weight: var(--peso-forte);
+}

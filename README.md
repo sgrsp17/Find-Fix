@@ -107,6 +107,17 @@ O cliente fotografa o problema, descreve-o e responde a perguntas adaptadas; no 
 - **Gemini**: a chave (`GEMINI_API_KEY`) cria-se no [Google AI Studio](https://aistudio.google.com/apikey) e só existe no servidor (na Vercel, em `apps/web`, seguida de Redeploy). Sem chave, em desenvolvimento usa-se o modo simulado; em produção o assistente responde que não está disponível. Com `AI_MODE=mock` usa-se sempre o modo simulado (demonstrações e testes sem gastar quota). No modo simulado, uma descrição com "fora do tema" simula uma fotografia inadequada.
 - No `/admin`, a lista "Diagnósticos IA" mostra todos os diagnósticos; a coluna "Estado" distingue os finalizados dos em curso e dos cancelados (filtrar por estado dá só os finalizados).
 
+## Website corporativo
+
+O site público vive no mesmo projeto Next.js que a API, no grupo de rotas `apps/web/src/app/(frontend)/`. É servido na raiz de <https://find-fix-website.vercel.app>.
+
+- **Páginas:** `/` (Início), `/profissionais`, `/investidores`, `/sobre`, `/contacto`, `/demo` (liga à PWA) e `/styleguide` (guia de estilo interno, fora dos motores de busca).
+- **Design:** os tokens (cor, tipografia, espaçamento, raios) estão em `(frontend)/styles.css` e os componentes reutilizáveis (Section, Button, Card, FeatureGrid, CtaBand, Stat, ProductMockup...) em `apps/web/src/components/site/`. Os componentes só usam tokens.
+- **Contacto:** o formulário guarda as mensagens na coleção `contactos`, visível só à equipa no `/admin` ("Contactos do site"). Não envia emails. A API REST da coleção está fechada ao público: só a Server Action do formulário (`(frontend)/contacto/actions.ts`) cria contactos, com validação e um campo-armadilha contra bots.
+- **Dados em falta:** valores ainda por definir (comissão, preço da subscrição, dimensão do mercado) aparecem no site com o marcador `[DADO A CONFIRMAR]`. As estatísticas citam sempre a fonte.
+- **Efeitos:** só CSS e dois componentes pequenos (`EfeitosScroll` e o cabeçalho). As secções entram ao fazer scroll, os cartões reagem ao hover e o mockup do hero percorre os passos. Tudo isto se desliga para quem tem "reduzir movimento" ativo no sistema.
+- **Vídeo de apresentação:** `apps/web/public/video/apresentacao.mp4` (16:9, legendas incluídas na imagem) e o poster `apresentacao-poster.jpg`. Só é descarregado quando se carrega no play. Para trocar o vídeo, substituir estes dois ficheiros (mesmo nome).
+
 ## Qualidade
 
 ```bash

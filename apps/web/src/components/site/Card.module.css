@@ -1,0 +1,59 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  height: 100%;
+  padding: var(--esp-3);
+  border: var(--borda);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  transition:
+    transform var(--transicao),
+    border-color var(--transicao);
+}
+
+/* Hover discreto: sobe 2px e a linha ganha a cor da marca. */
+.cartao:hover {
+  border-color: var(--cor-marca);
+  transform: translateY(var(--elevacao-hover));
+}
+
+@media (min-width: 768px) {
+  .cartao {
+    padding: var(--esp-4);
+  }
+}
+
+.destaque {
+  border-color: var(--cor-marca);
+  border-top-width: 4px;
+}
+
+.titulo {
+  font-size: var(--texto-20);
+}
+
+.corpo {
+  display: grid;
+  gap: var(--esp-2);
+  flex: 1;
+  color: var(--cor-texto-suave);
+}
+
+.rodape {
+  padding-top: var(--esp-1);
+}
+
+.lista {
+  list-style: none;
+  color: var(--cor-texto);
+}
+
+.lista li {
+  padding-block: var(--esp-1);
+  border-top: var(--borda);
+}
+
+.lista li:last-child {
+  border-bottom: var(--borda);
+}

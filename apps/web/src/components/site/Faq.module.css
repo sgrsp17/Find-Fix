@@ -1,0 +1,51 @@
+.lista {
+  max-width: 800px;
+  border-top: var(--borda-forte);
+}
+
+.item {
+  border-bottom: var(--borda-forte);
+}
+
+.pergunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  padding-block: var(--esp-3);
+  color: var(--cor-marca);
+  font-size: var(--texto-20);
+  font-weight: var(--peso-forte);
+  line-height: var(--altura-titulo);
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--transicao);
+}
+
+.pergunta::-webkit-details-marker {
+  display: none;
+}
+
+/* Sinal tipográfico de abrir/fechar (texto, não ícone). */
+.pergunta::after {
+  content: '+';
+  flex-shrink: 0;
+  color: var(--cor-texto-suave);
+  font-weight: var(--peso-normal);
+}
+
+.item[open] .pergunta::after {
+  content: '\2212';
+}
+
+.pergunta:hover {
+  color: var(--cor-marca-hover);
+}
+
+.resposta {
+  display: grid;
+  gap: var(--esp-2);
+  max-width: var(--largura-texto);
+  padding-bottom: var(--esp-3);
+  color: var(--cor-texto-suave);
+}

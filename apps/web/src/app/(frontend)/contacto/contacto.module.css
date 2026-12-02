@@ -1,0 +1,109 @@
+.paraQuem {
+  display: grid;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+
+.paraQuemTitulo {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  letter-spacing: var(--espacamento-letras-etiqueta);
+  text-transform: uppercase;
+}
+
+.formulario,
+.sucesso {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border: var(--borda);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+}
+
+@media (min-width: 768px) {
+  .formulario,
+  .sucesso {
+    padding: var(--esp-4);
+  }
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.campo label {
+  color: var(--cor-texto);
+  font-weight: var(--peso-forte);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: var(--esp-6);
+  padding: var(--esp-1) var(--esp-2);
+  border: var(--borda-forte);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+  transition: border-color var(--transicao);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:hover,
+.campo select:hover,
+.campo textarea:hover {
+  border-color: var(--cor-marca);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  border-color: var(--cor-marca);
+  outline: var(--foco);
+  outline-offset: 0;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.erro {
+  color: var(--cor-erro);
+  font-size: var(--texto-14);
+}
+
+.alerta {
+  padding: var(--esp-2);
+  border-left: 4px solid var(--cor-erro);
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto);
+}
+
+.privacidade {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+}
+
+/* Honeypot fora do ecrã (não usa display: none, que alguns bots detetam). */
+.armadilha {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.sucesso {
+  border-left: 4px solid var(--cor-sucesso);
+}
+
+.sucessoTitulo {
+  font-size: var(--texto-28);
+}

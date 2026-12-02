@@ -1,6 +1,7 @@
-import * as migration_20261112_212559_initial from './20261112_212559_initial'
-import * as migration_20261128_184444_modelo_dados from './20261128_184444_modelo_dados'
-import * as migration_20261201_204303_diagnostico_ia from './20261201_204303_diagnostico_ia'
+import * as migration_20261112_212559_initial from './20261112_212559_initial';
+import * as migration_20261128_184444_modelo_dados from './20261128_184444_modelo_dados';
+import * as migration_20261201_204303_diagnostico_ia from './20261201_204303_diagnostico_ia';
+import * as migration_20261202_022128_contactos from './20261202_022128_contactos';
 
 export const migrations = [
   {
@@ -18,4 +19,9 @@ export const migrations = [
     down: migration_20261201_204303_diagnostico_ia.down,
     name: '20261201_204303_diagnostico_ia',
   },
-]
+  {
+    up: migration_20261202_022128_contactos.up,
+    down: migration_20261202_022128_contactos.down,
+    name: '20261202_022128_contactos'
+  },
+];

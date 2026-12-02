@@ -1,0 +1,87 @@
+/* Nome da marca em tipografia grande; o "&" fica em destaque com um sublinhado laranja
+   (o laranja como texto não teria contraste suficiente sobre o creme). */
+.nome {
+  color: var(--cor-marca);
+  font-size: var(--texto-56);
+  font-weight: var(--peso-forte);
+  line-height: 1;
+  letter-spacing: var(--espacamento-letras-titulo);
+  text-align: center;
+}
+
+.e {
+  margin-inline: var(--esp-1);
+  border-bottom: var(--esp-1) solid var(--cor-destaque);
+}
+
+.compromisso {
+  max-width: 800px;
+  margin: var(--esp-10) 0 0;
+  padding-left: var(--esp-4);
+  border-left: 4px solid var(--cor-destaque);
+  color: var(--cor-marca);
+  font-size: var(--texto-20);
+  font-weight: var(--peso-forte);
+  line-height: var(--altura-titulo);
+}
+
+@media (min-width: 768px) {
+  .compromisso {
+    font-size: var(--texto-28);
+  }
+}
+
+.equipa {
+  display: grid;
+  gap: var(--intervalo-grelha);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .equipa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .equipa {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.membro {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  padding: var(--esp-3);
+  border: var(--borda);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+}
+
+/* Iniciais em vez de fotografias (não usamos imagens de pessoas sem autorização). */
+.iniciais {
+  display: grid;
+  place-items: center;
+  width: var(--esp-6);
+  height: var(--esp-6);
+  margin-bottom: var(--esp-1);
+  border-radius: var(--raio-2);
+  background: var(--cor-marca);
+  color: var(--cor-sobre-marca);
+  font-weight: var(--peso-forte);
+}
+
+.nomeMembro {
+  font-size: var(--texto-20);
+}
+
+.funcao {
+  color: var(--cor-marca);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-forte);
+}
+
+.texto {
+  color: var(--cor-texto-suave);
+}

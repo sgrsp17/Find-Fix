@@ -1,0 +1,39 @@
+/* Linha de garantias por baixo dos botões do hero, separadas por linhas de 1px. */
+.garantias {
+  display: grid;
+  gap: var(--esp-1);
+  padding-top: var(--esp-3);
+  border-top: var(--borda);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .garantias {
+    display: flex;
+    gap: var(--esp-2);
+  }
+
+  .garantias li + li {
+    padding-left: var(--esp-2);
+    border-left: var(--borda-forte);
+  }
+}
+
+.duasColunas {
+  display: grid;
+  gap: var(--intervalo-grelha);
+}
+
+@media (min-width: 768px) {
+  .duasColunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nota {
+  margin-top: var(--esp-5);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+}

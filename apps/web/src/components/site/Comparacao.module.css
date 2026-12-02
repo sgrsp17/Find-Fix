@@ -1,0 +1,31 @@
+.lista {
+  margin: 0;
+  border: var(--borda);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+}
+
+.linha {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-3);
+}
+
+.linha + .linha {
+  border-top: var(--borda);
+}
+
+.nome {
+  color: var(--cor-texto);
+  font-weight: var(--peso-forte);
+}
+
+.texto {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+/* A linha da Find&Fix fica em azul-petróleo, com os papéis de cor do tema escuro. */
+.nossa {
+  border-radius: 0 0 var(--raio-2) var(--raio-2);
+}
