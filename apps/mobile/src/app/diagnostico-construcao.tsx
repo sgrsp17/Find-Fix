@@ -61,6 +61,33 @@ const respostasSugeridas = (perguntas: DiagnosisQuestion[]): DiagnosisAnswers =>
 const todasRespondidas = (perguntas: DiagnosisQuestion[], respostas: DiagnosisAnswers) =>
   perguntas.every((p) => (respostas[p.id]?.length ?? 0) > 0);
 
+/** Texto do pedido de marcação com o que o cliente já contou no assistente (o cliente pode editá-lo). */
+function descricaoDoPedido(
+  conclusao: DiagnosisConcludeResponse,
+  perguntas: DiagnosisQuestion[],
+  respostas: DiagnosisAnswers,
+): string {
+  const linhas = perguntas
+    .filter((p) => p.id !== QUANDO.id && p.id !== HORARIO.id)
+    .map((p) => {
+      const escolhidas = (respostas[p.id] ?? [])
+        .map((id) => p.opcoes.find((o) => o.id === id)?.rotulo)
+        .filter(Boolean);
+      return escolhidas.length > 0 ? `- ${p.titulo} ${escolhidas.join(', ')}` : null;
+    })
+    .filter(Boolean);
+  const disponibilidade = [respostas[QUANDO.id]?.[0], respostas[HORARIO.id]?.[0]]
+    .filter(Boolean)
+    .join(', ');
+  return [
+    `${conclusao.resultado.titulo}. ${conclusao.resultado.resumo}`,
+    ...linhas,
+    disponibilidade ? `Disponibilidade: ${disponibilidade}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 const pausa = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function CaixaInfo({
@@ -379,7 +406,23 @@ export default function PaginaDiagnosticoConstrucao() {
   // Passo 4: Especialista sugerido
   // -------------------------------------------------------------------------
   if (passo === 4 && conclusao) {
-    return <ResultadoDiagnostico conclusao={conclusao} demo={demo} onVoltar={voltar} />;
+    const todasPerguntas = [
+      ...(inicio?.perguntas ?? []),
+      ...(refinado?.perguntas ?? []),
+      QUANDO,
+      HORARIO,
+    ];
+    return (
+      <ResultadoDiagnostico
+        conclusao={conclusao}
+        demo={demo}
+        descricaoPedido={descricaoDoPedido(conclusao, todasPerguntas, {
+          ...respostas1,
+          ...respostas2,
+        })}
+        onVoltar={voltar}
+      />
+    );
   }
 
   // Estado inconsistente (não deve acontecer): recomeça no primeiro passo.
@@ -402,10 +445,13 @@ export default function PaginaDiagnosticoConstrucao() {
 function ResultadoDiagnostico({
   conclusao,
   demo,
+  descricaoPedido,
   onVoltar,
 }: {
   conclusao: DiagnosisConcludeResponse;
   demo: boolean;
+  /** Texto que vai preencher "O que precisas de fazer?" no pedido de marcação. */
+  descricaoPedido: string;
   onVoltar: () => void;
 }) {
   const { resultado, profissionalSugeridoId } = conclusao;
@@ -455,6 +501,7 @@ function ResultadoDiagnostico({
         localizacao,
         classificacao: classificacao ?? '',
         totalAvaliacoes: String(total),
+        ...(destino === '/pedir-marcacao' ? { descricao: descricaoPedido } : {}),
       },
     });
 

@@ -24,6 +24,8 @@ export default function PaginaPedirMarcacao() {
     localizacao?: string;
     classificacao?: string;
     totalAvaliacoes?: string;
+    /** Vem do assistente de diagnóstico: pré-preenche "O que precisas de fazer?". */
+    descricao?: string;
   }>();
 
   const nome = params.nome || 'João Ferreira';
@@ -36,7 +38,7 @@ export default function PaginaPedirMarcacao() {
   const servicoSelecionado = especialidade.split('·').pop()?.trim() || especialidade;
   const [diaSelecionado, setDiaSelecionado] = useState('Qua 28');
   const [horaSelecionada, setHoraSelecionada] = useState('09:00');
-  const [descricao, setDescricao] = useState('');
+  const [descricao, setDescricao] = useState(params.descricao ?? '');
   const [enviando, setEnviando] = useState(false);
   const [sucesso, setSucesso] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
