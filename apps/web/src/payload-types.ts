@@ -77,6 +77,7 @@ export interface Config {
     portfolio: Portfolio;
     avaliacoes: Avaliacoe;
     diagnosticos: Diagnostico;
+    contactos: Contacto;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +93,7 @@ export interface Config {
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     avaliacoes: AvaliacoesSelect<false> | AvaliacoesSelect<true>;
     diagnosticos: DiagnosticosSelect<false> | DiagnosticosSelect<true>;
+    contactos: ContactosSelect<false> | ContactosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -437,6 +439,19 @@ export interface Diagnostico {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contactos".
+ */
+export interface Contacto {
+  id: number;
+  nome: string;
+  email: string;
+  perfil: 'investidor' | 'parceiro' | 'profissional' | 'outro';
+  mensagem: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -490,6 +505,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'diagnosticos';
         value: number | Diagnostico;
+      } | null)
+    | ({
+        relationTo: 'contactos';
+        value: number | Contacto;
       } | null);
   globalSlug?: string | null;
   user:
@@ -776,6 +795,18 @@ export interface DiagnosticosSelect<T extends boolean = true> {
   questionario?: T;
   resultado?: T;
   profissionalSugerido?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contactos_select".
+ */
+export interface ContactosSelect<T extends boolean = true> {
+  nome?: T;
+  email?: T;
+  perfil?: T;
+  mensagem?: T;
   updatedAt?: T;
   createdAt?: T;
 }
