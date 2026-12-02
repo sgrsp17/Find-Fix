@@ -30,28 +30,140 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 // Diagnóstico por IA (valida a resposta do modelo antes de a usar)
 // ---------------------------------------------------------------------------
 
+// Os ids do Payload em Postgres são números; a app guarda-os como texto.
+const idSchema = z.union([z.number(), z.string()]).transform(String);
+
 export const urgencySchema = z.enum(['low', 'medium', 'high']);
 export type Urgency = z.infer<typeof urgencySchema>;
 
-export const repairDiagnosisSchema = z.object({
-  probableCauses: z.array(z.string().min(1)).min(1),
-  urgency: urgencySchema,
-  priceRange: z
-    .object({
-      min: z.number().nonnegative(),
-      max: z.number().nonnegative(),
-      currency: z.literal('EUR'),
-    })
-    .refine((p) => p.max >= p.min, 'O máximo tem de ser >= ao mínimo'),
+/** O que um profissional experiente procura numa fotografia. Lista fechada: o modelo só preenche estes sinais. */
+export const diagnosisSignals = [
+  'canos_visiveis',
+  'esquentador_caldeira',
+  'humidade_bolor',
+  'infiltracao_teto',
+  'fissuras',
+  'tomada_quadro_eletrico',
+  'fios_expostos',
+  'marcas_queimado',
+  'vidros_partidos',
+] as const;
+export const diagnosisSignalSchema = z.enum(diagnosisSignals);
+export type DiagnosisSignal = z.infer<typeof diagnosisSignalSchema>;
+
+/** Se a fotografia serve para o diagnóstico. Qualquer valor diferente de `ok` cancela o processo. */
+export const imageAdequacySchema = z.enum([
+  'ok',
+  'fora_do_tema',
+  'conteudo_improprio',
+  'pessoas_visiveis',
+  'ilegivel',
+]);
+export type ImageAdequacy = z.infer<typeof imageAdequacySchema>;
+
+export const diagnosisQuestionSchema = z.object({
+  id: z.string().min(1),
+  titulo: z.string().min(1),
+  tipo: z.enum(['unica', 'multipla']),
+  opcoes: z.array(z.object({ id: z.string().min(1), rotulo: z.string().min(1) })).min(2),
+  /** Opções que a IA já marcou com base na fotografia; o utilizador confirma ou corrige. */
+  sugeridas: z.array(z.string()).default([]),
 });
-export type RepairDiagnosis = z.infer<typeof repairDiagnosisSchema>;
+export type DiagnosisQuestion = z.infer<typeof diagnosisQuestionSchema>;
+
+export const photoAnalysisSchema = z.object({
+  adequacao: imageAdequacySchema,
+  sinais: z.array(
+    z.object({
+      sinal: diagnosisSignalSchema,
+      estado: z.enum(['sim', 'nao', 'incerto']),
+      confianca: z.number().min(0).max(1),
+    }),
+  ),
+  /** Até 2 perguntas sobre o que as regras fixas não cobrem. */
+  perguntasExtra: z.array(diagnosisQuestionSchema).max(2).default([]),
+});
+
+export type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
+
+/** Respostas do utilizador: id da pergunta -> ids das opções escolhidas. */
+export const diagnosisAnswersSchema = z.record(z.string(), z.array(z.string()));
+export type DiagnosisAnswers = z.infer<typeof diagnosisAnswersSchema>;
+
+export const diagnosisStartRequestSchema = z.object({
+  mediaId: z.union([z.number(), z.string()]).transform(String),
+  descricao: z.string().trim().min(10, 'Descreve o problema com mais detalhe').max(1000),
+  local: z.string().trim().min(2).max(100),
+});
+export type DiagnosisStartRequest = z.infer<typeof diagnosisStartRequestSchema>;
+
+export const diagnosisStartResponseSchema = z.object({
+  id: idSchema,
+  perguntas: z.array(diagnosisQuestionSchema),
+  /** Diagnósticos que ainda pode iniciar na janela atual. */
+  restantes: z.number().int().nonnegative(),
+});
+export type DiagnosisStartResponse = z.infer<typeof diagnosisStartResponseSchema>;
+
+export const diagnosisRefineRequestSchema = z.object({ respostas: diagnosisAnswersSchema });
+export type DiagnosisRefineRequest = z.infer<typeof diagnosisRefineRequestSchema>;
+
+export const diagnosisRefineResponseSchema = z.object({
+  resumo: z.string().min(1),
+  perguntas: z.array(diagnosisQuestionSchema),
+  /** Aviso de segurança (ex.: faíscas ou cheiro a gás), quando aplicável. */
+  aviso: z.string().nullable(),
+});
+export type DiagnosisRefineResponse = z.infer<typeof diagnosisRefineResponseSchema>;
+
+export const diagnosisConcludeRequestSchema = z.object({
+  respostas: diagnosisAnswersSchema,
+  disponibilidade: z.object({
+    quando: z.string().min(1).max(50),
+    horario: z.string().min(1).max(50),
+  }),
+});
+export type DiagnosisConcludeRequest = z.infer<typeof diagnosisConcludeRequestSchema>;
+
+export const diagnosisResultSchema = z.object({
+  titulo: z.string().min(1),
+  resumo: z.string().min(1),
+  nota: z.string().min(1),
+  /** Profissão sugerida (ex.: Eletricista), usada para procurar profissionais. */
+  profissao: z.string().min(1),
+  urgencia: urgencySchema,
+  aviso: z.string().nullable(),
+  causasProvaveis: z.array(z.string().min(1)).min(1),
+  precoMinimo: z.number().nonnegative().nullable(),
+  precoMaximo: z.number().nonnegative().nullable(),
+});
+export type DiagnosisResult = z.infer<typeof diagnosisResultSchema>;
+
+export const diagnosisConcludeResponseSchema = z.object({
+  resultado: diagnosisResultSchema,
+  /** Profissional da especialidade sugerida (o melhor classificado, de preferência na mesma zona). */
+  profissionalSugeridoId: idSchema.nullable(),
+});
+export type DiagnosisConcludeResponse = z.infer<typeof diagnosisConcludeResponseSchema>;
+
+/** Resposta do Payload ao carregar um ficheiro (`POST /api/media`): só interessa o id. */
+export const uploadResponseSchema = z.object({ doc: z.object({ id: idSchema }) });
+
+/** Estado do questionário guardado no diagnóstico, para o servidor validar a ordem dos passos. */
+export const diagnosisQuestionnaireSchema = z.object({
+  etapa: z.enum(['perguntas', 'refinado']),
+  /** Chamadas feitas ao modelo (limita o custo de um mesmo diagnóstico). */
+  chamadas: z.number().int().nonnegative(),
+  ronda1: z.array(diagnosisQuestionSchema),
+  respostas1: diagnosisAnswersSchema.nullable(),
+  ronda2: z.array(diagnosisQuestionSchema),
+  respostas2: diagnosisAnswersSchema.nullable().default(null),
+});
+export type DiagnosisQuestionnaire = z.infer<typeof diagnosisQuestionnaireSchema>;
 
 // ---------------------------------------------------------------------------
 // Respostas da API (a app valida o que recebe antes de o usar)
 // ---------------------------------------------------------------------------
-
-// Os ids do Payload em Postgres são números; a app guarda-os como texto.
-const idSchema = z.union([z.number(), z.string()]).transform(String);
 
 /** Listas do Payload (`GET /api/<coleção>`): só se usam os documentos. */
 export const paginatedSchema = <T extends z.ZodType>(item: T) => z.object({ docs: z.array(item) });

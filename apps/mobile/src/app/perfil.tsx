@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { AssistenteFab } from '../components/AssistenteFab';
 
 export default function PaginaPerfil() {
   const { isLoading: authLoading, isAuthenticated, user, logout } = useRequireAuth();
@@ -217,23 +218,7 @@ export default function PaginaPerfil() {
           </Pressable>
         </ScrollView>
 
-        {/* =====================================================================
-            FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            ===================================================================== */}
-        <View className="absolute bottom-[76px] right-5 z-20">
-          <Pressable
-            onPress={() => {
-              // Assistente
-            }}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 52, height: 52 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
+        <AssistenteFab />
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)

@@ -296,24 +296,6 @@ export default function PaginaAlterarEmail() {
         </ScrollView>
 
         {/* =====================================================================
-            FAB: BOTÃO FLUTUANTE DE ASSISTENTE / IA
-            ===================================================================== */}
-        <View className="absolute bottom-[76px] right-5 z-20">
-          <Pressable
-            onPress={() => {
-              // Assistente
-            }}
-            className="active:opacity-85 shadow-md"
-          >
-            <Image
-              source={require('../../assets/images/fab-assistant.png')}
-              style={{ width: 52, height: 52 }}
-              resizeMode="contain"
-            />
-          </Pressable>
-        </View>
-
-        {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)
             ===================================================================== */}
         <View className="absolute bottom-4 left-0 right-0 items-center z-10 px-4">

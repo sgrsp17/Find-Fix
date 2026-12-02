@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { AssistenteFab } from '../components/AssistenteFab';
 
 interface ProfissaoConstrucao {
   id: string;
@@ -161,6 +162,8 @@ export default function PaginaConstrucao() {
             ))}
           </View>
         </ScrollView>
+
+        <AssistenteFab />
 
         {/* =====================================================================
             BARRA DE NAVEGAÇÃO INFERIOR FLUTUANTE (BOTTOM PILL BAR)
