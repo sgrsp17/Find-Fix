@@ -33,6 +33,7 @@ const QUANDO: DiagnosisQuestion = {
   opcoes: [
     { id: 'Próximos 2 dias', rotulo: 'Próximos 2 dias' },
     { id: 'Esta semana', rotulo: 'Esta semana' },
+    { id: 'Sem urgência', rotulo: 'Sem urgência' },
   ],
   sugeridas: [],
 };
@@ -44,6 +45,9 @@ const HORARIO: DiagnosisQuestion = {
   opcoes: [
     { id: 'Manhã · 9h–12h', rotulo: 'Manhã · 9h–12h' },
     { id: 'Tarde · 14h–18h', rotulo: 'Tarde · 14h–18h' },
+    { id: 'Fim do dia · 18h–20h', rotulo: 'Fim do dia · 18h–20h' },
+    { id: 'Sábado', rotulo: 'Sábado' },
+    { id: 'Sem preferência', rotulo: 'Sem preferência' },
   ],
   sugeridas: [],
 };
