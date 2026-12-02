@@ -1,0 +1,51 @@
+.faixa {
+  padding-block: var(--esp-8);
+}
+
+@media (min-width: 768px) {
+  .faixa {
+    padding-block: var(--esp-10);
+  }
+}
+
+.grelha {
+  display: grid;
+  gap: var(--esp-4);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .grelha {
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+    gap: var(--intervalo-grelha);
+  }
+
+  .texto {
+    grid-column: span 7;
+  }
+
+  .grelha > :last-child {
+    grid-column: 9 / span 4;
+    justify-content: flex-end;
+  }
+}
+
+.texto {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.titulo {
+  font-size: var(--texto-28);
+}
+
+@media (min-width: 768px) {
+  .titulo {
+    font-size: var(--texto-40);
+  }
+}
+
+.descricao {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-20);
+}

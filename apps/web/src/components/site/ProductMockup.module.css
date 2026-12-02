@@ -1,0 +1,241 @@
+.figura {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-2);
+  margin: 0;
+}
+
+.percurso {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-2);
+  width: 100%;
+}
+
+/* Moldura do telemóvel: linhas de 1px e cantos de 4px, sem sombras. */
+.telemovel {
+  width: 100%;
+  max-width: 336px;
+  padding: var(--esp-1);
+  border: var(--borda-forte);
+  border-radius: var(--raio-2);
+  background: var(--cor-fundo-alt);
+}
+
+/* Os ecrãs ocupam a mesma célula e trocam com um fade; a altura é a do ecrã mais alto. */
+.ecras {
+  display: grid;
+  border: var(--borda);
+  border-radius: var(--raio-1);
+  background: var(--cor-superficie);
+}
+
+.ecra {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-2);
+  grid-area: 1 / 1;
+  padding: var(--esp-2);
+  color: var(--cor-texto);
+  font-size: var(--texto-14);
+  line-height: var(--altura-texto);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transicao-revelar),
+    visibility var(--transicao-revelar);
+}
+
+.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecra {
+    transition: none;
+  }
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--esp-1);
+  border-bottom: var(--borda);
+  color: var(--cor-marca);
+  font-size: var(--texto-16);
+  font-weight: var(--peso-forte);
+}
+
+.passo {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-normal);
+}
+
+/* Área da fotografia: bloco neutro com legenda, em vez de uma imagem. */
+.foto {
+  display: grid;
+  align-content: end;
+  min-height: 120px;
+  padding: var(--esp-2);
+  border-radius: var(--raio-1);
+  background: var(--cor-marca-suave);
+  color: var(--paleta-azul);
+  font-weight: var(--peso-forte);
+}
+
+.fotoLegenda {
+  font-weight: var(--peso-normal);
+}
+
+.linha {
+  display: grid;
+}
+
+.rotulo {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+}
+
+.valor {
+  display: grid;
+  color: var(--cor-texto);
+  font-weight: var(--peso-forte);
+}
+
+.campo {
+  padding: var(--esp-1);
+  border: var(--borda-forte);
+  border-radius: var(--raio-1);
+  font-weight: var(--peso-normal);
+}
+
+.urgencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.nivel {
+  padding: 0 var(--esp-1);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-1);
+}
+
+.baixa {
+  color: var(--cor-urgencia-baixa);
+}
+
+.media {
+  color: var(--cor-urgencia-media);
+}
+
+.alta {
+  color: var(--cor-urgencia-alta);
+}
+
+.nota {
+  color: var(--cor-texto-suave);
+  font-weight: var(--peso-normal);
+}
+
+.preco {
+  color: var(--cor-marca);
+  font-size: var(--texto-20);
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  padding: var(--esp-1) var(--esp-2);
+  border: var(--borda);
+  border-radius: var(--raio-1);
+}
+
+.sugerido {
+  border-color: var(--cor-marca);
+}
+
+.distancia {
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.custodia {
+  padding-left: var(--esp-1);
+  border-left: 2px solid var(--cor-sucesso);
+  color: var(--cor-texto-suave);
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--esp-1);
+}
+
+.botao {
+  display: block;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--raio-2);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font-weight: var(--peso-forte);
+  text-align: center;
+}
+
+.botaoSecundario {
+  background: transparent;
+  border: 1px solid var(--cor-marca);
+  color: var(--cor-marca);
+}
+
+/* Indicador de passos por baixo do telemóvel: também permite escolher o ecrã. */
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-1);
+}
+
+.passoBotao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-2);
+  border: var(--borda);
+  border-radius: var(--raio-2);
+  background: transparent;
+  color: var(--cor-texto-suave);
+  font: inherit;
+  font-size: var(--texto-14);
+  cursor: pointer;
+  transition:
+    color var(--transicao),
+    border-color var(--transicao);
+}
+
+.passoBotao:hover {
+  border-color: var(--cor-marca);
+  color: var(--cor-marca);
+}
+
+.passoBotao[aria-pressed='true'] {
+  border-color: var(--cor-marca);
+  color: var(--cor-marca);
+  font-weight: var(--peso-forte);
+}
+
+.passoNumero {
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  text-align: center;
+}

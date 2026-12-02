@@ -1,0 +1,72 @@
+.secao {
+  padding-block: var(--esp-8);
+  color: var(--cor-texto);
+}
+
+.abertura {
+  padding-block: var(--esp-6) var(--esp-8);
+}
+
+@media (min-width: 768px) {
+  .secao {
+    padding-block: var(--esp-12);
+  }
+
+  .abertura {
+    padding-block: var(--esp-10) var(--esp-12);
+  }
+}
+
+.claro {
+  background: var(--cor-fundo);
+}
+
+.alt {
+  background: var(--cor-fundo-alt);
+  border-block: var(--borda);
+}
+
+.cabecalho {
+  display: grid;
+  gap: var(--esp-2);
+  max-width: var(--largura-texto);
+  margin-bottom: var(--esp-6);
+}
+
+.centrado {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cabecalho:last-child {
+  margin-bottom: 0;
+}
+
+.conteudo {
+  min-width: 0;
+}
+
+/* Estilo relatório: cabeçalho fixo à esquerda (4 colunas) e conteúdo à direita (8 colunas). */
+@media (min-width: 1024px) {
+  .lateral {
+    display: grid;
+    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+    gap: var(--intervalo-grelha);
+    align-items: start;
+  }
+
+  .lateral > .cabecalho {
+    position: sticky;
+    top: calc(var(--altura-cabecalho) + var(--esp-4));
+    grid-column: 1 / span 4;
+    margin-bottom: 0;
+  }
+
+  .lateral > .conteudo {
+    grid-column: 5 / span 8;
+  }
+
+  .lateral :global(.titulo-secao) {
+    font-size: var(--texto-28);
+  }
+}

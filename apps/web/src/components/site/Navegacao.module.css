@@ -1,0 +1,87 @@
+.lista {
+  display: flex;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  color: var(--cor-texto);
+  font-weight: var(--peso-normal);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+.link:hover {
+  color: var(--cor-marca);
+  text-decoration: underline;
+}
+
+.link[aria-current='page'] {
+  color: var(--cor-marca);
+  font-weight: var(--peso-forte);
+}
+
+/* Ecrãs largos: links em linha e o CTA à direita. */
+.largo {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .largo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+
+  .largo .lista {
+    gap: var(--esp-3);
+  }
+
+  .estreito {
+    display: none;
+  }
+}
+
+/* Ecrãs estreitos: botão "Menu" que abre um painel por baixo do cabeçalho. */
+.botaoMenu {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--esp-5);
+  padding: 0 var(--esp-2);
+  border: var(--borda-forte);
+  border-radius: var(--raio-2);
+  color: var(--cor-marca);
+  font-weight: var(--peso-forte);
+  list-style: none;
+  cursor: pointer;
+}
+
+.botaoMenu::-webkit-details-marker {
+  display: none;
+}
+
+.estreito[open] .botaoMenu {
+  border-color: var(--cor-marca);
+}
+
+.painel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-2) var(--margem-lateral) var(--esp-4);
+  border-bottom: var(--borda);
+  background: var(--cor-fundo);
+}
+
+.painel .lista {
+  flex-direction: column;
+}
+
+.painel .link {
+  padding-block: var(--esp-2);
+  border-bottom: var(--borda);
+  font-size: var(--texto-20);
+}

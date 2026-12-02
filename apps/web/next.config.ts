@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      // Logótipo do website corporativo (apps/web/public/marca)
+      {
+        pathname: '/marca/**',
+      },
     ],
   },
   webpack: (webpackConfig) => {

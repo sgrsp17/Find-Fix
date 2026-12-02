@@ -1,0 +1,31 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  background: var(--cor-fundo);
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao);
+}
+
+.rolado {
+  border-bottom-color: var(--cor-linha);
+  background: var(--cor-fundo-translucido);
+  backdrop-filter: blur(var(--desfoque-cabecalho));
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: var(--altura-cabecalho);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  text-decoration: none;
+}
