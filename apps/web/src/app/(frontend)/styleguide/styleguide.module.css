@@ -1,0 +1,43 @@
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--esp-2);
+  list-style: none;
+}
+
+.cor {
+  display: grid;
+  gap: var(--esp-1);
+  font-size: var(--texto-14);
+}
+
+.amostra {
+  height: var(--esp-8);
+  border: var(--borda);
+  border-radius: var(--raio-2);
+}
+
+.escala {
+  display: grid;
+  list-style: none;
+}
+
+.escala li {
+  display: grid;
+  gap: var(--esp-1);
+  padding-block: var(--esp-2);
+  border-bottom: var(--borda);
+  color: var(--cor-marca);
+  font-weight: var(--peso-forte);
+  line-height: var(--altura-titulo);
+}
+
+.escala code {
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-14);
+  font-weight: var(--peso-normal);
+}
+
+.espaco {
+  margin-top: var(--esp-8);
+}
