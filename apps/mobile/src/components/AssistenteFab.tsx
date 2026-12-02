@@ -12,7 +12,8 @@ export function AssistenteFab() {
         onPress={() => router.push('/assistente' as any)}
         accessibilityRole="button"
         accessibilityLabel="Abrir o Assistente IA"
-        className="active:opacity-85 shadow-md"
+        className="rounded-full active:opacity-85 shadow-md"
+        style={{ borderRadius: 26 }}
       >
         <Image
           source={require('../../assets/images/fab-assistant.png')}
