@@ -22,7 +22,10 @@
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png",
-      "bundler": "metro"
+      "bundler": "metro",
+      "lang": "pt-PT",
+      "themeColor": "#FFC09F",
+      "description": "Encontra o profissional certo para a tua casa."
     },
     "plugins": [
       "expo-router",
