@@ -1,0 +1,15 @@
+.moldura {
+  max-width: 960px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--borda-forte);
+  border-radius: var(--raio-2);
+  background: var(--paleta-azul-profundo);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--paleta-azul-profundo);
+}
