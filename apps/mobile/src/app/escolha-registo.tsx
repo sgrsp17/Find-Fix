@@ -18,7 +18,7 @@ export default function EscolhaRegisto() {
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        <View className="w-full max-w-[402px] items-center pt-2">
+        <View className="w-full max-w-[402px] flex-1 items-center pt-2">
           {/* Topo: Logótipo Find&Fix */}
           <View className="items-center mt-2">
             <Image
@@ -48,7 +48,8 @@ export default function EscolhaRegisto() {
           </View>
 
           {/* Gaveta Inferior (Bottom Sheet #193553) a sobrepor a base das cápsulas */}
-          <View className="w-full bg-[#193553] rounded-t-[28px] -mt-10 pt-4 px-6 pb-10 items-center">
+          {/* flex-1: a gaveta azul cresce até ao fim do ecrã, sem deixar uma faixa creme em baixo */}
+          <View className="w-full flex-1 bg-[#193553] rounded-t-[28px] -mt-10 pt-4 px-6 pb-10 items-center">
             {/* Botão < Voltar */}
             <View className="w-full max-w-[270px] mb-3">
               <Pressable
