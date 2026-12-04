@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 import { ButtonLink } from './Button'
-import { NAVEGACAO } from './links'
+import { DEMO_URL, NAVEGACAO } from './links'
 import styles from './Navegacao.module.css'
 
 /**
@@ -16,6 +16,11 @@ import styles from './Navegacao.module.css'
 export function Navegacao() {
   const pathname = usePathname()
   const menu = useRef<HTMLDetailsElement>(null)
+
+  // As ligações para secções da mesma página não mudam o caminho: fecham o menu ao clicar.
+  const fecharMenu = () => {
+    if (menu.current) menu.current.open = false
+  }
 
   // Ao mudar de página, o menu móvel fecha (o <details> não fecha sozinho na navegação do Next).
   useEffect(() => {
@@ -30,6 +35,7 @@ export function Navegacao() {
             href={href}
             className={styles.link}
             aria-current={pathname === href ? 'page' : undefined}
+            onClick={fecharMenu}
           >
             {label}
           </Link>
@@ -42,14 +48,16 @@ export function Navegacao() {
     <>
       <nav className={styles.largo} aria-label="Principal">
         {links}
-        <ButtonLink href="/demo">Experimentar a demo</ButtonLink>
+        <ButtonLink href={DEMO_URL} externo>
+          Experimentar a demo
+        </ButtonLink>
       </nav>
 
       <details ref={menu} className={styles.estreito}>
         <summary className={styles.botaoMenu}>Menu</summary>
         <nav className={styles.painel} aria-label="Principal">
           {links}
-          <ButtonLink href="/demo" largo>
+          <ButtonLink href={DEMO_URL} externo largo>
             Experimentar a demo
           </ButtonLink>
         </nav>

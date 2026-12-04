@@ -14,22 +14,15 @@ export function FeatureGrid({
   itens,
   colunas = 3,
   numerada,
-  grande,
 }: {
   itens: Funcionalidade[]
   colunas?: 2 | 3 | 4
   /** Lista ordenada (passos), anunciada como tal aos leitores de ecrã. */
   numerada?: boolean
-  /** Etiquetas (números) em tamanho grande, para páginas editoriais. */
-  grande?: boolean
 }) {
   const Lista = numerada ? 'ol' : 'ul'
   return (
-    <Lista
-      className={[styles.grelha, styles[`colunas${colunas}`], grande ? styles.grande : ''].join(
-        ' ',
-      )}
-    >
+    <Lista className={`${styles.grelha} ${styles[`colunas${colunas}`]}`}>
       {itens.map((item) => (
         <li key={item.titulo} className={styles.item} data-escalonar="">
           {item.etiqueta && <span className={styles.etiqueta}>{item.etiqueta}</span>}

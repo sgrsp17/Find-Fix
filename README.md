@@ -111,11 +111,19 @@ O cliente fotografa o problema, descreve-o e responde a perguntas adaptadas; no 
 
 O site público vive no mesmo projeto Next.js que a API, no grupo de rotas `apps/web/src/app/(frontend)/`. É servido na raiz de <https://find-fix-website.vercel.app>.
 
-- **Páginas:** `/` (Início), `/profissionais`, `/investidores`, `/sobre`, `/contacto`, `/demo` (liga à PWA) e `/styleguide` (guia de estilo interno, fora dos motores de busca).
-- **Design:** os tokens (cor, tipografia, espaçamento, raios) estão em `(frontend)/styles.css` e os componentes reutilizáveis (Section, Button, Card, FeatureGrid, CtaBand, Stat, ProductMockup...) em `apps/web/src/components/site/`. Os componentes só usam tokens.
+- **Páginas:** só duas.
+  - `/`: uma página com secções (vídeo, problema, como funciona, profissionais, investidores, sobre nós e perguntas frequentes).
+  - `/contacto`: o formulário.
+  - As antigas `/profissionais`, `/investidores`, `/sobre`, `/demo` e `/styleguide` redirecionam para a secção correspondente (`next.config.ts`).
+  - O botão "Experimentar a demo" abre a PWA diretamente.
+- **Design:** os tokens (cor, tipografia, espaçamento, raios) estão em `(frontend)/styles.css` e os componentes reutilizáveis (Section, Button, Card, FeatureGrid, CtaBand, ProductMockup...) em `apps/web/src/components/site/`. Os componentes só usam tokens.
 - **Contacto:** o formulário guarda as mensagens na coleção `contactos`, visível só à equipa no `/admin` ("Contactos do site"). Não envia emails. A API REST da coleção está fechada ao público: só a Server Action do formulário (`(frontend)/contacto/actions.ts`) cria contactos, com validação e um campo-armadilha contra bots.
-- **Dados em falta:** valores ainda por definir (comissão, preço da subscrição, dimensão do mercado) aparecem no site com o marcador `[DADO A CONFIRMAR]`. As estatísticas citam sempre a fonte.
-- **Efeitos:** só CSS e dois componentes pequenos (`EfeitosScroll` e o cabeçalho). As secções entram ao fazer scroll, os cartões reagem ao hover e o mockup do hero percorre os passos. Tudo isto se desliga para quem tem "reduzir movimento" ativo no sistema.
+- **Conteúdo:** simples e sem repetir informação. Valores que a equipa ainda não decidiu (por exemplo, o preço da subscrição) não entram no site.
+- **Efeitos:**
+  - Só a entrada suave dos blocos ao fazer scroll (`EfeitosScroll`) e mudanças de cor no hover.
+  - A entrada desliga-se para quem tem "reduzir movimento" ativo.
+  - O único elemento gráfico é a lupa do "Find", parada, no fundo do hero.
+- **Capturas da app:** o telemóvel do hero mostra capturas reais do protótipo (`apps/web/public/capturas/`), dentro de uma moldura tipo iPhone feita em CSS. Os passos por baixo escolhem o ecrã.
 - **Vídeo de apresentação:** `apps/web/public/video/apresentacao.mp4` (16:9, legendas incluídas na imagem) e o poster `apresentacao-poster.jpg`. Só é descarregado quando se carrega no play. Para trocar o vídeo, substituir estes dois ficheiros (mesmo nome).
 
 ## Qualidade

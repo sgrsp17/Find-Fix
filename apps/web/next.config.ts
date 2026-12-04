@@ -18,7 +18,21 @@ const nextConfig: NextConfig = {
       {
         pathname: '/marca/**',
       },
+      // Capturas reais da app usadas no website (apps/web/public/capturas)
+      {
+        pathname: '/capturas/**',
+      },
     ],
+  },
+  // O website passou a ser uma página só: as páginas antigas levam à secção correspondente.
+  async redirects() {
+    return [
+      { source: '/profissionais', destination: '/#profissionais', permanent: true },
+      { source: '/investidores', destination: '/#investidores', permanent: true },
+      { source: '/sobre', destination: '/#sobre', permanent: true },
+      { source: '/demo', destination: '/#video', permanent: true },
+      { source: '/styleguide', destination: '/', permanent: true },
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

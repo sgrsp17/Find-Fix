@@ -17,16 +17,7 @@
   transition:
     background-color var(--transicao),
     color var(--transicao),
-    border-color var(--transicao),
-    transform var(--transicao);
-}
-
-.botao:hover:not(:disabled) {
-  transform: translateY(var(--elevacao-hover));
-}
-
-.botao:active:not(:disabled) {
-  transform: none;
+    border-color var(--transicao);
 }
 
 .botao:disabled {
@@ -56,11 +47,6 @@
 .secundario:hover:not(:disabled) {
   background: var(--cor-marca);
   color: var(--cor-fundo);
-}
-
-.texto,
-.texto:hover:not(:disabled) {
-  transform: none;
 }
 
 .texto {

@@ -13,7 +13,7 @@
   --paleta-laranja: #ff803e;
   --paleta-creme-suave: #c9d6e3;
 
-  /* Cor (papéis). As zonas .tema-escuro, .tema-claro e .tema-destaque redefinem estes papéis. */
+  /* Cor (papéis). As zonas .tema-escuro redefinem estes papéis. */
   --cor-fundo: var(--paleta-creme);
   --cor-fundo-alt: #f7f2e8;
   --cor-fundo-translucido: rgb(255 252 245 / 0.88);
@@ -35,11 +35,6 @@
   --cor-linha-marca: var(--paleta-azul-claro);
   --cor-erro: #b42318;
   --cor-sucesso: #1f6f43;
-  --cor-urgencia-baixa: #1f6f43;
-  --cor-urgencia-media: #a15c07;
-  --cor-urgencia-alta: #b42318;
-  --cor-marcador-fundo: #fff1c2;
-  --cor-marcador-texto: #5c4300;
 
   /* Tipografia */
   --fonte: var(--fonte-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -87,10 +82,22 @@
   --transicao-revelar: 600ms ease;
   --deslocamento-revelar: 24px;
   --atraso-escalonado: 80ms;
-  --elevacao-hover: -2px;
   --desfoque-cabecalho: 8px;
   --foco: 2px solid var(--cor-marca);
   --foco-afastamento: 2px;
+
+  /* Moldura tipo iPhone do hero. É a única exceção aos cantos de 4px: representa um
+     aparelho, não um elemento da interface do site. */
+  --cor-telemovel: #151a22;
+  --cor-telemovel-aro: #3a4150;
+  --cor-app-cabecalho: #ffc09f;
+  --raio-telemovel: 44px;
+  --raio-ecra-telemovel: 34px;
+  --moldura-telemovel: 10px;
+  --altura-barra-estado: 32px;
+
+  /* Elemento gráfico de fundo (lupa do hero): traço fino e pouca opacidade. */
+  --opacidade-decoracao: 0.09;
 }
 
 @media (min-width: 768px) {
@@ -169,19 +176,6 @@ a:hover {
   background: var(--cor-marca-suave);
 }
 
-/* Marcador visível para dados ainda por confirmar (regra do guião: nunca inventar números). */
-.marcador {
-  display: inline-block;
-  padding: 0 var(--esp-1);
-  border-radius: var(--raio-1);
-  background: var(--cor-marcador-fundo);
-  color: var(--cor-marcador-texto);
-  font-size: var(--texto-14);
-  font-weight: var(--peso-forte);
-  letter-spacing: 0;
-  line-height: var(--altura-texto);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -226,38 +220,6 @@ a:hover {
   --borda-forte: 1px solid var(--paleta-creme-suave);
   --foco: 2px solid var(--paleta-creme);
   background: var(--paleta-azul);
-  color: var(--cor-texto);
-}
-
-/* Repõe os papéis claros dentro de uma zona escura (por exemplo, o ecrã do telemóvel). */
-.tema-claro {
-  --cor-fundo: var(--paleta-creme);
-  --cor-fundo-alt: #f7f2e8;
-  --cor-superficie: #ffffff;
-  --cor-texto: #1a1f26;
-  --cor-texto-suave: #525f6e;
-  --cor-marca: var(--paleta-azul);
-  --cor-marca-hover: var(--paleta-azul-claro);
-  --cor-linha: #e6e0d4;
-  --cor-linha-forte: #c8c0b0;
-  --borda: 1px solid #e6e0d4;
-  --borda-forte: 1px solid #c8c0b0;
-  --foco: 2px solid var(--paleta-azul);
-  color: var(--cor-texto);
-}
-
-/* Faixa laranja: o laranja passa a fundo, por isso os botões principais ficam azul-petróleo. */
-.tema-destaque {
-  --cor-texto: var(--paleta-azul);
-  --cor-texto-suave: var(--paleta-azul);
-  --cor-marca: var(--paleta-azul);
-  --cor-marca-hover: var(--paleta-azul-claro);
-  --cor-fundo: var(--paleta-laranja);
-  --cor-destaque: var(--paleta-azul);
-  --cor-destaque-hover: var(--paleta-azul-claro);
-  --cor-sobre-destaque: var(--paleta-creme);
-  --foco: 2px solid var(--paleta-azul);
-  background: var(--paleta-laranja);
   color: var(--cor-texto);
 }
 

@@ -7,15 +7,6 @@
   border: var(--borda);
   border-radius: var(--raio-2);
   background: var(--cor-superficie);
-  transition:
-    transform var(--transicao),
-    border-color var(--transicao);
-}
-
-/* Hover discreto: sobe 2px e a linha ganha a cor da marca. */
-.cartao:hover {
-  border-color: var(--cor-marca);
-  transform: translateY(var(--elevacao-hover));
 }
 
 @media (min-width: 768px) {

@@ -9,15 +9,15 @@ type CardProps = {
   /** Contorno na cor da marca, para o cartão recomendado ou principal. */
   destaque?: boolean
   rodape?: React.ReactNode
-  /** Cartão claro, para se destacar dentro de uma zona escura. */
-  claro?: boolean
 }
 
 /** Caixa com contorno de 1px. O conteúdo cresce e o rodapé (ações) fica alinhado em baixo. */
-export function Card({ etiqueta, titulo, children, destaque, rodape, claro }: CardProps) {
-  const classes = [styles.cartao, destaque ? styles.destaque : '', claro ? 'tema-claro' : '']
+export function Card({ etiqueta, titulo, children, destaque, rodape }: CardProps) {
   return (
-    <article className={classes.filter(Boolean).join(' ')} data-escalonar="">
+    <article
+      className={destaque ? `${styles.cartao} ${styles.destaque}` : styles.cartao}
+      data-escalonar=""
+    >
       {etiqueta && <p className="etiqueta">{etiqueta}</p>}
       {titulo && <h3 className={styles.titulo}>{titulo}</h3>}
       {children && <div className={styles.corpo}>{children}</div>}

@@ -50,14 +50,3 @@
 .texto {
   color: var(--cor-texto-suave);
 }
-
-.grande .etiqueta {
-  color: var(--cor-marca);
-  font-size: var(--texto-56);
-  line-height: 1;
-  letter-spacing: var(--espacamento-letras-titulo);
-}
-
-.grande .titulo {
-  font-size: var(--texto-28);
-}

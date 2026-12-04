@@ -8,18 +8,15 @@ import styles from './CtaBand.module.css'
 export function CtaBand({
   titulo,
   texto,
-  tom = 'marca',
   children,
 }: {
   titulo: React.ReactNode
   texto?: React.ReactNode
-  /** marca: azul-petróleo; destaque: laranja (para páginas já escuras). */
-  tom?: 'marca' | 'destaque'
   /** Botões (ButtonLink). */
   children: React.ReactNode
 }) {
   return (
-    <section className={`${styles.faixa} ${tom === 'marca' ? 'tema-escuro' : 'tema-destaque'}`}>
+    <section className={`${styles.faixa} tema-escuro`}>
       <Container className={styles.grelha}>
         <div className={styles.texto} data-revelar="">
           <h2 className={styles.titulo}>{titulo}</h2>

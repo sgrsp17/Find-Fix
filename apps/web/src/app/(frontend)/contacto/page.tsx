@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 import { ListaCartao } from '@/components/site/Card'
-import { Etiqueta, Section } from '@/components/site/Section'
+import { Ficha } from '@/components/site/Ficha'
+import { Section } from '@/components/site/Section'
 import { Split } from '@/components/site/Split'
 import { isPerfilContacto } from '@/lib/contacto'
 
@@ -27,7 +28,6 @@ export default async function ContactoPage({
       <Split
         texto={
           <>
-            <Etiqueta>Contacto</Etiqueta>
             <h1 className="titulo-pagina">Fale connosco.</h1>
             <p className="texto-intro">
               Estamos em fase de validação e queremos ouvir quem pode ajudar a Find&Fix a crescer.
@@ -43,6 +43,19 @@ export default async function ContactoPage({
                 ]}
               />
             </div>
+            {/* Sem email público: a equipa ainda não tem um endereço próprio, por isso as
+                mensagens chegam pelo formulário e a resposta segue para o email indicado. */}
+            <Ficha
+              titulo="Contactos"
+              itens={[
+                { termo: 'Localização', valor: 'ISCTE, Grande Lisboa, Portugal' },
+                {
+                  termo: 'Resposta',
+                  valor: 'Por email, para o endereço que indicar no formulário',
+                },
+                { termo: 'Projeto', valor: 'Licenciatura em Informática e Gestão de Empresas' },
+              ]}
+            />
           </>
         }
         visual={<ContactForm perfilInicial={perfilInicial} />}

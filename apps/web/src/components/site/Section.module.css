@@ -1,4 +1,6 @@
 .secao {
+  position: relative;
+  overflow-x: clip;
   padding-block: var(--esp-8);
   color: var(--cor-texto);
 }
@@ -46,27 +48,15 @@
   min-width: 0;
 }
 
-/* Estilo relatório: cabeçalho fixo à esquerda (4 colunas) e conteúdo à direita (8 colunas). */
-@media (min-width: 1024px) {
-  .lateral {
-    display: grid;
-    grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
-    gap: var(--intervalo-grelha);
-    align-items: start;
-  }
+/* Elemento decorativo atrás do conteúdo, sem receber cliques. */
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
 
-  .lateral > .cabecalho {
-    position: sticky;
-    top: calc(var(--altura-cabecalho) + var(--esp-4));
-    grid-column: 1 / span 4;
-    margin-bottom: 0;
-  }
-
-  .lateral > .conteudo {
-    grid-column: 5 / span 8;
-  }
-
-  .lateral :global(.titulo-secao) {
-    font-size: var(--texto-28);
-  }
+.acima {
+  position: relative;
+  z-index: 1;
 }

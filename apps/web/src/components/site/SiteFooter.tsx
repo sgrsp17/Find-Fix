@@ -7,27 +7,18 @@ import styles from './SiteFooter.module.css'
 
 const COLUNAS = [
   {
-    titulo: 'Produto',
+    titulo: 'Find&Fix',
     links: [
       { href: '/#como-funciona', label: 'Como funciona' },
-      { href: '/#funcionalidades', label: 'Funcionalidades' },
-      { href: '/demo', label: 'Demo' },
+      { href: '/#profissionais', label: 'Profissionais' },
+      { href: '/#investidores', label: 'Investidores' },
+      { href: '/#sobre', label: 'Sobre nós' },
+    ],
+  },
+  {
+    titulo: 'Ajuda',
+    links: [
       { href: '/#perguntas', label: 'Perguntas frequentes' },
-    ],
-  },
-  {
-    titulo: 'Para quem',
-    links: [
-      { href: '/#clientes', label: 'Clientes' },
-      { href: '/profissionais', label: 'Profissionais' },
-      { href: '/investidores', label: 'Investidores' },
-    ],
-  },
-  {
-    titulo: 'Empresa',
-    links: [
-      { href: '/sobre', label: 'Sobre nós' },
-      { href: '/sobre#equipa', label: 'Equipa' },
       { href: '/contacto', label: 'Contacto' },
     ],
   },

@@ -1,23 +1,16 @@
-/* Linha de garantias por baixo dos botões do hero, separadas por linhas de 1px. */
-.garantias {
-  display: grid;
-  gap: var(--esp-1);
-  padding-top: var(--esp-3);
-  border-top: var(--borda);
-  color: var(--cor-texto-suave);
-  font-size: var(--texto-14);
-  list-style: none;
+/* Lupa do "Find" no fundo do hero, atrás do telemóvel. */
+.lupa {
+  position: absolute;
+  top: 6%;
+  right: -4%;
+  width: calc(var(--esp-16) * 3);
+  color: var(--cor-marca);
+  opacity: var(--opacidade-decoracao);
 }
 
-@media (min-width: 768px) {
-  .garantias {
-    display: flex;
-    gap: var(--esp-2);
-  }
-
-  .garantias li + li {
-    padding-left: var(--esp-2);
-    border-left: var(--borda-forte);
+@media (max-width: 767px) {
+  .lupa {
+    display: none;
   }
 }
 
@@ -32,8 +25,37 @@
   }
 }
 
-.nota {
-  margin-top: var(--esp-5);
+/* Bloco secundário por baixo do conteúdo principal de uma secção (por exemplo, um botão). */
+.espacoAcima {
+  margin-top: var(--esp-6);
+}
+
+/* Equipa: nome e função, em grelha simples. */
+.equipa {
+  display: grid;
+  gap: var(--esp-3) var(--intervalo-grelha);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .equipa {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.equipa li {
+  display: grid;
+  gap: var(--esp-1);
+  padding-top: var(--esp-2);
+  border-top: var(--borda-forte);
+}
+
+.equipa strong {
+  color: var(--cor-marca);
+  font-size: var(--texto-20);
+  font-weight: var(--peso-forte);
+}
+
+.equipa span {
   color: var(--cor-texto-suave);
-  font-size: var(--texto-14);
 }
