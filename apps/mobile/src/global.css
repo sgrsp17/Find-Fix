@@ -12,3 +12,12 @@
   --color-mist: #f4f6f9;
   --color-slate: #64748b;
 }
+
+/* Cores da marca (as mesmas do website corporativo) */
+@theme {
+  --color-creme: #fffcf5;
+  --color-azul-marca: #193553;
+  --color-laranja: #ff803e;
+  --color-texto-suave: #525f6e;
+  --color-linha: #e6e0d4;
+}
