@@ -66,6 +66,8 @@ npm run web                              # app no browser (PWA)
 npm run mobile                           # Expo (QR code para Expo Go)
 ```
 
+A app é só para telemóvel: num computador (rato ou trackpad como ponteiro principal) mostra apenas um ecrã que explica como abri-la no telemóvel e instalá-la como PWA (`apps/mobile/src/components/EcraComputador.tsx`). Para testar a app no computador, ativar a emulação de dispositivos do browser (DevTools, por exemplo `Ctrl+Shift+M` no Chrome): o ecrã muda sozinho, sem recarregar.
+
 Em desenvolvimento o Payload cria as tabelas sozinho. Na primeira vez, cria o teu utilizador da equipa em <http://localhost:3000/admin>.
 
 Para ter dados de demonstração na base local (o especialista João Ferreira, a cliente Sofia Martins, marcações, avaliações e portefólio), define `SEED_PASSWORD` no `apps/web/.env` e corre `npm run seed -w apps/web`. As contas usam essa palavra-passe (`joao.ferreira@findfix.pt` e `sofia.martins@findfix.pt`). O seed só corre contra a base local e pode ser repetido sem duplicar dados.
