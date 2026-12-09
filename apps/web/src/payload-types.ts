@@ -210,6 +210,13 @@ export interface Cliente {
   localidade?: string | null;
   morada?: string | null;
   codigoPostal?: string | null;
+  /**
+   * Origem das distâncias quando o dispositivo não partilha a localização. Usar o centro da zona, não a morada exata.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  coordenadas?: [number, number] | null;
   fotoPerfil?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
@@ -303,6 +310,13 @@ export interface Profissionai {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Usadas para calcular a distância aos clientes. Usar o centro da zona, não a morada exata.
+   *
+   * @minItems 2
+   * @maxItems 2
+   */
+  coordenadas?: [number, number] | null;
   raioDeslocacaoKm?: number | null;
   areaServico?: string | null;
   morada?: string | null;
@@ -607,6 +621,7 @@ export interface ClientesSelect<T extends boolean = true> {
   localidade?: T;
   morada?: T;
   codigoPostal?: T;
+  coordenadas?: T;
   fotoPerfil?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -648,6 +663,7 @@ export interface ProfissionaisSelect<T extends boolean = true> {
         nome?: T;
         id?: T;
       };
+  coordenadas?: T;
   raioDeslocacaoKm?: T;
   areaServico?: T;
   morada?: T;
