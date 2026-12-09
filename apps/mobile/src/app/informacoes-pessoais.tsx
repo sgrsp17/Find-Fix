@@ -10,10 +10,60 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import type { ComponentProps } from 'react';
+import { useState } from 'react';
+import type { PersonalInfoForm } from '@findfix/shared';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { contarDadosEmFalta, textoEmFalta, usePerfil } from '../hooks/usePerfil';
+
+type NomeIcone = ComponentProps<typeof Ionicons>['name'];
+
+/** Campos editáveis, pela ordem em que aparecem no ecrã. */
+const CAMPOS: {
+  campo: keyof PersonalInfoForm;
+  rotulo: string;
+  icone: NomeIcone;
+  placeholder: string;
+  teclado?: ComponentProps<typeof TextInput>['keyboardType'];
+}[] = [
+  { campo: 'nome', rotulo: 'Nome completo', icone: 'person-outline', placeholder: 'O teu nome' },
+  {
+    campo: 'telemovel',
+    rotulo: 'Número de telemóvel',
+    icone: 'call-outline',
+    placeholder: '+351 912 345 678',
+    teclado: 'phone-pad',
+  },
+  {
+    campo: 'dataNascimento',
+    rotulo: 'Data de nascimento',
+    icone: 'calendar-outline',
+    placeholder: 'dd/mm/aaaa',
+    teclado: 'numbers-and-punctuation',
+  },
+  {
+    campo: 'nacionalidade',
+    rotulo: 'Nacionalidade',
+    icone: 'globe-outline',
+    placeholder: 'Portugal',
+  },
+  {
+    campo: 'localidade',
+    rotulo: 'Localização',
+    icone: 'location-outline',
+    placeholder: 'Cidade (ex: Lisboa)',
+  },
+];
 
 export default function PaginaInformacoesPessoais() {
   const { isLoading: authLoading, isAuthenticated, user } = useRequireAuth();
+  const { dados, aCarregar, erro, carregar, guardar } = usePerfil();
+
+  // Só passa a existir quando o utilizador edita, para o recarregamento não apagar o que escreveu.
+  const [formulario, setFormulario] = useState<PersonalInfoForm | null>(null);
+  const [aGuardar, setAGuardar] = useState(false);
+  const [mensagemSucesso, setMensagemSucesso] = useState<string | null>(null);
+  const [mensagemErro, setMensagemErro] = useState<string | null>(null);
 
   if (authLoading || !isAuthenticated) {
     return (
@@ -23,7 +73,8 @@ export default function PaginaInformacoesPessoais() {
     );
   }
 
-  const nomeExibicao = user?.nome || 'Sofia Martins';
+  const valores = formulario ?? dados;
+  const nomeExibicao = dados?.nome || user?.nome || '';
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -31,6 +82,28 @@ export default function PaginaInformacoesPessoais() {
     } else {
       router.replace('/perfil' as any);
     }
+  };
+
+  const atualizarCampo = (campo: keyof PersonalInfoForm, texto: string) => {
+    if (!valores) return;
+    setMensagemSucesso(null);
+    setFormulario({ ...valores, [campo]: texto });
+  };
+
+  const handleGuardar = async () => {
+    if (!valores || aGuardar) return;
+    setMensagemErro(null);
+    setMensagemSucesso(null);
+    setAGuardar(true);
+    const falha = await guardar(valores);
+    setAGuardar(false);
+    if (falha) {
+      setMensagemErro(falha);
+      return;
+    }
+    setFormulario(null);
+    setMensagemSucesso('Informações guardadas com sucesso!');
+    setTimeout(handleBack, 1200);
   };
 
   return (
@@ -138,88 +211,90 @@ export default function PaginaInformacoesPessoais() {
             </View>
           </View>
 
-          {/* Secção: Completar perfil + Badge */}
-          <View className="flex-row items-center justify-between mb-3">
-            <Text className="text-[16px] font-bold text-[#193553]">Completar perfil</Text>
-            <View className="rounded-full bg-[#FCE8DC] px-2.5 py-0.5">
-              <Text className="text-[11px] font-semibold text-[#193553]">4 dados em falta</Text>
+          {!valores ? (
+            /* Ainda sem dados: a carregar ou com erro */
+            <View className="items-center mt-6">
+              {aCarregar ? (
+                <ActivityIndicator size="large" color="#FF803E" />
+              ) : (
+                <>
+                  <Text className="text-[14px] text-[#525F6E] text-center mb-4">
+                    {erro ?? 'Não foi possível carregar o teu perfil.'}
+                  </Text>
+                  <Pressable
+                    onPress={carregar}
+                    className="h-[44px] px-6 items-center justify-center rounded-xl bg-[#2B4E73] active:opacity-85"
+                  >
+                    <Text className="text-[14px] font-bold text-white">Tentar novamente</Text>
+                  </Pressable>
+                </>
+              )}
             </View>
-          </View>
+          ) : (
+            <>
+              {/* Secção: Completar perfil + Badge */}
+              <View className="flex-row items-center justify-between mb-3">
+                <Text className="text-[16px] font-bold text-[#193553]">Completar perfil</Text>
+                <View className="rounded-full bg-[#FCE8DC] px-2.5 py-0.5">
+                  <Text className="text-[11px] font-semibold text-[#193553]">
+                    {textoEmFalta(contarDadosEmFalta(valores))}
+                  </Text>
+                </View>
+              </View>
 
-          {/* Lista de Campos Detalhados */}
-          <View className="w-full">
-            {/* Campo 1: Telemóvel */}
-            <Pressable
-              onPress={() => {
-                // Editar telemóvel
-              }}
-              className="py-3.5 border-b border-[#F0F2F5] flex-row items-center justify-between active:opacity-70"
-            >
-              <View className="flex-row items-center">
-                <Ionicons name="call-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">
-                  Número de telemóvel
-                </Text>
+              {/* Lista de Campos Editáveis */}
+              <View className="w-full mb-5">
+                {CAMPOS.map(({ campo, rotulo, icone, placeholder, teclado }) => (
+                  <View key={campo} className="py-3 border-b border-[#F0F2F5]">
+                    <View className="flex-row items-center mb-1.5">
+                      <Ionicons name={icone} size={18} color="#193553" />
+                      <Text className="ml-3 text-[14px] font-medium text-[#193553]">{rotulo}</Text>
+                    </View>
+                    <TextInput
+                      value={valores[campo]}
+                      onChangeText={(texto) => atualizarCampo(campo, texto)}
+                      placeholder={placeholder}
+                      placeholderTextColor="#A0AEC0"
+                      keyboardType={teclado}
+                      accessibilityLabel={rotulo}
+                      editable={!aGuardar}
+                      className="h-[44px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 text-[14px] text-[#193553]"
+                    />
+                  </View>
+                ))}
               </View>
-              <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
-                <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
-              </View>
-            </Pressable>
 
-            {/* Campo 2: Data de nascimento */}
-            <Pressable
-              onPress={() => {
-                // Editar data nascimento
-              }}
-              className="py-3.5 border-b border-[#F0F2F5] flex-row items-center justify-between active:opacity-70"
-            >
-              <View className="flex-row items-center">
-                <Ionicons name="calendar-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">
-                  Data de nascimento
-                </Text>
-              </View>
-              <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
-                <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
-              </View>
-            </Pressable>
+              {/* Mensagens de Erro ou Sucesso */}
+              {mensagemErro && (
+                <View className="mb-4 rounded-xl bg-[#FDE8E8] border border-[#F8B4B4] p-3 flex-row items-center">
+                  <Ionicons name="alert-circle" size={18} color="#E02424" />
+                  <Text className="ml-2 text-[13px] text-[#E02424] flex-1">{mensagemErro}</Text>
+                </View>
+              )}
 
-            {/* Campo 3: Nacionalidade */}
-            <Pressable
-              onPress={() => {
-                // Editar nacionalidade
-              }}
-              className="py-3.5 border-b border-[#F0F2F5] flex-row items-center justify-between active:opacity-70"
-            >
-              <View className="flex-row items-center">
-                <Ionicons name="globe-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">Nacionalidade</Text>
-              </View>
-              <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
-                <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
-              </View>
-            </Pressable>
+              {mensagemSucesso && (
+                <View className="mb-4 rounded-xl bg-[#DEF7EC] border border-[#BCF0DA] p-3 flex-row items-center">
+                  <Ionicons name="checkmark-circle" size={18} color="#0E9F6E" />
+                  <Text className="ml-2 text-[13px] text-[#0E9F6E] flex-1">{mensagemSucesso}</Text>
+                </View>
+              )}
 
-            {/* Campo 4: Localização */}
-            <Pressable
-              onPress={() => {
-                // Editar localização
-              }}
-              className="py-3.5 border-b border-[#F0F2F5] flex-row items-center justify-between active:opacity-70"
-            >
-              <View className="flex-row items-center">
-                <Ionicons name="location-outline" size={18} color="#193553" />
-                <Text className="ml-3 text-[14px] font-medium text-[#193553]">Localização</Text>
-              </View>
-              <View className="flex-row items-center">
-                <Text className="text-[13px] font-semibold text-[#2B4E73] mr-1">Adicionar</Text>
-                <Ionicons name="chevron-forward" size={14} color="#2B4E73" />
-              </View>
-            </Pressable>
-          </View>
+              {/* Botão Guardar */}
+              <Pressable
+                onPress={handleGuardar}
+                disabled={aGuardar || !formulario}
+                className={`w-full h-[48px] items-center justify-center rounded-xl bg-[#2B4E73] active:opacity-85 shadow-sm ${
+                  aGuardar || !formulario ? 'opacity-70' : ''
+                }`}
+              >
+                {aGuardar ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text className="text-[15px] font-bold text-white">Guardar alterações</Text>
+                )}
+              </Pressable>
+            </>
+          )}
         </ScrollView>
 
         {/* =====================================================================

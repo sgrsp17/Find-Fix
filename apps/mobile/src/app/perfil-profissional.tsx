@@ -4,31 +4,19 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { usePerfil } from '../hooks/usePerfil';
 import { API_BASE_URL } from '../lib/api';
 
 export default function PaginaPerfilProfissional() {
   const { isLoading: authLoading, isAuthenticated, user, logout } = useRequireAuth();
 
-  const [telemovel, setTelemovel] = useState('+351 912 345 678');
-  const [dataNascimento, setDataNascimento] = useState('01-02-2000');
-  const [nacionalidade, setNacionalidade] = useState('Portugal');
-  const [localizacao, setLocalizacao] = useState('Lisboa');
+  const { dados } = usePerfil();
   const [mediaAvaliacao, setMediaAvaliacao] = useState('4,9');
   const [totalAvaliacoes, setTotalAvaliacoes] = useState(38);
 
   useEffect(() => {
     async function carregarDados() {
       try {
-        if (user?.id) {
-          const profRes = await fetch(`${API_BASE_URL}/api/profissionais/${user.id}`);
-          if (profRes.ok) {
-            const data = await profRes.json();
-            if (data.telemovel) setTelemovel(data.telemovel);
-            if (data.dataNascimento) setDataNascimento(data.dataNascimento);
-            if (data.nacionalidade) setNacionalidade(data.nacionalidade);
-            if (data.localizacao) setLocalizacao(data.localizacao);
-          }
-        }
         const avRes = await fetch(`${API_BASE_URL}/api/avaliacoes?depth=0&limit=50`);
         if (avRes.ok) {
           const avData = await avRes.json();
@@ -118,26 +106,30 @@ export default function PaginaPerfilProfissional() {
             <View className="space-y-2 mb-4">
               <View className="flex-row items-center mb-2">
                 <Ionicons name="call-outline" size={17} color="#193553" />
-                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">{telemovel}</Text>
+                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
+                  {dados?.telemovel || 'Por adicionar'}
+                </Text>
               </View>
 
               <View className="flex-row items-center mb-2">
                 <Ionicons name="calendar-outline" size={17} color="#193553" />
                 <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
-                  {dataNascimento}
+                  {dados?.dataNascimento || 'Por adicionar'}
                 </Text>
               </View>
 
               <View className="flex-row items-center mb-2">
                 <Ionicons name="globe-outline" size={17} color="#193553" />
                 <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
-                  {nacionalidade}
+                  {dados?.nacionalidade || 'Por adicionar'}
                 </Text>
               </View>
 
               <View className="flex-row items-center">
                 <Ionicons name="location-outline" size={17} color="#193553" />
-                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">{localizacao}</Text>
+                <Text className="ml-2.5 text-[13px] text-[#193553] font-medium">
+                  {dados?.localidade || 'Por adicionar'}
+                </Text>
               </View>
             </View>
 
