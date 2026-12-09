@@ -55,6 +55,10 @@ export default function PaginaPerfil() {
   const emailExibicao =
     user?.email || (isProfissional ? 'joao.ferreira@findfix.pt' : 'sofia.martins@email.pt');
 
+  const emFalta = dados ? contarDadosEmFalta(dados) : null;
+  const perfilCompleto = emFalta === 0;
+  const abrirInformacoesPessoais = () => router.push('/informacoes-pessoais' as any);
+
   const handleLogout = async () => {
     await logout();
     router.replace('/login');
@@ -149,16 +153,35 @@ export default function PaginaPerfil() {
           {/* =====================================================================
               CARD 1: INFORMAÇÕES PESSOAIS
               ===================================================================== */}
-          <View className="w-full rounded-2xl bg-[#EDF3F8] p-4 mb-4 shadow-sm">
-            {/* Topo do Card: Título e Badge com os dados em falta */}
+          {/* Com dados em falta é um convite a completar; completo, mostra só os dados e um lápis. */}
+          <View
+            className={`w-full rounded-2xl p-4 mb-4 ${
+              perfilCompleto
+                ? 'bg-[#FFFCF5] border border-[#E2E8F0] shadow-xs'
+                : 'bg-[#EDF3F8] shadow-sm'
+            }`}
+          >
+            {/* Topo do Card: Título e Badge com os dados em falta (ou lápis para editar) */}
             <View className="flex-row items-center justify-between mb-4">
               <Text className="text-[16px] font-bold text-[#193553]">Informações pessoais</Text>
-              {dados && (
-                <View className="rounded-full bg-white/80 px-2.5 py-0.5 shadow-xs">
-                  <Text className="text-[11px] font-semibold text-[#193553]">
-                    {textoEmFalta(contarDadosEmFalta(dados))}
-                  </Text>
-                </View>
+              {perfilCompleto ? (
+                <Pressable
+                  onPress={abrirInformacoesPessoais}
+                  accessibilityRole="button"
+                  accessibilityLabel="Editar informações pessoais"
+                  hitSlop={10}
+                  className="p-1 active:opacity-70"
+                >
+                  <Ionicons name="pencil-outline" size={18} color="#2B4E73" />
+                </Pressable>
+              ) : (
+                emFalta !== null && (
+                  <View className="rounded-full bg-white/80 px-2.5 py-0.5 shadow-xs">
+                    <Text className="text-[11px] font-semibold text-[#193553]">
+                      {textoEmFalta(emFalta)}
+                    </Text>
+                  </View>
+                )
               )}
             </View>
 
@@ -193,14 +216,16 @@ export default function PaginaPerfil() {
               </Pressable>
             )}
 
-            {/* Botão: Completar perfil */}
-            <Pressable
-              onPress={() => router.push('/informacoes-pessoais' as any)}
-              className="mt-4 w-full h-[46px] items-center justify-center rounded-xl bg-[#2B4E73] flex-row active:opacity-85 shadow-sm"
-            >
-              <Text className="text-[15px] font-bold text-white mr-1">Completar perfil</Text>
-              <Text className="text-[14px] font-bold text-white">›</Text>
-            </Pressable>
+            {/* Botão: Completar perfil (só enquanto faltarem dados) */}
+            {!perfilCompleto && (
+              <Pressable
+                onPress={abrirInformacoesPessoais}
+                className="mt-4 w-full h-[46px] items-center justify-center rounded-xl bg-[#2B4E73] flex-row active:opacity-85 shadow-sm"
+              >
+                <Text className="text-[15px] font-bold text-white mr-1">Completar perfil</Text>
+                <Text className="text-[14px] font-bold text-white">›</Text>
+              </Pressable>
+            )}
           </View>
 
           {/* =====================================================================
