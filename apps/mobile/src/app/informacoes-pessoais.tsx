@@ -15,6 +15,7 @@ import { useState } from 'react';
 import type { PersonalInfoForm } from '@findfix/shared';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { contarDadosEmFalta, textoEmFalta, usePerfil } from '../hooks/usePerfil';
+import { SugestoesPais } from '../components/SugestoesPais';
 
 type NomeIcone = ComponentProps<typeof Ionicons>['name'];
 
@@ -45,7 +46,7 @@ const CAMPOS: {
     campo: 'nacionalidade',
     rotulo: 'Nacionalidade',
     icone: 'globe-outline',
-    placeholder: 'Portugal',
+    placeholder: 'Escreve e escolhe o país',
   },
   {
     campo: 'localidade',
@@ -260,6 +261,12 @@ export default function PaginaInformacoesPessoais() {
                       editable={!aGuardar}
                       className="h-[44px] rounded-xl bg-white border border-[#DCE7F0] px-3.5 text-[14px] text-[#193553]"
                     />
+                    {campo === 'nacionalidade' && (
+                      <SugestoesPais
+                        texto={valores.nacionalidade}
+                        onEscolher={(pais) => atualizarCampo('nacionalidade', pais)}
+                      />
+                    )}
                   </View>
                 ))}
               </View>

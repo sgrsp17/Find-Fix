@@ -1,3 +1,4 @@
+import { getCountries, parsePhoneNumberFromString } from 'libphonenumber-js';
 import { z } from 'zod';
 
 /** Perfis de utilizador da plataforma (cada um é uma coleção de autenticação própria no Payload). */
@@ -61,19 +62,82 @@ const dataNascimentoSchema = z
     return data.toISOString();
   });
 
+/**
+ * Telemóvel validado pelas regras de numeração de cada país (sem indicativo, assume Portugal).
+ * Em Portugal só aceita redes móveis (91, 92, 93 e 96). Confirma que o número é possível, não que existe.
+ * Guarda-se no formato internacional (+351 912 345 678). Em branco fica null.
+ */
+const telefoneSchema = z
+  .string()
+  .trim()
+  .transform((texto, ctx) => {
+    if (!texto) return null;
+    const numero = parsePhoneNumberFromString(texto, 'PT');
+    const movelPortugues = numero?.country !== 'PT' || /^9[1236]/.test(numero.nationalNumber);
+    if (!numero?.isValid() || !movelPortugues) {
+      ctx.addIssue({ code: 'custom', message: 'Número de telemóvel inválido' });
+      return z.NEVER;
+    }
+    return numero.formatInternational();
+  });
+
+/** Texto sem acentos nem maiúsculas, para comparar nomes de países ("portugal" = "Portugal"). */
+const normalizar = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+
+// Os códigos dos países vêm da libphonenumber-js e os nomes em PT-PT do próprio browser (Intl).
+// Sem suporte de Intl.DisplayNames a lista fica vazia e a nacionalidade não é validada.
+const nomesRegioes =
+  typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['pt-PT'], { type: 'region' })
+    : null;
+
+/** Nomes dos países em PT-PT, por ordem alfabética. */
+export const countryNames: string[] = nomesRegioes
+  ? [...new Set(getCountries().map((codigo) => nomesRegioes.of(codigo) ?? codigo))].sort((a, b) =>
+      a.localeCompare(b, 'pt'),
+    )
+  : [];
+
+/** Países cujo nome começa pelo texto (ou o contém), para sugerir enquanto se escreve. */
+export function searchCountries(texto: string, maximo = 5): string[] {
+  const procura = normalizar(texto);
+  if (!procura) return [];
+  const comecam = countryNames.filter((nome) => normalizar(nome).startsWith(procura));
+  const contem = countryNames.filter(
+    (nome) => !comecam.includes(nome) && normalizar(nome).includes(procura),
+  );
+  return [...comecam, ...contem].slice(0, maximo);
+}
+
+/** Nacionalidade: tem de ser um país da lista; guarda-se com o nome oficial ("portugal" → "Portugal"). */
+const nacionalidadeSchema = z
+  .string()
+  .trim()
+  .transform((texto, ctx) => {
+    if (!texto) return null;
+    if (countryNames.length === 0) return texto;
+    const pais = countryNames.find((nome) => normalizar(nome) === normalizar(texto));
+    if (!pais) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Escolhe a nacionalidade a partir da lista de países',
+      });
+      return z.NEVER;
+    }
+    return pais;
+  });
+
 /** Formulário de informações pessoais, tal como o utilizador o preenche na app. */
 export const personalInfoFormSchema = z.object({
   nome: z.string().trim().min(1, 'Indica o nome').max(100, 'O nome é demasiado longo'),
-  telemovel: z
-    .string()
-    .trim()
-    .refine(
-      (texto) => !texto || /^\+?\d{9,15}$/.test(texto.replace(/\s/g, '')),
-      'Número de telemóvel inválido',
-    )
-    .transform((texto) => texto || null),
+  telemovel: telefoneSchema,
   dataNascimento: dataNascimentoSchema,
-  nacionalidade: textoOpcional(60, 'A nacionalidade é demasiado longa'),
+  nacionalidade: nacionalidadeSchema,
   localidade: textoOpcional(100, 'A localidade é demasiado longa'),
 });
 export type PersonalInfoForm = z.input<typeof personalInfoFormSchema>;

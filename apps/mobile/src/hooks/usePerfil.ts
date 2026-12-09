@@ -128,7 +128,13 @@ export function usePerfil() {
       }
     }
 
-    setDados({ ...formulario, nome: validacao.data.nome });
+    // Mostra os valores como ficaram guardados (ex.: o telemóvel no formato internacional).
+    setDados({
+      ...formulario,
+      nome: validacao.data.nome,
+      telemovel: validacao.data.telemovel ?? '',
+      nacionalidade: validacao.data.nacionalidade ?? '',
+    });
     // A sessão guardada também tem o nome, que aparece nos cabeçalhos da app.
     if (validacao.data.nome !== user.nome) {
       await login(token, { ...user, nome: validacao.data.nome });

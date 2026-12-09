@@ -15,6 +15,7 @@ import { router } from 'expo-router';
 import type { PersonalInfoForm } from '@findfix/shared';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { usePerfil } from '../hooks/usePerfil';
+import { SugestoesPais } from '../components/SugestoesPais';
 
 export default function PaginaInformacoesPessoaisProfissional() {
   const { isLoading: authLoading, isAuthenticated, user } = useRequireAuth();
@@ -215,16 +216,20 @@ export default function PaginaInformacoesPessoaisProfissional() {
               </View>
 
               {/* Linha 2 Colunas: Nacionalidade & Localização */}
-              <View className="flex-row items-center justify-between mb-6">
+              <View className="flex-row items-start justify-between mb-6">
                 <View className="w-[48%]">
                   <Text className="text-[12px] font-bold text-[#193553] mb-1.5">Nacionalidade</Text>
                   <TextInput
                     value={valores.nacionalidade}
                     onChangeText={(texto) => atualizarCampo('nacionalidade', texto)}
-                    placeholder="Portugal"
+                    placeholder="País"
                     placeholderTextColor="#A0AEC0"
                     accessibilityLabel="Nacionalidade"
                     className="h-[46px] rounded-xl bg-white border border-[#CBD5E1] px-3.5 text-[13px] text-[#193553]"
+                  />
+                  <SugestoesPais
+                    texto={valores.nacionalidade}
+                    onEscolher={(pais) => atualizarCampo('nacionalidade', pais)}
                   />
                 </View>
 
