@@ -211,8 +211,6 @@ export const photoAnalysisSchema = z.object({
       confianca: z.number().min(0).max(1),
     }),
   ),
-  /** Até 2 perguntas sobre o que as regras fixas não cobrem. */
-  perguntasExtra: z.array(diagnosisQuestionSchema).max(2).default([]),
 });
 
 export type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
@@ -255,6 +253,19 @@ export const diagnosisConcludeRequestSchema = z.object({
   }),
 });
 export type DiagnosisConcludeRequest = z.infer<typeof diagnosisConcludeRequestSchema>;
+
+/**
+ * Profissões que o diagnóstico pode sugerir: as categorias de Construção da app, para o resultado
+ * abrir sempre uma lista de especialistas que existe.
+ */
+export const diagnosisProfessions = [
+  'Canalizador',
+  'Eletricista',
+  'Pedreiro',
+  'Pintor',
+  'Carpinteiro',
+  'Empreiteiro',
+] as const;
 
 export const diagnosisResultSchema = z.object({
   titulo: z.string().min(1),
