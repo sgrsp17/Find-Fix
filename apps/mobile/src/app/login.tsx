@@ -13,7 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { loginResponseSchema } from '@findfix/shared';
 import { useAuth } from '../context/AuthContext';
-import { API_BASE_URL, cabecalhosApi } from '../lib/api';
+import { API_BASE_URL, cabecalhosApi, mensagemErroApi } from '../lib/api';
 
 export default function Login() {
   const { login } = useAuth();
@@ -59,97 +59,45 @@ export default function Login() {
     }
 
     setLoading(true);
-
     try {
       const body = JSON.stringify({ email: trimmedEmail, password });
-      const headers = cabecalhosApi();
+      // Clientes e profissionais são coleções separadas: tenta uma e depois a outra.
+      const contas = [
+        { colecao: 'clientes', tipo: 'cliente', destino: '/home' },
+        { colecao: 'profissionais', tipo: 'profissional', destino: '/home-profissional' },
+      ] as const;
 
-      // Tenta login como Cliente (com timeout de 4 segundos)
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
-
-      try {
-        const clienteRes = await fetch(`${API_BASE_URL}/api/clientes/login`, {
+      for (const { colecao, tipo, destino } of contas) {
+        // Margem para o Neon acordar (adormece sem pedidos).
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        const res = await fetch(`${API_BASE_URL}/api/${colecao}/login`, {
           method: 'POST',
-          headers,
+          headers: cabecalhosApi(),
           body,
           signal: controller.signal,
-        });
-        clearTimeout(timeout);
-        const clienteData = loginResponseSchema.safeParse(
-          await clienteRes.json().catch(() => null),
-        );
+        }).finally(() => clearTimeout(timeout));
+        const resposta = loginResponseSchema.safeParse(await res.json().catch(() => null));
 
-        if (clienteRes.ok && clienteData.success) {
-          const { token, user: u } = clienteData.data;
-          await login(token, { id: u.id, nome: u.nome, email: u.email, tipo: 'cliente' });
+        if (res.ok && resposta.success) {
+          const { token, user: u } = resposta.data;
+          await login(token, { id: u.id, nome: u.nome, email: u.email, tipo });
           setSuccessMsg(`Bem-vindo/a, ${u.nome}!`);
-          setLoading(false);
-          setTimeout(() => router.replace('/home'), 1500);
+          setTimeout(() => router.replace(destino as any), 1500);
           return;
         }
-
-        // Tenta como Profissional
-        const profRes = await fetch(`${API_BASE_URL}/api/profissionais/login`, {
-          method: 'POST',
-          headers,
-          body,
-        });
-        const profData = loginResponseSchema.safeParse(await profRes.json().catch(() => null));
-
-        if (profRes.ok && profData.success) {
-          const { token, user: u } = profData.data;
-          await login(token, { id: u.id, nome: u.nome, email: u.email, tipo: 'profissional' });
-          setSuccessMsg(`Bem-vindo/a, ${u.nome}!`);
-          setLoading(false);
-          setTimeout(() => router.replace('/home-profissional' as any), 1500);
+        // 401: não há conta com estes dados nesta coleção. Outro erro é falha do servidor.
+        if (res.status !== 401) {
+          setErrorMsg(
+            mensagemErroApi(res.status, 'Não foi possível iniciar sessão. Tenta novamente.'),
+          );
           return;
         }
-      } catch {
-        // Servidor offline — continua para o modo demo abaixo
-        clearTimeout(timeout);
       }
-
-      // ---------------------------------------------------------------
-      // MODO DEMONSTRAÇÃO (servidor offline ou sem registos na BD)
-      // Qualquer email válido entra como Cliente de demo
-      // Email com "joao", "especialista" ou "profissional" → Profissional
-      // ---------------------------------------------------------------
-      const isProfissionalDemo =
-        trimmedEmail.includes('joao') ||
-        trimmedEmail.includes('especialista') ||
-        trimmedEmail.includes('profissional');
-
-      if (isProfissionalDemo) {
-        await login('demo-jwt-especialista-token', {
-          id: 'prof-demo-joao',
-          nome: 'João Ferreira',
-          email: trimmedEmail,
-          tipo: 'profissional',
-        });
-        setSuccessMsg('Modo demonstração — João Ferreira (Especialista)');
-        setLoading(false);
-        setTimeout(() => router.replace('/home-profissional' as any), 1200);
-        return;
-      }
-
-      // Qualquer outro email → entra como Cliente de demonstração
-      const nomeDemo = trimmedEmail
-        .split('@')[0]
-        .replace(/[._-]/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase());
-
-      await login('demo-jwt-cliente-token', {
-        id: 'cliente-demo',
-        nome: nomeDemo || 'Cliente',
-        email: trimmedEmail,
-        tipo: 'cliente',
-      });
-      setSuccessMsg(`Modo demonstração — bem-vindo/a, ${nomeDemo}!`);
-      setLoading(false);
-      setTimeout(() => router.replace('/home'), 1200);
+      setErrorMsg('Email ou palavra-passe incorretos.');
     } catch {
-      setErrorMsg('Ocorreu um erro inesperado. Tenta novamente.');
+      setErrorMsg('Não foi possível ligar ao servidor. Verifica a ligação à internet.');
+    } finally {
       setLoading(false);
     }
   };
