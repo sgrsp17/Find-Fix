@@ -15,9 +15,11 @@ import { useRequireAuth } from '../hooks/useRequireAuth';
 import {
   paginatedSchema,
   publicProfessionalSchema,
+  type ProfessionalDistance,
   type PublicProfessional,
 } from '@findfix/shared';
 import { API_BASE_URL } from '../lib/api';
+import { formatarDistancia, obterDistancias } from '../lib/distancia';
 import { AssistenteFab } from '../components/AssistenteFab';
 
 const listaProfissionaisSchema = paginatedSchema(publicProfessionalSchema);
@@ -59,7 +61,7 @@ const EXEMPLOS_MOCKUP = [
 ];
 
 export default function PaginaEspecialistas() {
-  const { isLoading: authLoading, isAuthenticated } = useRequireAuth();
+  const { isLoading: authLoading, isAuthenticated, token } = useRequireAuth();
   const params = useLocalSearchParams<{ categoriaId?: string; categoriaNome?: string }>();
   const categoriaId = params.categoriaId || 'eletricista';
   const categoriaNome = params.categoriaNome || 'Eletricistas';
@@ -67,6 +69,17 @@ export default function PaginaEspecialistas() {
   const [profissionais, setProfissionais] = useState<PublicProfessional[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMockPreview, setShowMockPreview] = useState(false);
+  const [distancias, setDistancias] = useState<Record<string, ProfessionalDistance>>({});
+
+  useEffect(() => {
+    let isMounted = true;
+    obterDistancias(token).then((resultado) => {
+      if (isMounted) setDistancias(resultado);
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [token]);
 
   useEffect(() => {
     let isMounted = true;
@@ -112,6 +125,11 @@ export default function PaginaEspecialistas() {
 
   // Decide quais itens exibir: os da base de dados ou os de pré-visualização do mockup
   const hasDbItems = profissionais.length > 0;
+  // Os mais próximos primeiro; quem não tem distância calculada fica no fim.
+  const profissionaisOrdenados = [...profissionais].sort(
+    (a, b) =>
+      (distancias[a.id]?.distanciaKm ?? Infinity) - (distancias[b.id]?.distanciaKm ?? Infinity),
+  );
   const totalEncontrados = hasDbItems
     ? profissionais.length
     : showMockPreview
@@ -239,7 +257,8 @@ export default function PaginaEspecialistas() {
                LISTA REAL DE ESPECIALISTAS DA BASE DE DADOS
                =================================================================== */
             <View className="w-full">
-              {profissionais.map((prof) => {
+              {profissionaisOrdenados.map((prof) => {
+                const distancia = distancias[prof.id];
                 const especialidadeLinha = `${prof.especialidade || categoriaNome} · ${
                   prof.competencias?.[0]?.nome || 'Serviços'
                 }`;
@@ -283,8 +302,18 @@ export default function PaginaEspecialistas() {
                         <Text className="text-[11px] mr-1">📍</Text>
                         <Text className="text-[12px] text-[#525F6E]" numberOfLines={1}>
                           {prof.localizacao || 'Portugal'}
+                          {distancia && (
+                            <Text className="font-bold text-[#193553]">
+                              {` · ${formatarDistancia(distancia.distanciaKm)}`}
+                            </Text>
+                          )}
                         </Text>
                       </View>
+                      {distancia && !distancia.dentroDoRaio && (
+                        <Text className="text-[11px] text-[#8A99A8] mt-0.5">
+                          Fora da área de deslocação
+                        </Text>
+                      )}
                     </View>
 
                     {/* Lado Direito: Avaliação e Ação Ver Perfil */}
@@ -306,6 +335,10 @@ export default function PaginaEspecialistas() {
                               localizacao: prof.localizacao || 'Lisboa',
                               classificacao: classificacaoFormatada,
                               totalAvaliacoes: String(prof.totalAvaliacoes || 38),
+                              ...(distancia && {
+                                distanciaKm: String(distancia.distanciaKm),
+                                dentroDoRaio: String(distancia.dentroDoRaio),
+                              }),
                             },
                           })
                         }
