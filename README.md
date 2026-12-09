@@ -70,7 +70,7 @@ A app é só para telemóvel: num computador (rato ou trackpad como ponteiro pri
 
 Em desenvolvimento o Payload cria as tabelas sozinho. Na primeira vez, cria o teu utilizador da equipa em <http://localhost:3000/admin>.
 
-Para ter dados de demonstração na base local (o especialista João Ferreira, a cliente Sofia Martins, marcações, avaliações e portefólio), define `SEED_PASSWORD` no `apps/web/.env` e corre `npm run seed -w apps/web`. As contas usam essa palavra-passe (`joao.ferreira@findfix.pt` e `sofia.martins@findfix.pt`). O seed só corre contra a base local e pode ser repetido sem duplicar dados.
+Para ter dados de demonstração na base local (clientes, três eletricistas com localização, marcações, avaliações e portefólio), define `SEED_PASSWORD` no `apps/web/.env` e corre `npm run seed -w apps/web`. Todas as contas usam essa palavra-passe. A lista das contas e o que cada uma demonstra está em [CONTAS-DEMO.md](CONTAS-DEMO.md). O seed só corre contra a base local e pode ser repetido sem duplicar dados.
 
 ## Trabalhar com o modelo de dados (Payload)
 
