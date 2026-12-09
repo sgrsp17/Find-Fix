@@ -3,6 +3,7 @@ import type {
   DiagnosisQuestion,
   DiagnosisRefineResponse,
   DiagnosisResult,
+  DiagnosisSignal,
   PhotoAnalysis,
 } from '@findfix/shared'
 
@@ -11,7 +12,8 @@ export type Imagem = { mimeType: string; base64: string }
 export type ContextoDiagnostico = { descricao: string; local: string }
 
 export type ContextoRefinar = ContextoDiagnostico & {
-  sinais: PhotoAnalysis
+  /** Só os sinais que o cliente confirmou: o modelo não pergunta pelo que não foi confirmado. */
+  confirmados: DiagnosisSignal[]
   perguntas: DiagnosisQuestion[]
   respostas: DiagnosisAnswers
 }
@@ -40,7 +42,7 @@ export class ErroIA extends Error {
 export interface FornecedorIA {
   /** Avalia se a fotografia serve e identifica os sinais visuais. */
   analisarFotografia(imagem: Imagem, contexto: ContextoDiagnostico): Promise<PhotoAnalysis>
-  /** Segunda ronda de perguntas, adaptada às respostas da primeira. */
+  /** Segunda ronda de perguntas, a partir dos sinais confirmados e das respostas da primeira. */
   refinar(contexto: ContextoRefinar): Promise<DiagnosisRefineResponse>
   /** Resultado final do diagnóstico. */
   concluir(contexto: ContextoConcluir): Promise<DiagnosisResult>

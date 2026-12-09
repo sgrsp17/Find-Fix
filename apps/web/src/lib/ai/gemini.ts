@@ -8,7 +8,7 @@ import {
 } from '@findfix/shared'
 
 import { ErroIA, type FornecedorIA } from './fornecedor'
-import { descreverRespostas } from './regras'
+import { descreverRespostas, descreverSinais } from './regras'
 
 // No plano gratuito o Flash-Lite dá 500 pedidos/dia (os Flash só 20). Cada diagnóstico usa 3 pedidos.
 const MODELO_OMISSAO = 'gemini-3.5-flash-lite'
@@ -64,9 +64,8 @@ const esquemaAnaliseFotografia = {
         required: ['sinal', 'estado', 'confianca'],
       },
     },
-    perguntasExtra: { type: 'array', maxItems: 2, items: esquemaPergunta },
   },
-  required: ['adequacao', 'sinais', 'perguntasExtra'],
+  required: ['adequacao', 'sinais'],
 }
 
 const esquemaRefinar = {
@@ -170,8 +169,7 @@ Descrição do cliente: """${descricao}"""
 Localização: ${local}
 
 1. "adequacao": "ok" só se a imagem mostra um problema de construção/reparação numa casa. Usa "fora_do_tema" se mostra outra coisa (animais, comida, paisagens, capturas de ecrã...), "conteudo_improprio" se for sexual, violento ou ofensivo, "pessoas_visiveis" se o foco são pessoas ou rostos, "ilegivel" se estiver demasiado escura ou desfocada.
-2. "sinais": para cada sinal da lista fechada, diz se está visível ("sim"), claramente ausente ("nao") ou "incerto", com a confiança entre 0 e 1.
-3. "perguntasExtra": no máximo 2 perguntas de escolha (2 a 5 opções) que um profissional faria e que o resto não cobre. Ids simples em minúsculas com prefixo "ia_". Em "sugeridas" só pões ids de opções que a fotografia já confirme (normalmente vazio), nunca texto. Se a adequação não for "ok", devolve listas vazias.`,
+2. "sinais": para cada sinal da lista fechada, diz se está claramente visível ("sim"), ausente ("nao") ou "incerto", com a confiança entre 0 e 1. Usa "sim" só quando o elemento se vê sem dúvida na fotografia; não deduzas elementos que não aparecem (por exemplo, uma mancha de humidade não implica tomadas nem canos). Se a adequação não for "ok", devolve a lista vazia.`,
           },
         ],
         esquemaAnaliseFotografia,
@@ -179,16 +177,20 @@ Localização: ${local}
       )
     },
 
-    refinar({ descricao, local, sinais, perguntas, respostas }) {
+    refinar({ descricao, local, confirmados, perguntas, respostas }) {
       return pedir(
         [
           {
-            text: `Problema: """${descricao}""" (${local}).
-Sinais vistos na fotografia: ${JSON.stringify(sinais.sinais.filter((s) => s.estado !== 'nao'))}.
+            text: `Problema descrito pelo cliente: """${descricao}""" (${local}).
+Elementos que o cliente confirmou na fotografia: ${descreverSinais(confirmados)}.
 Respostas do cliente:
 ${descreverRespostas(perguntas, respostas)}
 
-Devolve: "resumo" (1 frase com o essencial), "perguntas" (no máximo 3 perguntas de escolha novas e específicas, sem repetir as anteriores, para afinar o diagnóstico) e "aviso" (aviso de segurança só se houver perigo, caso contrário null).`,
+Devolve: "resumo" (1 frase com o essencial), "perguntas" (no máximo 3 perguntas de escolha, com 2 a 5 opções, para afinar o diagnóstico) e "aviso" (aviso de segurança só se houver perigo, caso contrário null).
+Regras para as perguntas:
+- Pergunta só sobre o problema descrito e os elementos confirmados. Nunca perguntes por elementos que o cliente não confirmou nem que não aparecem na descrição.
+- Não repitas o que já foi perguntado (desde quando, se está a piorar, área afetada, reparações anteriores, segurança).
+- Ids simples em minúsculas com prefixo "ia_". Em "sugeridas" devolve uma lista vazia.`,
           },
         ],
         esquemaRefinar,
@@ -196,16 +198,17 @@ Devolve: "resumo" (1 frase com o essencial), "perguntas" (no máximo 3 perguntas
       )
     },
 
-    concluir({ descricao, local, sinais, perguntas, respostas, disponibilidade }) {
+    concluir({ descricao, local, confirmados, perguntas, respostas, disponibilidade }) {
       return pedir(
         [
           {
-            text: `Problema: """${descricao}""" (${local}).
-Sinais vistos na fotografia: ${JSON.stringify(sinais.sinais.filter((s) => s.estado !== 'nao'))}.
+            text: `Problema descrito pelo cliente: """${descricao}""" (${local}).
+Elementos que o cliente confirmou na fotografia: ${descreverSinais(confirmados)}.
 Respostas do cliente:
 ${descreverRespostas(perguntas, respostas)}
 Disponibilidade: ${disponibilidade.quando}, ${disponibilidade.horario}.
 
+Baseia o diagnóstico só na descrição, nos elementos confirmados e nas respostas: não atribuas o problema a elementos que o cliente não confirmou. Tem em conta há quanto tempo existe, se está a piorar e a área afetada para a urgência e o preço.
 Devolve o diagnóstico: "titulo" curto, "resumo" numa linha, "nota" (2 frases de orientação, sem certezas), "profissao" (uma só, em português: Eletricista, Canalizador, Técnico de AVAC, Carpinteiro, Pedreiro...), "urgencia", "aviso" (só se houver perigo, senão null), "causasProvaveis" (até 4) e uma estimativa de preço em euros ("precoMinimo" e "precoMaximo") ou null se não for possível estimar.`,
           },
         ],

@@ -1,14 +1,24 @@
-import type {
-  DiagnosisAnswers,
-  DiagnosisQuestion,
-  DiagnosisSignal,
-  PhotoAnalysis,
+import {
+  diagnosisSignalSchema,
+  type DiagnosisAnswers,
+  type DiagnosisQuestion,
+  type DiagnosisSignal,
+  type PhotoAnalysis,
 } from '@findfix/shared'
 
 /**
- * Regras fixas (sem IA) que ligam o que se vê na fotografia às perguntas que um profissional
- * experiente faria. São revistas por nós e previsíveis: para afinar o diagnóstico edita-se esta lista.
+ * Regras fixas (sem IA) do questionário. São revistas por nós e previsíveis: para afinar o
+ * diagnóstico edita-se este ficheiro.
+ *
+ * 1.ª ronda: confirmar o que se vê, perguntas gerais iguais para todos e perguntas de segurança
+ *    só para o que a fotografia mostra com muita certeza.
+ * 2.ª ronda: só sobre o que o cliente confirmou (regras abaixo + perguntas da IA).
  */
+
+/** A partir desta confiança, um "sim" conta como visto: vem pré-marcado e traz as perguntas dele. */
+const CONFIANCA_ALTA = 0.8
+/** Abaixo disto o sinal nem se mostra ao cliente, para não perguntar pelo que não está na foto. */
+const CONFIANCA_MINIMA = 0.5
 
 const SIM_NAO_NAO_SEI = [
   { id: 'sim', rotulo: 'Sim' },
@@ -16,7 +26,7 @@ const SIM_NAO_NAO_SEI = [
   { id: 'nao_sei', rotulo: 'Não sei' },
 ]
 
-const ROTULOS_SINAIS: Record<DiagnosisSignal, string> = {
+export const ROTULOS_SINAIS: Record<DiagnosisSignal, string> = {
   canos_visiveis: 'Canos visíveis',
   esquentador_caldeira: 'Esquentador ou caldeira',
   humidade_bolor: 'Humidade ou bolor',
@@ -28,63 +38,90 @@ const ROTULOS_SINAIS: Record<DiagnosisSignal, string> = {
   vidros_partidos: 'Vidros partidos',
 }
 
-/** Sinais com que o modelo tem pelo menos alguma certeza (sim ou incerto). */
-const sinaisPresentes = (analise: PhotoAnalysis, estados: ('sim' | 'incerto')[]) =>
-  analise.sinais.filter((s) => estados.includes(s.estado as 'sim' | 'incerto')).map((s) => s.sinal)
-
-/** Perguntas da primeira ronda: confirmar o que se vê e perguntas que dependem dos sinais. */
-export function perguntasIniciais(analise: PhotoAnalysis): DiagnosisQuestion[] {
-  const sim = new Set(sinaisPresentes(analise, ['sim']))
-  const algum = new Set(sinaisPresentes(analise, ['sim', 'incerto']))
-  const tem = (...sinais: DiagnosisSignal[]) => sinais.some((s) => algum.has(s))
-
-  const perguntas: DiagnosisQuestion[] = []
-
-  if (algum.size > 0) {
-    perguntas.push({
-      id: 'sinais_confirmados',
-      titulo: 'Confirma o que vemos na fotografia',
-      tipo: 'multipla',
-      opcoes: [
-        ...[...algum].map((sinal) => ({ id: sinal, rotulo: ROTULOS_SINAIS[sinal] })),
-        { id: 'nenhum', rotulo: 'Nenhum destes' },
-      ],
-      sugeridas: [...sim],
-    })
-  }
-
-  perguntas.push({
+/** Perguntas gerais da 1.ª ronda: servem para qualquer problema e não dependem da fotografia. */
+const PERGUNTAS_GERAIS: DiagnosisQuestion[] = [
+  {
     id: 'desde_quando',
-    titulo: 'Desde quando acontece?',
+    titulo: 'Desde quando notas o problema?',
     tipo: 'unica',
     opcoes: [
       { id: 'hoje', rotulo: 'Desde hoje' },
       { id: 'dias', rotulo: 'Há alguns dias' },
-      { id: 'semanas', rotulo: 'Há semanas ou mais' },
+      { id: 'semanas', rotulo: 'Há algumas semanas' },
+      { id: 'meses', rotulo: 'Há meses ou mais' },
     ],
     sugeridas: [],
-  })
+  },
+  {
+    id: 'evolucao',
+    titulo: 'O problema está a piorar?',
+    tipo: 'unica',
+    opcoes: [
+      { id: 'piorar', rotulo: 'Sim, está a piorar' },
+      { id: 'igual', rotulo: 'Está igual' },
+      { id: 'nao_sei', rotulo: 'Não sei' },
+    ],
+    sugeridas: [],
+  },
+  {
+    id: 'area_afetada',
+    titulo: 'Que área está afetada?',
+    tipo: 'unica',
+    opcoes: [
+      { id: 'pequena', rotulo: 'Um ponto ou zona pequena' },
+      { id: 'divisao', rotulo: 'Grande parte de uma divisão' },
+      { id: 'varias', rotulo: 'Várias divisões' },
+    ],
+    sugeridas: [],
+  },
+  {
+    id: 'reparacao_anterior',
+    titulo: 'Já tentaste resolver ou houve alguma reparação?',
+    tipo: 'unica',
+    opcoes: [
+      { id: 'nao', rotulo: 'Não' },
+      { id: 'proprio', rotulo: 'Sim, tentei eu' },
+      { id: 'profissional', rotulo: 'Sim, um profissional' },
+    ],
+    sugeridas: [],
+  },
+]
 
-  if (tem('canos_visiveis', 'esquentador_caldeira')) {
+/** Sinais em que a análise tem confiança suficiente para os mostrar ao cliente. */
+const sinaisPossiveis = (analise: PhotoAnalysis): DiagnosisSignal[] => [
+  ...new Set(
+    analise.sinais
+      .filter((s) => s.estado !== 'nao' && s.confianca >= CONFIANCA_MINIMA)
+      .map((s) => s.sinal),
+  ),
+]
+
+/** Sinais claramente visíveis na fotografia. */
+const sinaisVistos = (analise: PhotoAnalysis): Set<DiagnosisSignal> =>
+  new Set(
+    analise.sinais
+      .filter((s) => s.estado === 'sim' && s.confianca >= CONFIANCA_ALTA)
+      .map((s) => s.sinal),
+  )
+
+/**
+ * Perguntas específicas (segurança e urgência) de cada sinal. Na 1.ª ronda aplicam-se aos sinais
+ * vistos com muita certeza; na 2.ª, aos que o cliente confirmou e ainda não tiveram estas perguntas.
+ */
+export function perguntasDosSinais(sinais: Iterable<DiagnosisSignal>): DiagnosisQuestion[] {
+  const presentes = new Set(sinais)
+  const tem = (...lista: DiagnosisSignal[]) => lista.some((s) => presentes.has(s))
+  const perguntas: DiagnosisQuestion[] = []
+
+  if (tem('esquentador_caldeira')) {
     perguntas.push({
       id: 'cheiro_gas',
-      titulo: 'Sente cheiro a gás no espaço ou na casa?',
+      titulo: 'Sentes cheiro a gás no espaço ou na casa?',
       tipo: 'unica',
       opcoes: SIM_NAO_NAO_SEI,
       sugeridas: [],
     })
   }
-
-  if (tem('canos_visiveis', 'humidade_bolor', 'infiltracao_teto')) {
-    perguntas.push({
-      id: 'agua_ativa',
-      titulo: 'Há água a pingar ou a escorrer neste momento?',
-      tipo: 'unica',
-      opcoes: SIM_NAO_NAO_SEI,
-      sugeridas: [],
-    })
-  }
-
   if (tem('tomada_quadro_eletrico', 'fios_expostos', 'marcas_queimado')) {
     perguntas.push({
       id: 'sinais_eletricos',
@@ -95,20 +132,18 @@ export function perguntasIniciais(analise: PhotoAnalysis): DiagnosisQuestion[] {
         { id: 'aquecimento', rotulo: 'Marcas escuras ou aquecimento' },
         { id: 'nenhum', rotulo: 'Nenhum destes sinais' },
       ],
-      sugeridas: sim.has('marcas_queimado') ? ['aquecimento'] : [],
+      sugeridas: presentes.has('marcas_queimado') ? ['aquecimento'] : [],
     })
   }
-
-  if (tem('fissuras')) {
+  if (tem('canos_visiveis', 'humidade_bolor', 'infiltracao_teto')) {
     perguntas.push({
-      id: 'fissura_cresce',
-      titulo: 'A fissura aumentou nos últimos tempos?',
+      id: 'agua_ativa',
+      titulo: 'Há água a pingar ou a escorrer neste momento?',
       tipo: 'unica',
       opcoes: SIM_NAO_NAO_SEI,
       sugeridas: [],
     })
   }
-
   if (tem('vidros_partidos')) {
     perguntas.push({
       id: 'vidro_solto',
@@ -118,8 +153,63 @@ export function perguntasIniciais(analise: PhotoAnalysis): DiagnosisQuestion[] {
       sugeridas: [],
     })
   }
-
   return perguntas
+}
+
+/** 1.ª ronda: confirmar o que se vê, perguntas gerais e as dos sinais vistos com muita certeza. */
+export function perguntasIniciais(analise: PhotoAnalysis): DiagnosisQuestion[] {
+  const possiveis = sinaisPossiveis(analise)
+  const vistos = sinaisVistos(analise)
+  const perguntas: DiagnosisQuestion[] = []
+
+  if (possiveis.length > 0) {
+    perguntas.push({
+      id: 'sinais_confirmados',
+      titulo: 'Confirma o que vemos na fotografia',
+      tipo: 'multipla',
+      opcoes: [
+        ...possiveis.map((sinal) => ({ id: sinal, rotulo: ROTULOS_SINAIS[sinal] })),
+        { id: 'nenhum', rotulo: 'Nenhum destes' },
+      ],
+      sugeridas: possiveis.filter((s) => vistos.has(s)),
+    })
+  }
+
+  return [...perguntas, ...PERGUNTAS_GERAIS, ...perguntasDosSinais(vistos)]
+}
+
+/** Perguntas da 2.ª ronda, para o questionário não se alongar. */
+const MAX_PERGUNTAS_RONDA2 = 4
+
+/**
+ * 2.ª ronda: primeiro as regras dos sinais confirmados que ainda não tiveram perguntas (ex.: a
+ * segurança de uma tomada que a fotografia não mostrava com certeza), depois as da IA. Sem repetir
+ * ids da 1.ª ronda: as respostas das duas rondas juntam-se por id.
+ */
+export function perguntasSegundaRonda(
+  ronda1: DiagnosisQuestion[],
+  confirmados: DiagnosisSignal[],
+  perguntasIA: DiagnosisQuestion[],
+): DiagnosisQuestion[] {
+  const usados = new Set(ronda1.map((p) => p.id))
+  return [...perguntasDosSinais(confirmados), ...perguntasIA.map(normalizarPerguntaIA)]
+    .filter((p) => !usados.has(p.id) && usados.add(p.id))
+    .slice(0, MAX_PERGUNTAS_RONDA2)
+}
+
+/** Sinais que o cliente confirmou na 1.ª ronda: a 2.ª ronda e o diagnóstico só partem destes. */
+export function sinaisConfirmados(respostas: DiagnosisAnswers | null): DiagnosisSignal[] {
+  return (respostas?.sinais_confirmados ?? []).flatMap((id) => {
+    const sinal = diagnosisSignalSchema.safeParse(id)
+    return sinal.success ? [sinal.data] : []
+  })
+}
+
+/** Os sinais confirmados em texto, para o pedido ao modelo. */
+export function descreverSinais(sinais: DiagnosisSignal[]): string {
+  return sinais.length > 0
+    ? sinais.map((s) => ROTULOS_SINAIS[s]).join(', ')
+    : 'nenhum (o cliente não confirmou nada na fotografia; usa só a descrição)'
 }
 
 const escolheu = (respostas: DiagnosisAnswers, pergunta: string, opcao: string) =>

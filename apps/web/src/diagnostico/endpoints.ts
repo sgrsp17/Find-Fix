@@ -4,7 +4,6 @@ import {
   diagnosisQuestionnaireSchema,
   diagnosisRefineRequestSchema,
   diagnosisStartRequestSchema,
-  photoAnalysisSchema,
   type DiagnosisAnswers,
   type DiagnosisQuestion,
   type DiagnosisQuestionnaire,
@@ -15,7 +14,12 @@ import type { Endpoint, PayloadRequest, Where } from 'payload'
 import { ErroIA, obterFornecedor, type FornecedorIA } from '../lib/ai'
 import { ImagemInvalidaErro, lerImagem } from '../lib/ai/imagem'
 import { estadoDoLimite } from '../lib/ai/limite'
-import { avisoDeSeguranca, normalizarPerguntaIA, perguntasIniciais } from '../lib/ai/regras'
+import {
+  avisoDeSeguranca,
+  perguntasIniciais,
+  perguntasSegundaRonda,
+  sinaisConfirmados,
+} from '../lib/ai/regras'
 import type { Diagnostico } from '../payload-types'
 
 /** Máximo de chamadas ao modelo por diagnóstico (análise, refinar, concluir e repetições). */
@@ -176,7 +180,7 @@ const iniciar: Endpoint = {
     } catch (e) {
       // O filtro de segurança do modelo recusou a imagem: tratar como inadequada.
       if (e instanceof ErroIA && e.codigo === 'bloqueado') {
-        analise = { adequacao: 'conteudo_improprio' as const, sinais: [], perguntasExtra: [] }
+        analise = { adequacao: 'conteudo_improprio' as const, sinais: [] }
       } else {
         // Falha do serviço: não gasta o limite do cliente.
         await req.payload.delete({
@@ -203,10 +207,8 @@ const iniciar: Endpoint = {
       })
     }
 
-    const perguntas = [
-      ...perguntasIniciais(analise),
-      ...analise.perguntasExtra.map(normalizarPerguntaIA),
-    ]
+    // 1.ª ronda só com regras fixas: o cliente ainda não confirmou nada do que a IA viu.
+    const perguntas = perguntasIniciais(analise)
     const questionario: DiagnosisQuestionnaire = {
       etapa: 'perguntas',
       chamadas: 1,
@@ -244,10 +246,10 @@ const refinar: Endpoint = {
       return erro(400, 'As respostas não correspondem às perguntas.')
     }
 
-    const sinais = photoAnalysisSchema.safeParse(diagnostico.sinais)
-    if (!sinais.success) return erro(409, 'Este diagnóstico não pode continuar.')
     const fornecedor = fornecedorOuErro()
     if (fornecedor instanceof Response) return fornecedor
+    // A 2.ª ronda parte só do que o cliente confirmou, nunca do que a IA achou que viu.
+    const confirmados = sinaisConfirmados(corpo.data.respostas)
 
     // Conta a tentativa antes de chamar o modelo, para repetições também terem limite.
     await req.payload.update({
@@ -262,7 +264,7 @@ const refinar: Endpoint = {
       resposta = await fornecedor.refinar({
         descricao: diagnostico.problemaDescrito,
         local: diagnostico.local ?? '',
-        sinais: sinais.data,
+        confirmados,
         perguntas: questionario.ronda1,
         respostas: corpo.data.respostas,
       })
@@ -270,11 +272,7 @@ const refinar: Endpoint = {
       return erroDoFornecedor(e)
     }
 
-    // Sem repetir ids da primeira ronda (as respostas das duas rondas juntam-se por id).
-    const idsUsados = new Set(questionario.ronda1.map((p) => p.id))
-    const perguntas = resposta.perguntas
-      .map(normalizarPerguntaIA)
-      .filter((p) => !idsUsados.has(p.id))
+    const perguntas = perguntasSegundaRonda(questionario.ronda1, confirmados, resposta.perguntas)
     const aviso = avisoDeSeguranca(corpo.data.respostas) ?? resposta.aviso
 
     await req.payload.update({
@@ -316,8 +314,6 @@ const concluir: Endpoint = {
       return erro(400, 'As respostas não correspondem às perguntas.')
     }
 
-    const sinais = photoAnalysisSchema.safeParse(diagnostico.sinais)
-    if (!sinais.success) return erro(409, 'Este diagnóstico não pode continuar.')
     const fornecedor = fornecedorOuErro()
     if (fornecedor instanceof Response) return fornecedor
 
@@ -339,7 +335,7 @@ const concluir: Endpoint = {
       resultado = await fornecedor.concluir({
         descricao: diagnostico.problemaDescrito,
         local,
-        sinais: sinais.data,
+        confirmados: sinaisConfirmados(questionario.respostas1),
         perguntas: [...questionario.ronda1, ...questionario.ronda2],
         respostas,
         disponibilidade: corpo.data.disponibilidade,
@@ -347,7 +343,13 @@ const concluir: Endpoint = {
     } catch (e) {
       return erroDoFornecedor(e)
     }
-    resultado = { ...resultado, aviso: avisoDeSeguranca(respostas) ?? resultado.aviso }
+    // Com perigo identificado pelas regras, o aviso e a urgência alta não dependem do modelo.
+    const avisoRegras = avisoDeSeguranca(respostas)
+    resultado = {
+      ...resultado,
+      aviso: avisoRegras ?? resultado.aviso,
+      urgencia: avisoRegras ? 'high' : resultado.urgencia,
+    }
 
     const profissionalSugeridoId = await procurarProfissional(req, resultado.profissao, local)
 

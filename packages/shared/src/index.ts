@@ -211,8 +211,6 @@ export const photoAnalysisSchema = z.object({
       confianca: z.number().min(0).max(1),
     }),
   ),
-  /** Até 2 perguntas sobre o que as regras fixas não cobrem. */
-  perguntasExtra: z.array(diagnosisQuestionSchema).max(2).default([]),
 });
 
 export type PhotoAnalysis = z.infer<typeof photoAnalysisSchema>;
