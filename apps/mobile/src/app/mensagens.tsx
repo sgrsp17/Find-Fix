@@ -1,19 +1,12 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { API_BASE_URL, cabecalhosApi } from '../lib/api';
 import { AssistenteFab } from '../components/AssistenteFab';
+import { BarraPesquisa } from '../components/BarraPesquisa';
 
 interface ConversaItem {
   id: string;
@@ -175,19 +168,8 @@ export default function PaginaMensagens() {
           </View>
         </View>
 
-        {/* Barra de Pesquisa */}
-        <View className="mt-1 h-[46px] flex-row items-center rounded-full bg-[#FFFCF5] px-4 border border-[#F5CBA7] shadow-sm">
-          <Ionicons name="search" size={19} color="#193553" />
-          <View className="w-[1.5px] h-4 bg-[#2A75D3] ml-2.5 mr-1" />
-          <TextInput
-            placeholder="Search"
-            placeholderTextColor="#8A99A8"
-            className="flex-1 text-[15px] text-[#193553]"
-          />
-          <Pressable className="active:opacity-70 p-1">
-            <Ionicons name="mic-outline" size={20} color="#193553" />
-          </Pressable>
-        </View>
+        {/* Barra de Pesquisa: secções da app e especialistas */}
+        <BarraPesquisa />
       </View>
 
       {/* =========================================================================

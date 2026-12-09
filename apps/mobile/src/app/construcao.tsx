@@ -1,56 +1,11 @@
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { AssistenteFab } from '../components/AssistenteFab';
-
-interface ProfissaoConstrucao {
-  id: string;
-  nome: string;
-  iconName: keyof typeof MaterialCommunityIcons.glyphMap;
-}
-
-const PROFISSOES_CONSTRUCAO: ProfissaoConstrucao[] = [
-  {
-    id: 'canalizador',
-    nome: 'Canalizadores',
-    iconName: 'faucet',
-  },
-  {
-    id: 'eletricista',
-    nome: 'Eletricistas',
-    iconName: 'power-plug',
-  },
-  {
-    id: 'empreiteiro',
-    nome: 'Empreiteiros',
-    iconName: 'crane',
-  },
-  {
-    id: 'carpinteiro',
-    nome: 'Carpinteiros',
-    iconName: 'hand-saw',
-  },
-  {
-    id: 'pintor',
-    nome: 'Pintores',
-    iconName: 'format-paint',
-  },
-  {
-    id: 'pedreiro',
-    nome: 'Pedreiros',
-    iconName: 'wall',
-  },
-];
+import { BarraPesquisa } from '../components/BarraPesquisa';
+import { PROFISSOES_CONSTRUCAO } from '../lib/profissoes';
 
 export default function PaginaConstrucao() {
   const { isLoading, isAuthenticated } = useRequireAuth();
@@ -101,19 +56,8 @@ export default function PaginaConstrucao() {
           </Pressable>
         </View>
 
-        {/* Barra de Pesquisa */}
-        <View className="mt-1 h-[46px] flex-row items-center rounded-full bg-[#FFFCF5] px-4 border border-[#F5CBA7] shadow-sm">
-          <Ionicons name="search" size={19} color="#193553" />
-          <View className="w-[1.5px] h-4 bg-[#2A75D3] ml-2.5 mr-1" />
-          <TextInput
-            placeholder="Search"
-            placeholderTextColor="#8A99A8"
-            className="flex-1 text-[15px] text-[#193553]"
-          />
-          <Pressable className="active:opacity-70 p-1">
-            <Ionicons name="mic-outline" size={20} color="#193553" />
-          </Pressable>
-        </View>
+        {/* Barra de Pesquisa: secções da app e especialistas */}
+        <BarraPesquisa />
       </View>
 
       {/* =========================================================================
