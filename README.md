@@ -126,7 +126,7 @@ O site público vive no mesmo projeto Next.js que a API, no grupo de rotas `apps
   - A entrada desliga-se para quem tem "reduzir movimento" ativo.
   - O único elemento gráfico é a lupa do "Find", parada, no fundo do hero.
 - **Capturas da app:** o telemóvel do hero mostra capturas reais do protótipo (`apps/web/public/capturas/`), dentro de uma moldura tipo iPhone feita em CSS. Os passos por baixo escolhem o ecrã.
-- **Vídeo de apresentação:** `apps/web/public/video/apresentacao.mp4` (16:9, legendas incluídas na imagem) e o poster `apresentacao-poster.jpg`. Só é descarregado quando se carrega no play. Para trocar o vídeo, substituir estes dois ficheiros (mesmo nome).
+- **Vídeo de apresentação:** `apps/web/public/video/apresentacao.mp4` (16:9, H.264, cerca de 2 min) e o poster `apresentacao-poster.jpg`. Só é descarregado quando se carrega no play. Para trocar o vídeo, substituir estes dois ficheiros (mesmo nome). Converter primeiro para H.264 (os `.mov` em HEVC não abrem em todos os navegadores): `ffmpeg -i origem.mov -c:v libx264 -crf 23 -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart apresentacao.mp4`.
 
 ## Qualidade
 

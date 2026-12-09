@@ -9,7 +9,7 @@ type VideoApresentacaoProps = {
 
 /**
  * Vídeo 16:9 com controlos nativos. Só descarrega quando a pessoa carrega no play
- * (preload="none"), para não pesar no carregamento da página. As legendas vêm no próprio vídeo.
+ * (preload="none"), para não pesar no carregamento da página.
  */
 export function VideoApresentacao({ src, poster, titulo }: VideoApresentacaoProps) {
   return (
