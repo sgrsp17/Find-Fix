@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import type { ComponentProps } from 'react';
+import type { PersonalInfoForm } from '@findfix/shared';
 import {
   ActivityIndicator,
   Image,
@@ -13,9 +15,25 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
 import { AssistenteFab } from '../components/AssistenteFab';
+import { contarDadosEmFalta, textoEmFalta, usePerfil } from '../hooks/usePerfil';
+
+type NomeIcone = ComponentProps<typeof Ionicons>['name'];
+
+const LINHAS_PERFIL: { campo: keyof PersonalInfoForm; rotulo: string; icone: NomeIcone }[] = [
+  { campo: 'telemovel', rotulo: 'Número de telemóvel', icone: 'call-outline' },
+  { campo: 'dataNascimento', rotulo: 'Data de nascimento', icone: 'calendar-outline' },
+  { campo: 'nacionalidade', rotulo: 'Nacionalidade', icone: 'globe-outline' },
+  { campo: 'localidade', rotulo: 'Localização', icone: 'location-outline' },
+];
 
 export default function PaginaPerfil() {
   const { isLoading: authLoading, isAuthenticated, user, logout } = useRequireAuth();
+  const {
+    dados,
+    aCarregar: aCarregarPerfil,
+    erro: erroPerfil,
+    carregar: carregarPerfil,
+  } = usePerfil();
 
   // Se for Profissional, redireciona automaticamente para o Perfil do Profissional
   useEffect(() => {
@@ -36,6 +54,10 @@ export default function PaginaPerfil() {
   const nomeExibicao = user?.nome || (isProfissional ? 'João Ferreira' : 'Sofia Martins');
   const emailExibicao =
     user?.email || (isProfissional ? 'joao.ferreira@findfix.pt' : 'sofia.martins@email.pt');
+
+  const emFalta = dados ? contarDadosEmFalta(dados) : null;
+  const perfilCompleto = emFalta === 0;
+  const abrirInformacoesPessoais = () => router.push('/informacoes-pessoais' as any);
 
   const handleLogout = async () => {
     await logout();
@@ -131,58 +153,79 @@ export default function PaginaPerfil() {
           {/* =====================================================================
               CARD 1: INFORMAÇÕES PESSOAIS
               ===================================================================== */}
-          <View className="w-full rounded-2xl bg-[#EDF3F8] p-4 mb-4 shadow-sm">
-            {/* Topo do Card: Título e Badge "4 dados em falta" */}
+          {/* Com dados em falta é um convite a completar; completo, mostra só os dados e um lápis. */}
+          <View
+            className={`w-full rounded-2xl p-4 mb-4 ${
+              perfilCompleto
+                ? 'bg-[#FFFCF5] border border-[#E2E8F0] shadow-xs'
+                : 'bg-[#EDF3F8] shadow-sm'
+            }`}
+          >
+            {/* Topo do Card: Título e Badge com os dados em falta (ou lápis para editar) */}
             <View className="flex-row items-center justify-between mb-4">
               <Text className="text-[16px] font-bold text-[#193553]">Informações pessoais</Text>
-              <View className="rounded-full bg-white/80 px-2.5 py-0.5 shadow-xs">
-                <Text className="text-[11px] font-semibold text-[#193553]">4 dados em falta</Text>
-              </View>
+              {perfilCompleto ? (
+                <Pressable
+                  onPress={abrirInformacoesPessoais}
+                  accessibilityRole="button"
+                  accessibilityLabel="Editar informações pessoais"
+                  hitSlop={10}
+                  className="p-1 active:opacity-70"
+                >
+                  <Ionicons name="pencil-outline" size={18} color="#2B4E73" />
+                </Pressable>
+              ) : (
+                emFalta !== null && (
+                  <View className="rounded-full bg-white/80 px-2.5 py-0.5 shadow-xs">
+                    <Text className="text-[11px] font-semibold text-[#193553]">
+                      {textoEmFalta(emFalta)}
+                    </Text>
+                  </View>
+                )
+              )}
             </View>
 
-            {/* Linhas de Campos por Adicionar */}
-            <View className="space-y-3">
-              <View className="flex-row items-center justify-between py-1">
-                <View className="flex-row items-center">
-                  <Ionicons name="call-outline" size={17} color="#193553" />
-                  <Text className="ml-2.5 text-[14px] text-[#193553]">Número de telemóvel</Text>
-                </View>
-                <Text className="text-[13px] text-[#525F6E]">Por adicionar</Text>
+            {/* Linhas com os dados guardados (ou "Por adicionar") */}
+            {dados ? (
+              <View className="space-y-3">
+                {LINHAS_PERFIL.map(({ campo, rotulo, icone }) => (
+                  <View key={campo} className="flex-row items-center justify-between py-1">
+                    <View className="flex-row items-center">
+                      <Ionicons name={icone} size={17} color="#193553" />
+                      <Text className="ml-2.5 text-[14px] text-[#193553]">{rotulo}</Text>
+                    </View>
+                    <Text
+                      className={`text-[13px] ml-3 flex-shrink text-right ${
+                        dados[campo] ? 'font-semibold text-[#193553]' : 'text-[#525F6E]'
+                      }`}
+                      numberOfLines={1}
+                    >
+                      {dados[campo] || 'Por adicionar'}
+                    </Text>
+                  </View>
+                ))}
               </View>
+            ) : aCarregarPerfil ? (
+              <ActivityIndicator size="small" color="#FF803E" />
+            ) : (
+              <Pressable onPress={carregarPerfil} className="active:opacity-75">
+                <Text className="text-[13px] text-[#525F6E]">
+                  {erroPerfil ?? 'Não foi possível carregar o perfil.'}{' '}
+                  <Text className="font-semibold text-[#2B4E73] underline">Tentar novamente</Text>
+                </Text>
+              </Pressable>
+            )}
 
-              <View className="flex-row items-center justify-between py-1">
-                <View className="flex-row items-center">
-                  <Ionicons name="calendar-outline" size={17} color="#193553" />
-                  <Text className="ml-2.5 text-[14px] text-[#193553]">Data de nascimento</Text>
-                </View>
-                <Text className="text-[13px] text-[#525F6E]">Por adicionar</Text>
-              </View>
-
-              <View className="flex-row items-center justify-between py-1">
-                <View className="flex-row items-center">
-                  <Ionicons name="globe-outline" size={17} color="#193553" />
-                  <Text className="ml-2.5 text-[14px] text-[#193553]">Nacionalidade</Text>
-                </View>
-                <Text className="text-[13px] text-[#525F6E]">Por adicionar</Text>
-              </View>
-
-              <View className="flex-row items-center justify-between py-1">
-                <View className="flex-row items-center">
-                  <Ionicons name="location-outline" size={17} color="#193553" />
-                  <Text className="ml-2.5 text-[14px] text-[#193553]">Localização</Text>
-                </View>
-                <Text className="text-[13px] text-[#525F6E]">Por adicionar</Text>
-              </View>
-            </View>
-
-            {/* Botão: Completar perfil */}
-            <Pressable
-              onPress={() => router.push('/informacoes-pessoais' as any)}
-              className="mt-4 w-full h-[46px] items-center justify-center rounded-xl bg-[#2B4E73] flex-row active:opacity-85 shadow-sm"
-            >
-              <Text className="text-[15px] font-bold text-white mr-1">Completar perfil</Text>
-              <Text className="text-[14px] font-bold text-white">›</Text>
-            </Pressable>
+            {/* Botão: Completar perfil (só enquanto faltarem dados) */}
+            {!perfilCompleto && (
+              <Pressable
+                onPress={abrirInformacoesPessoais}
+                className="mt-4 w-full h-[46px] items-center justify-center rounded-xl bg-[#2B4E73] flex-row active:opacity-85 shadow-sm"
+              >
+                <Text className="text-[15px] font-bold text-white mr-1">Completar perfil</Text>
+                <Text className="text-[14px] font-bold text-white">›</Text>
+              </Pressable>
+            )}
           </View>
 
           {/* =====================================================================

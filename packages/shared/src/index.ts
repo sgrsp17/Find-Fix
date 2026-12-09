@@ -1,3 +1,4 @@
+import { getCountries, parsePhoneNumberFromString } from 'libphonenumber-js';
 import { z } from 'zod';
 
 /** Perfis de utilizador da plataforma (cada um é uma coleção de autenticação própria no Payload). */
@@ -25,6 +26,136 @@ export const registerSchema = z.object({
   nome: z.string().trim().min(1, 'Indica o nome'),
 });
 export type RegisterInput = z.infer<typeof registerSchema>;
+
+// ---------------------------------------------------------------------------
+// Informações pessoais (perfil do cliente e do profissional)
+// ---------------------------------------------------------------------------
+
+// Um campo deixado em branco apaga o valor guardado (null), em vez de ficar uma string vazia.
+const textoOpcional = (max: number, mensagem: string) =>
+  z
+    .string()
+    .trim()
+    .max(max, mensagem)
+    .transform((texto) => texto || null);
+
+/** Data escrita como em Portugal (dd/mm/aaaa), convertida para ISO. Em branco fica null. */
+const dataNascimentoSchema = z
+  .string()
+  .trim()
+  .transform((texto, ctx) => {
+    if (!texto) return null;
+    const partes = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(texto);
+    const [dia, mes, ano] = partes ? partes.slice(1).map(Number) : [0, 0, 0];
+    // Ao meio-dia UTC, para o fuso horário não mudar o dia ao converter.
+    const data = new Date(Date.UTC(ano, mes - 1, dia, 12));
+    // Recusa datas que não existem (31/02, que o Date passaria para março) e datas futuras.
+    const valida =
+      data.getUTCDate() === dia &&
+      data.getUTCMonth() === mes - 1 &&
+      ano >= 1900 &&
+      data < new Date();
+    if (!valida) {
+      ctx.addIssue({ code: 'custom', message: 'Data de nascimento inválida (usa dd/mm/aaaa)' });
+      return z.NEVER;
+    }
+    return data.toISOString();
+  });
+
+/**
+ * Telemóvel validado pelas regras de numeração de cada país (sem indicativo, assume Portugal).
+ * Em Portugal só aceita redes móveis (91, 92, 93 e 96). Confirma que o número é possível, não que existe.
+ * Guarda-se no formato internacional (+351 912 345 678). Em branco fica null.
+ */
+const telefoneSchema = z
+  .string()
+  .trim()
+  .transform((texto, ctx) => {
+    if (!texto) return null;
+    const numero = parsePhoneNumberFromString(texto, 'PT');
+    const movelPortugues = numero?.country !== 'PT' || /^9[1236]/.test(numero.nationalNumber);
+    if (!numero?.isValid() || !movelPortugues) {
+      ctx.addIssue({ code: 'custom', message: 'Número de telemóvel inválido' });
+      return z.NEVER;
+    }
+    return numero.formatInternational();
+  });
+
+/** Texto sem acentos nem maiúsculas, para comparar nomes de países ("portugal" = "Portugal"). */
+const normalizar = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim();
+
+// Os códigos dos países vêm da libphonenumber-js e os nomes em PT-PT do próprio browser (Intl).
+// Sem suporte de Intl.DisplayNames a lista fica vazia e a nacionalidade não é validada.
+const nomesRegioes =
+  typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['pt-PT'], { type: 'region' })
+    : null;
+
+/** Nomes dos países em PT-PT, por ordem alfabética. */
+export const countryNames: string[] = nomesRegioes
+  ? [...new Set(getCountries().map((codigo) => nomesRegioes.of(codigo) ?? codigo))].sort((a, b) =>
+      a.localeCompare(b, 'pt'),
+    )
+  : [];
+
+/** Países cujo nome começa pelo texto (ou o contém), para sugerir enquanto se escreve. */
+export function searchCountries(texto: string, maximo = 5): string[] {
+  const procura = normalizar(texto);
+  if (!procura) return [];
+  const comecam = countryNames.filter((nome) => normalizar(nome).startsWith(procura));
+  const contem = countryNames.filter(
+    (nome) => !comecam.includes(nome) && normalizar(nome).includes(procura),
+  );
+  return [...comecam, ...contem].slice(0, maximo);
+}
+
+/** Nacionalidade: tem de ser um país da lista; guarda-se com o nome oficial ("portugal" → "Portugal"). */
+const nacionalidadeSchema = z
+  .string()
+  .trim()
+  .transform((texto, ctx) => {
+    if (!texto) return null;
+    if (countryNames.length === 0) return texto;
+    const pais = countryNames.find((nome) => normalizar(nome) === normalizar(texto));
+    if (!pais) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Escolhe a nacionalidade a partir da lista de países',
+      });
+      return z.NEVER;
+    }
+    return pais;
+  });
+
+/** Formulário de informações pessoais, tal como o utilizador o preenche na app. */
+export const personalInfoFormSchema = z.object({
+  nome: z.string().trim().min(1, 'Indica o nome').max(100, 'O nome é demasiado longo'),
+  telemovel: telefoneSchema,
+  dataNascimento: dataNascimentoSchema,
+  nacionalidade: nacionalidadeSchema,
+  localidade: textoOpcional(100, 'A localidade é demasiado longa'),
+});
+export type PersonalInfoForm = z.input<typeof personalInfoFormSchema>;
+export type PersonalInfoUpdate = z.output<typeof personalInfoFormSchema>;
+
+/**
+ * Informações pessoais como vêm da API (`GET /api/clientes/:id` ou `/api/profissionais/:id`).
+ * A localidade tem nomes diferentes nas duas coleções.
+ */
+export const personalInfoSchema = z.object({
+  nome: z.string(),
+  telemovel: z.string().nullish(),
+  dataNascimento: z.string().nullish(),
+  nacionalidade: z.string().nullish(),
+  localidade: z.string().nullish(), // clientes
+  localizacao: z.string().nullish(), // profissionais
+});
+export type PersonalInfo = z.infer<typeof personalInfoSchema>;
 
 // ---------------------------------------------------------------------------
 // Diagnóstico por IA (valida a resposta do modelo antes de a usar)
