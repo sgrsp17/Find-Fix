@@ -6,7 +6,7 @@ import { avisoDeSeguranca, descreverRespostas } from './regras'
 /** Profissão sugerida por sinal; serve para demonstrar o fluxo sem gastar quota. */
 const PROFISSAO_POR_SINAL: Record<DiagnosisSignal, string> = {
   canos_visiveis: 'Canalizador',
-  esquentador_caldeira: 'Técnico de AVAC',
+  esquentador_caldeira: 'Canalizador',
   humidade_bolor: 'Pedreiro',
   infiltracao_teto: 'Pedreiro',
   fissuras: 'Pedreiro',
@@ -113,7 +113,7 @@ export const fornecedorSimulado: FornecedorIA = {
 
   async concluir({ confirmados, descricao, local, respostas, disponibilidade }) {
     const principal = confirmados[0]
-    const profissao = principal ? PROFISSAO_POR_SINAL[principal] : 'Técnico de manutenção'
+    const profissao = principal ? PROFISSAO_POR_SINAL[principal] : 'Empreiteiro'
     const aviso = avisoDeSeguranca(respostas)
     const causas = confirmados.flatMap((s) => CAUSAS_POR_SINAL[s] ?? []).slice(0, 4)
     return {

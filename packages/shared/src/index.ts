@@ -254,6 +254,19 @@ export const diagnosisConcludeRequestSchema = z.object({
 });
 export type DiagnosisConcludeRequest = z.infer<typeof diagnosisConcludeRequestSchema>;
 
+/**
+ * Profissões que o diagnóstico pode sugerir: as categorias de Construção da app, para o resultado
+ * abrir sempre uma lista de especialistas que existe.
+ */
+export const diagnosisProfessions = [
+  'Canalizador',
+  'Eletricista',
+  'Pedreiro',
+  'Pintor',
+  'Carpinteiro',
+  'Empreiteiro',
+] as const;
+
 export const diagnosisResultSchema = z.object({
   titulo: z.string().min(1),
   resumo: z.string().min(1),

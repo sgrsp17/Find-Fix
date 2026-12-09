@@ -1,5 +1,6 @@
 import { GoogleGenAI, HarmBlockThreshold, HarmCategory } from '@google/genai'
 import {
+  diagnosisProfessions,
   diagnosisRefineResponseSchema,
   diagnosisResultSchema,
   diagnosisSignals,
@@ -84,7 +85,7 @@ const esquemaResultado = {
     titulo: { type: 'string' },
     resumo: { type: 'string' },
     nota: { type: 'string' },
-    profissao: { type: 'string' },
+    profissao: { type: 'string', enum: [...diagnosisProfessions] },
     urgencia: { type: 'string', enum: ['low', 'medium', 'high'] },
     aviso: { type: 'string', nullable: true },
     causasProvaveis: { type: 'array', minItems: 1, maxItems: 4, items: { type: 'string' } },
@@ -209,7 +210,7 @@ ${descreverRespostas(perguntas, respostas)}
 Disponibilidade: ${disponibilidade.quando}, ${disponibilidade.horario}.
 
 Baseia o diagnóstico só na descrição, nos elementos confirmados e nas respostas: não atribuas o problema a elementos que o cliente não confirmou. Tem em conta há quanto tempo existe, se está a piorar e a área afetada para a urgência e o preço.
-Devolve o diagnóstico: "titulo" curto, "resumo" numa linha, "nota" (2 frases de orientação, sem certezas), "profissao" (uma só, em português: Eletricista, Canalizador, Técnico de AVAC, Carpinteiro, Pedreiro...), "urgencia", "aviso" (só se houver perigo, senão null), "causasProvaveis" (até 4) e uma estimativa de preço em euros ("precoMinimo" e "precoMaximo") ou null se não for possível estimar.`,
+Devolve o diagnóstico: "titulo" curto, "resumo" numa linha, "nota" (2 frases de orientação, sem certezas), "profissao" (uma só da lista: Canalizador para canos, fugas e esquentadores; Eletricista para tomadas, quadros e fios; Pedreiro para fissuras, infiltrações e humidade nas paredes ou tetos; Pintor só quando basta pintar ou tratar a superfície; Carpinteiro para portas, janelas e vidros; Empreiteiro para obras maiores ou com várias especialidades), "urgencia", "aviso" (só se houver perigo, senão null), "causasProvaveis" (até 4) e uma estimativa de preço em euros ("precoMinimo" e "precoMaximo") ou null se não for possível estimar.`,
           },
         ],
         esquemaResultado,
