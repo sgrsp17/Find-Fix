@@ -11,28 +11,62 @@ import type {
 export const INICIO_DEMO: DiagnosisStartResponse = {
   id: 'demo',
   restantes: 3,
+  // Mesma estrutura da 1.ª ronda real: confirmar o que se vê, perguntas gerais e segurança.
   perguntas: [
     {
+      id: 'sinais_confirmados',
+      titulo: 'Confirma o que vemos na fotografia',
+      tipo: 'multipla',
+      opcoes: [
+        { id: 'tomada_quadro_eletrico', rotulo: 'Tomada ou quadro elétrico' },
+        { id: 'nenhum', rotulo: 'Nenhum destes' },
+      ],
+      sugeridas: ['tomada_quadro_eletrico'],
+    },
+    {
       id: 'desde_quando',
-      titulo: 'Desde quando acontece?',
+      titulo: 'Desde quando notas o problema?',
       tipo: 'unica',
       opcoes: [
         { id: 'hoje', rotulo: 'Desde hoje' },
-        { id: 'ontem', rotulo: 'Desde ontem' },
-        { id: 'semanas', rotulo: 'Há semanas ou mais' },
+        { id: 'dias', rotulo: 'Há alguns dias' },
+        { id: 'semanas', rotulo: 'Há algumas semanas' },
+        { id: 'meses', rotulo: 'Há meses ou mais' },
       ],
-      sugeridas: ['ontem'],
+      sugeridas: [],
     },
     {
-      id: 'outras_tomadas',
-      titulo: 'As outras tomadas funcionam?',
+      id: 'evolucao',
+      titulo: 'O problema está a piorar?',
       tipo: 'unica',
       opcoes: [
-        { id: 'sim', rotulo: 'Sim, as outras funcionam' },
-        { id: 'nao', rotulo: 'Não' },
+        { id: 'piorar', rotulo: 'Sim, está a piorar' },
+        { id: 'igual', rotulo: 'Está igual' },
         { id: 'nao_sei', rotulo: 'Não sei' },
       ],
-      sugeridas: ['sim'],
+      sugeridas: [],
+    },
+    {
+      id: 'area_afetada',
+      titulo: 'Que área está afetada?',
+      tipo: 'unica',
+      opcoes: [
+        { id: 'pequena', rotulo: 'Um ponto ou zona pequena' },
+        { id: 'divisao', rotulo: 'Grande parte de uma divisão' },
+        { id: 'varias', rotulo: 'Várias divisões' },
+      ],
+      sugeridas: [],
+    },
+    {
+      id: 'reparacao_anterior',
+      titulo: 'Já tentaste resolver ou houve alguma reparação?',
+      tipo: 'unica',
+      opcoes: [
+        { id: 'nao', rotulo: 'Não' },
+        { id: 'proprio', rotulo: 'Sim, tentei eu' },
+        { id: 'profissional', rotulo: 'Sim, um profissional' },
+      ],
+      sugeridas: [],
     },
     {
       id: 'sinais_eletricos',
@@ -43,14 +77,13 @@ export const INICIO_DEMO: DiagnosisStartResponse = {
         { id: 'aquecimento', rotulo: 'Marcas escuras ou aquecimento' },
         { id: 'nenhum', rotulo: 'Nenhum destes sinais' },
       ],
-      sugeridas: ['nenhum'],
+      sugeridas: [],
     },
   ],
 };
 
 export const REFINAR_DEMO: DiagnosisRefineResponse = {
-  resumo:
-    'Como as outras tomadas funcionam e não notaste sinais de alerta, vamos focar o pedido nesta tomada.',
+  resumo: 'Confirmaste a tomada e não notaste sinais de alerta: vamos focar o pedido nesta avaria.',
   aviso:
     'Se houver faíscas, fumo ou cheiro a queimado, não uses a tomada. Afasta-te e procura assistência urgente; em perigo imediato, liga 112.',
   perguntas: [
@@ -71,7 +104,7 @@ export const CONCLUIR_DEMO: DiagnosisConcludeResponse = {
   profissionalSugeridoId: null,
   resultado: {
     titulo: 'Tomada da sala sem funcionar',
-    resumo: 'Lisboa · Só uma tomada · Desde ontem',
+    resumo: 'Lisboa · Só uma tomada · Há alguns dias',
     nota: 'O relato sugere uma avaria elétrica a avaliar. Um eletricista pode verificar a tomada e a instalação. Só a avaliação profissional confirma a causa.',
     profissao: 'Eletricista',
     urgencia: 'medium',
