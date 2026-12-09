@@ -25,11 +25,23 @@ function palavraPasseDemo(): string {
 
 type ColecaoUtilizador = 'clientes' | 'profissionais'
 
-/** Devolve o id do utilizador com este email, criando-o se ainda não existir. */
+/** Ponto [longitude, latitude] no centro de cada zona (nunca a morada exata). */
+const ZONAS = {
+  lisboaAvenidasNovas: [-9.147, 38.74],
+  lisboaBaixa: [-9.139, 38.711],
+  amadora: [-9.23, 38.759],
+  oeiras: [-9.31, 38.697],
+} satisfies Record<string, [number, number]>
+
+/**
+ * Devolve o id do utilizador com este email, criando-o se ainda não existir.
+ * Se já existir, repõe a palavra-passe do .env e desbloqueia a conta (as credenciais do
+ * CONTAS-DEMO.md funcionam sempre) e acrescenta as coordenadas que faltem.
+ */
 async function obterOuCriarUtilizador(
   payload: Payload,
   colecao: ColecaoUtilizador,
-  data: { email: string; nome: string } & Record<string, unknown>,
+  data: { email: string; nome: string; coordenadas?: [number, number] } & Record<string, unknown>,
   password: string,
 ): Promise<number> {
   const { docs } = await payload.find({
@@ -37,7 +49,21 @@ async function obterOuCriarUtilizador(
     where: { email: { equals: data.email } },
     limit: 1,
   })
-  if (docs[0]) return docs[0].id
+  const existente = docs[0]
+  if (existente) {
+    const coordenadas = existente.coordenadas ?? data.coordenadas
+    await payload.update({
+      collection: colecao,
+      id: existente.id,
+      data: { password, ...(coordenadas && { coordenadas }) },
+    })
+    await payload.unlock({
+      collection: colecao,
+      data: { email: data.email, password },
+      overrideAccess: true,
+    })
+    return existente.id
+  }
   const criado = await payload.create({
     collection: colecao,
     data: { ...data, password } as never,
@@ -62,6 +88,7 @@ async function seed() {
       dataNascimento: '2000-02-01',
       nacionalidade: 'Portugal',
       localizacao: 'Lisboa',
+      coordenadas: ZONAS.lisboaBaixa,
       titular: 'João Ferreira',
       nif: '123456789',
       emailProfissional: 'joao.ferreira@findfix.pt',
@@ -90,8 +117,44 @@ async function seed() {
       dataNascimento: '1998-05-14',
       nacionalidade: 'Portugal',
       localidade: 'Lisboa',
+      coordenadas: ZONAS.lisboaAvenidasNovas,
       morada: 'Avenida da Liberdade, 45',
       codigoPostal: '1250-096',
+    },
+    password,
+  )
+
+  // Mais dois eletricistas a distâncias diferentes da Sofia, para a lista mostrar as distâncias
+  // calculadas pelo PostGIS. O Pedro tem um raio curto: fica fora da área de deslocação da Sofia.
+  await obterOuCriarUtilizador(
+    payload,
+    'profissionais',
+    {
+      nome: 'Ana Martins',
+      email: 'ana.martins@findfix.pt',
+      localizacao: 'Amadora',
+      coordenadas: ZONAS.amadora,
+      areaTrabalho: 'construcao',
+      especialidade: 'Eletricista / Iluminação',
+      competencias: [{ nome: 'Iluminação interior' }, { nome: 'Instalações elétricas' }],
+      raioDeslocacaoKm: 25,
+      areaServico: 'Amadora, Sintra, Odivelas e Lisboa',
+    },
+    password,
+  )
+  await obterOuCriarUtilizador(
+    payload,
+    'profissionais',
+    {
+      nome: 'Pedro Costa',
+      email: 'pedro.costa@findfix.pt',
+      localizacao: 'Oeiras',
+      coordenadas: ZONAS.oeiras,
+      areaTrabalho: 'construcao',
+      especialidade: 'Eletricista / Domótica',
+      competencias: [{ nome: 'Domótica' }, { nome: 'Quadros elétricos' }],
+      raioDeslocacaoKm: 10,
+      areaServico: 'Oeiras e Cascais',
     },
     password,
   )
@@ -117,70 +180,71 @@ async function seed() {
 
   // 3. Avaliações do João. Cada avaliação exige uma marcação concluída do cliente que avalia,
   //    por isso cada autor é um cliente de demonstração com a sua marcação.
+  //    As contas dos autores garantem-se sempre (palavra-passe reposta); as avaliações só uma vez.
   const avaliacoesJoao = await payload.count({
     collection: 'avaliacoes',
     where: { profissional: { equals: joaoId } },
   })
-  if (avaliacoesJoao.totalDocs === 0) {
-    const avaliacoes = [
-      {
-        autor: 'Mariana S.',
-        email: 'mariana.s@findfix.pt',
-        classificacao: 5,
-        comentario: 'Pontual, explicou a avaria e deixou tudo limpo.',
+  const criarAvaliacoes = avaliacoesJoao.totalDocs === 0
+  const avaliacoes = [
+    {
+      autor: 'Mariana S.',
+      email: 'mariana.s@findfix.pt',
+      classificacao: 5,
+      comentario: 'Pontual, explicou a avaria e deixou tudo limpo.',
+    },
+    {
+      autor: 'Carlos M.',
+      email: 'carlos.m@findfix.pt',
+      classificacao: 5,
+      comentario:
+        'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
+    },
+    {
+      autor: 'Beatriz P.',
+      email: 'beatriz.p@findfix.pt',
+      classificacao: 5,
+      comentario: 'Recomendo a 100%. Resolveu o problema das tomadas da cozinha no próprio dia.',
+    },
+    {
+      autor: 'Tiago R.',
+      email: 'tiago.r@findfix.pt',
+      classificacao: 4,
+      comentario: 'Muito prestável e atencioso. Serviço bem executado.',
+    },
+  ]
+  for (const a of avaliacoes) {
+    const clienteId = await obterOuCriarUtilizador(
+      payload,
+      'clientes',
+      { nome: a.autor, email: a.email },
+      password,
+    )
+    if (!criarAvaliacoes) continue
+    const marcacao = await payload.create({
+      collection: 'marcacoes',
+      data: {
+        servico: 'Instalações elétricas',
+        estado: 'concluida',
+        cliente: clienteId,
+        profissional: joaoId,
+        data: '2026-11-15',
+        hora: '10:00',
+        localidade: 'Lisboa',
       },
-      {
-        autor: 'Carlos M.',
-        email: 'carlos.m@findfix.pt',
-        classificacao: 5,
-        comentario:
-          'Excelente trabalho na substituição do quadro elétrico. Muito profissional e rápido.',
+    })
+    await payload.create({
+      collection: 'avaliacoes',
+      data: {
+        profissional: joaoId,
+        cliente: clienteId,
+        marcacao: marcacao.id,
+        classificacao: a.classificacao,
+        comentario: a.comentario,
       },
-      {
-        autor: 'Beatriz P.',
-        email: 'beatriz.p@findfix.pt',
-        classificacao: 5,
-        comentario: 'Recomendo a 100%. Resolveu o problema das tomadas da cozinha no próprio dia.',
-      },
-      {
-        autor: 'Tiago R.',
-        email: 'tiago.r@findfix.pt',
-        classificacao: 4,
-        comentario: 'Muito prestável e atencioso. Serviço bem executado.',
-      },
-    ]
-    for (const a of avaliacoes) {
-      const clienteId = await obterOuCriarUtilizador(
-        payload,
-        'clientes',
-        { nome: a.autor, email: a.email },
-        password,
-      )
-      const marcacao = await payload.create({
-        collection: 'marcacoes',
-        data: {
-          servico: 'Instalações elétricas',
-          estado: 'concluida',
-          cliente: clienteId,
-          profissional: joaoId,
-          data: '2026-11-15',
-          hora: '10:00',
-          localidade: 'Lisboa',
-        },
-      })
-      await payload.create({
-        collection: 'avaliacoes',
-        data: {
-          profissional: joaoId,
-          cliente: clienteId,
-          marcacao: marcacao.id,
-          classificacao: a.classificacao,
-          comentario: a.comentario,
-        },
-      })
-    }
-    console.log(`✅ ${avaliacoes.length} avaliações do João criadas`)
+    })
   }
+  if (criarAvaliacoes) console.log(`✅ ${avaliacoes.length} avaliações do João criadas`)
 
   // 4. Portefólio do João
   const projetosJoao = await payload.count({

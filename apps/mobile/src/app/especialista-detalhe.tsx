@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRequireAuth } from '../hooks/useRequireAuth';
+import { formatarDistancia } from '../lib/distancia';
 
 export default function PaginaEspecialistaDetalhe() {
   const { isLoading: authLoading, isAuthenticated } = useRequireAuth();
@@ -14,6 +15,8 @@ export default function PaginaEspecialistaDetalhe() {
     classificacao?: string;
     totalAvaliacoes?: string;
     avatarUri?: string;
+    distanciaKm?: string;
+    dentroDoRaio?: string;
   }>();
 
   // Dados do especialista passados via rota ou valores fiéis ao mockup
@@ -22,6 +25,8 @@ export default function PaginaEspecialistaDetalhe() {
   const localizacao = params.localizacao || 'Lisboa';
   const classificacao = params.classificacao || '4,9';
   const totalAvaliacoes = params.totalAvaliacoes || '38';
+  // Distância calculada pelo PostGIS na lista de especialistas (só existe quando se vem de lá).
+  const distanciaKm = params.distanciaKm ? Number(params.distanciaKm) : null;
 
   // Para já há uma só fotografia: o carrossel ainda não muda de imagem.
   const fotoIndex: number = 0;
@@ -214,6 +219,14 @@ export default function PaginaEspecialistaDetalhe() {
                 <Text className="text-[12px] text-[#525F6E] mt-0.5">
                   Lisboa, Oeiras, Amadora e Loures
                 </Text>
+                {distanciaKm !== null && (
+                  <Text className="text-[12px] text-[#193553] mt-1">
+                    <Text className="font-bold">{formatarDistancia(distanciaKm)}</Text> de ti ·{' '}
+                    {params.dentroDoRaio === 'true'
+                      ? 'desloca-se à tua zona'
+                      : 'fora da área de deslocação'}
+                  </Text>
+                )}
               </View>
             </View>
           </View>

@@ -59,6 +59,16 @@ export const Clientes: CollectionConfig = {
       label: 'Código postal',
     },
     {
+      // Guardado como geometry(Point) no PostGIS. Só o próprio e a equipa o leem (ver access).
+      name: 'coordenadas',
+      type: 'point',
+      label: 'Coordenadas aproximadas (longitude, latitude)',
+      admin: {
+        description:
+          'Origem das distâncias quando o dispositivo não partilha a localização. Usar o centro da zona, não a morada exata.',
+      },
+    },
+    {
       name: 'fotoPerfil',
       type: 'upload',
       relationTo: 'media',

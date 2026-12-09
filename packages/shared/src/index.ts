@@ -203,6 +203,26 @@ export const publicProfessionalSchema = z.object({
 });
 export type PublicProfessional = z.infer<typeof publicProfessionalSchema>;
 
+/** Ponto de origem para calcular distâncias (GPS do dispositivo), em graus decimais. */
+export const coordinatesSchema = z.object({
+  lat: z.coerce.number().min(-90).max(90),
+  lng: z.coerce.number().min(-180).max(180),
+});
+export type Coordinates = z.infer<typeof coordinatesSchema>;
+
+/** Distância de um profissional a quem pede, calculada no servidor com o PostGIS. */
+export const professionalDistanceSchema = z.object({
+  id: idSchema,
+  distanciaKm: z.number().nonnegative(),
+  // true quando a distância cabe no raio de deslocação definido pelo profissional
+  dentroDoRaio: z.boolean(),
+});
+export type ProfessionalDistance = z.infer<typeof professionalDistanceSchema>;
+
+export const professionalDistancesSchema = z.object({
+  docs: z.array(professionalDistanceSchema),
+});
+
 export const bookingStatusSchema = z.enum(['pendente', 'confirmada', 'concluida', 'cancelada']);
 export type BookingStatus = z.infer<typeof bookingStatusSchema>;
 

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { adminOnly, adminOnlyField, equipaOrSelf, equipaOrSelfField } from '../access'
+import { endpointDistancias } from '../lib/distancias'
 
 // Dados pessoais e fiscais: o perfil é público, mas estes campos só os vê o próprio e a equipa (RGPD).
 const dadosPrivados = { read: equipaOrSelfField('profissionais') }
@@ -14,6 +15,8 @@ export const Profissionais: CollectionConfig = {
   labels: { singular: 'Profissional', plural: 'Profissionais' },
   admin: { useAsTitle: 'nome' },
   auth: { tokenExpiration: 60 * 60 * 24 * 7 },
+  // GET /api/profissionais/distancias: distância de cada profissional a quem pede (PostGIS).
+  endpoints: [endpointDistancias],
   access: {
     admin: () => false,
     create: () => true, // registo aberto
@@ -116,6 +119,18 @@ export const Profissionais: CollectionConfig = {
           required: true,
         },
       ],
+    },
+    {
+      // Guardado como geometry(Point) no PostGIS. É privado: a app só recebe a distância,
+      // arredondada, calculada em /api/profissionais/distancias.
+      name: 'coordenadas',
+      access: dadosPrivados,
+      type: 'point',
+      label: 'Coordenadas aproximadas (longitude, latitude)',
+      admin: {
+        description:
+          'Usadas para calcular a distância aos clientes. Usar o centro da zona, não a morada exata.',
+      },
     },
     {
       name: 'raioDeslocacaoKm',
