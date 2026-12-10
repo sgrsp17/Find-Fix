@@ -139,11 +139,11 @@ export default function PaginaDiagnosticoConstrucao() {
 
   const sair = () => (router.canGoBack() ? router.back() : router.replace('/assistente' as any));
 
+  // Voltar atrás só muda de passo: as respostas ficam guardadas e, ao avançar de novo, reaproveita-se
+  // o que o servidor já devolveu (não se gastam pedidos à IA nem se cria outro diagnóstico).
   const voltar = () => {
     setErro(null);
     if (passo === 1) sair();
-    // Depois de concluído o diagnóstico já não se pode alterar: volta-se ao início da app.
-    else if (passo === 4) router.replace('/home' as any);
     else setPasso((passo - 1) as 1 | 2 | 3);
   };
 
@@ -190,6 +190,10 @@ export default function PaginaDiagnosticoConstrucao() {
 
   const entenderProblema = () =>
     executar(async () => {
+      if (inicio) {
+        setPasso(2);
+        return;
+      }
       let resposta: DiagnosisStartResponse;
       if (demo) {
         await pausa(600);
@@ -227,6 +231,10 @@ export default function PaginaDiagnosticoConstrucao() {
   const encontrarEspecialista = () =>
     executar(async () => {
       if (!inicio) return;
+      if (conclusao) {
+        setPasso(4);
+        return;
+      }
       if (demo) {
         await pausa(600);
         setConclusao(CONCLUIR_DEMO);
@@ -248,8 +256,12 @@ export default function PaginaDiagnosticoConstrucao() {
   // Passo 1: O que aconteceu?
   // -------------------------------------------------------------------------
   if (passo === 1) {
+    // Depois de enviado, o problema já não se altera (o diagnóstico foi criado com estes dados).
+    const enviado = inicio !== null;
+    const bloqueado = aCarregar || enviado;
     const valido =
-      (demo || fotoUri !== null) && descricao.trim().length >= 10 && local.trim().length >= 2;
+      enviado ||
+      ((demo || fotoUri !== null) && descricao.trim().length >= 10 && local.trim().length >= 2);
     return (
       <PassoDiagnostico
         titulo="O que aconteceu?"
@@ -262,9 +274,15 @@ export default function PaginaDiagnosticoConstrucao() {
         botaoDesativado={!valido}
         aCarregar={aCarregar}
       >
-        <Text className="text-[14px] text-[#193553] mb-4">
-          Mostra-nos o problema para adaptarmos as próximas perguntas ao teu caso.
-        </Text>
+        {enviado ? (
+          <CaixaInfo icone="sparkles-outline">
+            O problema já foi enviado. Para o mudares, começa um novo diagnóstico.
+          </CaixaInfo>
+        ) : (
+          <Text className="text-[14px] text-[#193553] mb-4">
+            Mostra-nos o problema para adaptarmos as próximas perguntas ao teu caso.
+          </Text>
+        )}
 
         <Text className="text-[14px] font-bold text-[#193553] mb-2">Fotografia do problema *</Text>
         <View className="h-[160px] rounded-[18px] bg-[#E4E9EE] overflow-hidden items-center justify-center">
@@ -286,7 +304,7 @@ export default function PaginaDiagnosticoConstrucao() {
         <View className="flex-row gap-3 mt-3 mb-5">
           <Pressable
             onPress={() => escolherFoto('camara')}
-            disabled={aCarregar}
+            disabled={bloqueado}
             className="flex-1 flex-row items-center justify-center rounded-[10px] bg-[#E4E9EE] py-3 active:opacity-75"
           >
             <Ionicons name="camera-outline" size={18} color="#193553" />
@@ -294,7 +312,7 @@ export default function PaginaDiagnosticoConstrucao() {
           </Pressable>
           <Pressable
             onPress={() => escolherFoto('galeria')}
-            disabled={aCarregar}
+            disabled={bloqueado}
             className="flex-1 flex-row items-center justify-center rounded-[10px] bg-[#E4E9EE] py-3 active:opacity-75"
           >
             <Ionicons name="images-outline" size={18} color="#193553" />
@@ -306,7 +324,7 @@ export default function PaginaDiagnosticoConstrucao() {
         <TextInput
           value={descricao}
           onChangeText={setDescricao}
-          editable={!aCarregar}
+          editable={!bloqueado}
           multiline
           maxLength={1000}
           placeholder="Ex.: A tomada da sala deixou de funcionar ontem."
@@ -319,7 +337,7 @@ export default function PaginaDiagnosticoConstrucao() {
         <TextInput
           value={local}
           onChangeText={setLocal}
-          editable={!aCarregar}
+          editable={!bloqueado}
           maxLength={100}
           placeholder="Ex.: Lisboa"
           placeholderTextColor="#8A97A8"
@@ -387,12 +405,17 @@ export default function PaginaDiagnosticoConstrucao() {
         aCarregar={aCarregar}
       >
         <CaixaInfo icone="sparkles-outline">{refinado.resumo}</CaixaInfo>
+        {conclusao ? (
+          <CaixaInfo icone="sparkles-outline">
+            Estas respostas já foram enviadas. Para as mudares, começa um novo diagnóstico.
+          </CaixaInfo>
+        ) : null}
         {perguntas.map((pergunta) => (
           <PerguntaDiagnostico
             key={pergunta.id}
             pergunta={pergunta}
             valor={respostas2[pergunta.id] ?? []}
-            desativada={aCarregar}
+            desativada={conclusao !== null || aCarregar}
             onChange={(valor) => setRespostas2((atual) => ({ ...atual, [pergunta.id]: valor }))}
           />
         ))}
