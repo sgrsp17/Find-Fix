@@ -1,5 +1,4 @@
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import type { PayloadRequest } from 'payload'
 
 import type { Media } from '../../payload-types'
 import type { Imagem } from './fornecedor'
@@ -11,26 +10,28 @@ const TAMANHO_MAXIMO = 4 * 1024 * 1024
 export class ImagemInvalidaErro extends Error {}
 
 /**
- * Lê a fotografia a partir do armazenamento: Vercel Blob em produção (URL absoluto)
- * ou a pasta `media/` em local. O servidor lê o ficheiro, a app nunca envia a imagem ao modelo.
+ * Lê a fotografia pela rota de ficheiros da própria API (`/api/media/file/...`), com a sessão do
+ * cliente. O Payload guarda um URL relativo e é o armazenamento configurado (Vercel Blob em
+ * produção, pasta `media/` em local) que sabe onde está o ficheiro: na Vercel não existe no disco.
+ * O servidor lê o ficheiro, a app nunca envia a imagem ao modelo.
  */
-export async function lerImagem(media: Media): Promise<Imagem> {
-  const { mimeType, filename, url } = media
+export async function lerImagem(media: Media, req: PayloadRequest): Promise<Imagem> {
+  const { mimeType, url } = media
   if (!mimeType || !TIPOS_PERMITIDOS.includes(mimeType)) {
     throw new ImagemInvalidaErro('A fotografia tem de ser JPEG, PNG ou WebP.')
   }
+  if (!url || !req.url) throw new ImagemInvalidaErro('Não foi possível ler a fotografia.')
 
-  let bytes: Buffer
-  if (url && /^https:\/\//.test(url)) {
-    const resposta = await fetch(url, { signal: AbortSignal.timeout(10_000) })
-    if (!resposta.ok) throw new ImagemInvalidaErro('Não foi possível ler a fotografia.')
-    bytes = Buffer.from(await resposta.arrayBuffer())
-  } else if (filename) {
-    // basename impede sair da pasta media/ mesmo que o nome do ficheiro venha adulterado.
-    bytes = await readFile(path.join(process.cwd(), 'media', path.basename(filename)))
-  } else {
-    throw new ImagemInvalidaErro('Não foi possível ler a fotografia.')
-  }
+  const endereco = new URL(url, req.url)
+  const autorizacao = req.headers.get('authorization')
+  // A sessão do cliente só segue para a própria API, nunca para um endereço externo.
+  const mesmaOrigem = endereco.origin === new URL(req.url).origin
+  const resposta = await fetch(endereco, {
+    headers: mesmaOrigem && autorizacao ? { Authorization: autorizacao } : undefined,
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null)
+  if (!resposta?.ok) throw new ImagemInvalidaErro('Não foi possível ler a fotografia.')
+  const bytes = Buffer.from(await resposta.arrayBuffer())
 
   if (bytes.byteLength > TAMANHO_MAXIMO) {
     throw new ImagemInvalidaErro('A fotografia é demasiado grande.')

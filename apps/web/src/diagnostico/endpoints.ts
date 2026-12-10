@@ -154,7 +154,7 @@ const iniciar: Endpoint = {
 
     let imagem
     try {
-      imagem = await lerImagem(media)
+      imagem = await lerImagem(media, req)
     } catch (e) {
       if (e instanceof ImagemInvalidaErro) return erro(400, e.message)
       throw e
